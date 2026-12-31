@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "motion/react";
 
 /** Loops silently while the Verlet row is open. Stays on the poster if motion is reduced. */
 export function VerletClip() {

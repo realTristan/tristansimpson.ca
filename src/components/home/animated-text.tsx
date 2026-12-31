@@ -1,4 +1,4 @@
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants } from "motion/react";
 
 const NON_BREAKING_SPACE = "\u00A0";
 
