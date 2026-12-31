@@ -123,7 +123,7 @@ export default function WorkTermReport() {
           </div>
           <Card className="border-border">
             <CardHeader>
-              <div className="flex items-start justify-between">
+              <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
                 <div className="space-y-2">
                   <CardTitle className="text-xl">
                     Your Neighbourhood Credit Union (YNCU)

@@ -3,26 +3,29 @@
 import { useFrame } from "@react-three/fiber";
 import { RigidBody } from "@react-three/rapier";
 import { easing } from "maath";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { Vector3, PointLight as ThreePointLight } from "three";
 import { Sphere } from "@react-three/drei";
 import { config } from "./utils/config";
 
+const PARKED: [number, number, number] = [0, -12, 0];
+
 export function PointerBall({ color = "primary" }: { color?: "primary" | "secondary" }) {
-  const vec = new Vector3();
+  // Waits below the view until the mouse first moves, so it never covers the text.
+  const vec = useMemo(() => new Vector3(...PARKED), []);
   const ref = useRef<any>(null);
   const lightRef = useRef<ThreePointLight>(null);
 
   useFrame(({ mouse, viewport }, delta) => {
     if (!ref.current) return;
 
+    const moved = mouse.x !== 0 || mouse.y !== 0;
+
     easing.damp3(
       vec,
-      [
-        /* x */ (mouse.x * viewport.width) / 2,
-        /* y */ (mouse.y * viewport.height) / 2,
-        /* z */ 0,
-      ],
+      moved
+        ? [(mouse.x * viewport.width) / 2, (mouse.y * viewport.height) / 2, 0]
+        : PARKED,
       0.1,
       delta,
       Infinity,
@@ -45,6 +48,7 @@ export function PointerBall({ color = "primary" }: { color?: "primary" | "second
     <RigidBody
       type="kinematicPosition"
       ref={ref}
+      position={PARKED}
       colliders="ball"
       friction={1}
       restitution={0.5}
