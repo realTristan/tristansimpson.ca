@@ -35,7 +35,7 @@ export function SectionList({
         <AccordionItem
           key={id}
           value={id}
-          className="border-white/10 px-4 last:border-b-0 sm:px-6"
+          className="border-white/10 px-5 last:border-b-0 sm:px-6"
         >
           <AccordionTrigger className="gap-4 py-5 text-left text-white hover:text-blue-400 hover:no-underline focus-visible:text-blue-400">
             <span className="flex min-w-0 items-start gap-3">

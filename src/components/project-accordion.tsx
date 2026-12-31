@@ -59,7 +59,7 @@ export function ProjectAccordion({
               type="button"
               aria-expanded={showMore}
               onClick={() => setShowMore((open) => !open)}
-              className="flex w-full items-center justify-between gap-4 px-4 py-5 text-left font-medium text-gray-400 transition-colors hover:text-blue-400 sm:px-6"
+              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-medium text-gray-400 transition-colors hover:text-blue-400 sm:px-6"
             >
               {showMore ? "Show less" : `${more.length} ${moreLabel}`}
               <ChevronDown
