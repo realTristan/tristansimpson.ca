@@ -1,71 +1,71 @@
-import { AnimatePresence, motion } from "framer-motion";
+import * as Popover from "@radix-ui/react-popover";
 import { File, Menu, X } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { ContactIcons } from "./contact-icons";
 import { mobileLinks, RESUME } from "./links";
 import { ExternalMenuItems, MenuItem, ProjectMenuItems } from "./menu-item";
 
-const MENU_ID = "mobile-menu";
 const ICON_SIZE = 22;
-const HIDDEN = { opacity: 0, y: 10 };
-const VISIBLE = { opacity: 1, y: 0 };
+const GAP = 8;
 
-interface MobileMenuButtonProps {
-  ref: React.Ref<HTMLButtonElement>;
-  open: boolean;
-  onToggle: () => void;
+function MenuItems() {
+  return (
+    <div className="flex flex-col">
+      {mobileLinks.map((link) => (
+        <MenuItem key={link.href} {...link} wrapper={Popover.Close} />
+      ))}
+      <MenuItem
+        href={RESUME}
+        label="Resume"
+        icon={File}
+        wrapper={Popover.Close}
+        external
+      />
+      <ProjectMenuItems wrapper={Popover.Close} />
+      <ExternalMenuItems wrapper={Popover.Close} />
+      <ContactIcons className="justify-center gap-4 pt-3" />
+    </div>
+  );
 }
 
-export function MobileMenuButton({ ref, open, onToggle }: MobileMenuButtonProps) {
+export function MobileMenuButton({ open }: { open: boolean }) {
   const Icon = open ? X : Menu;
   const label = open ? "Close menu" : "Open menu";
 
   return (
     <Tooltip label={label}>
-      <motion.button
-        ref={ref}
-        type="button"
-        whileTap={{ scale: 0.95 }}
-        onClick={onToggle}
+      <Popover.Trigger
         aria-label={label}
-        aria-expanded={open}
-        aria-controls={MENU_ID}
-        className="flex size-11 items-center justify-center text-white md:hidden"
+        className="flex size-11 items-center justify-center text-white transition-transform active:scale-95 md:hidden"
       >
         <Icon size={ICON_SIZE} />
-      </motion.button>
+      </Popover.Trigger>
     </Tooltip>
-  );
-}
-
-function MenuPanel({ onClose }: { onClose: () => void }) {
-  return (
-    <motion.div
-      initial={HIDDEN}
-      animate={VISIBLE}
-      exit={HIDDEN}
-      transition={{ duration: 0.18 }}
-      id={MENU_ID}
-      className="bg-background absolute top-full left-0 mt-2 max-h-[calc(100svh-7rem)] w-full overflow-y-auto rounded-xl border border-white/10 px-2 py-3 text-sm shadow-xl backdrop-blur-md md:hidden"
-    >
-      <div className="flex flex-col">
-        {mobileLinks.map((link) => (
-          <MenuItem key={link.href} {...link} onClick={onClose} />
-        ))}
-        <MenuItem href={RESUME} label="Resume" icon={File} onClick={onClose} external />
-        <ProjectMenuItems onClick={onClose} />
-        <ExternalMenuItems onClick={onClose} />
-        <ContactIcons className="justify-center gap-4 pt-3" />
-      </div>
-    </motion.div>
   );
 }
 
 interface MobileMenuProps {
   open: boolean;
-  onClose: () => void;
+  onOpenChange: (open: boolean) => void;
+  /** The bar it opens under, with a MobileMenuButton inside. */
+  children: React.ReactElement;
 }
 
-export function MobileMenu({ open, onClose }: MobileMenuProps) {
-  return <AnimatePresence>{open && <MenuPanel onClose={onClose} />}</AnimatePresence>;
+/** The menu on phones, as wide as the bar. */
+export function MobileMenu({ open, onOpenChange, children }: MobileMenuProps) {
+  return (
+    <Popover.Root open={open} onOpenChange={onOpenChange}>
+      <Popover.Anchor asChild>{children}</Popover.Anchor>
+
+      <Popover.Portal>
+        <Popover.Content
+          aria-label="Menu"
+          sideOffset={GAP}
+          className="bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fade-in-0 fade-out-0 slide-in-from-bottom-2 slide-out-to-bottom-2 z-[100] max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto rounded-xl border border-white/10 px-2 py-3 text-sm shadow-xl duration-200 md:hidden"
+        >
+          <MenuItems />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion, type Variants } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import Navbar from "@/components/navbar";
 import { Cursor } from "@/components/cursor";

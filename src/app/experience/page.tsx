@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { Variants } from "framer-motion";
-import * as motion from "framer-motion/client";
+import type { Variants } from "motion/react";
+import * as motion from "motion/react-client";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { Badges } from "@/components/badges";
 import { SectionList, type Section } from "@/components/section-list";

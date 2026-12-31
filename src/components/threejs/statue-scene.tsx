@@ -8,8 +8,9 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { usePrefersReducedMotion } from "@/hooks/use-mobile";
 import { usePointer } from "@/hooks/use-pointer";
+import type { Palette } from "@/components/particles/colors";
+import { DriftingParticles } from "@/components/particles/drifting-particles";
 import { MAX_FRAME_TIME } from "@/components/particles/motion";
-import { StatueParticles } from "./statue-particles";
 
 /** Camera height, as a share of the model's height. */
 const EYE_LEVEL = 0.3;
@@ -17,6 +18,13 @@ const EYE_LEVEL = 0.3;
 const LIGHT_RANGE_X = 4;
 const LIGHT_RANGE_Y = 4.5;
 const LIGHT_OFFSET_Y = 1.1;
+
+// Three.js tones these down, to the same blues the other pages use
+const PARTICLE_PALETTE: Palette = {
+  primary: [0.533, 0.8, 1],
+  secondary: [0.114, 0.306, 0.847],
+  secondaryRatio: 0.2,
+};
 
 /** Where the light aims until the mouse first moves. */
 const LIGHT_START = { x: 0, y: 0.2 };
@@ -52,7 +60,14 @@ export default function StatueScene({ modelPath, framing, onLoad }: StatueSceneP
       }}
     >
       <ambientLight intensity={0.02} />
-      <StatueParticles />
+      <DriftingParticles
+        count={300}
+        spread={8}
+        speed={0.08}
+        parallax={0.2}
+        size={0.015}
+        palette={PARTICLE_PALETTE}
+      />
       <Suspense fallback={null}>
         <Model modelPath={modelPath} framing={framing} onLoad={onLoad} />
       </Suspense>

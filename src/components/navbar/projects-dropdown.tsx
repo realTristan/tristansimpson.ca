@@ -1,87 +1,42 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import { MagneticButton } from "@/components/magnetic-button";
-import { useDismiss } from "@/hooks/use-dismiss";
 import { ExternalMenuItems, ProjectMenuItems } from "./menu-item";
 
-const MENU_ID = "projects-menu";
-const HIDDEN = { opacity: 0, y: 10, x: "-50%" };
-const VISIBLE = { opacity: 1, y: 0, x: "-50%" };
+/** A mouse already opened it on hover, so a click shouldn't close it again. */
+function ignoreMouseClick(event: React.MouseEvent) {
+  const { pointerType } = event.nativeEvent as PointerEvent;
 
-const isMouse = (event: React.PointerEvent) => event.pointerType === "mouse";
-
-/** Pressing Enter also fires a click, with a detail of 0. */
-function isMouseClick({ nativeEvent, detail }: React.MouseEvent) {
-  return (nativeEvent as PointerEvent).pointerType === "mouse" && detail > 0;
+  // Pressing Enter also fires a click, with a detail of 0
+  if (pointerType === "mouse" && event.detail > 0) {
+    event.preventDefault();
+  }
 }
 
-function DropdownPanel({ onSelect }: { onSelect: () => void }) {
-  return (
-    <motion.div
-      id={MENU_ID}
-      initial={HIDDEN}
-      animate={VISIBLE}
-      exit={HIDDEN}
-      transition={{ duration: 0.18 }}
-      className="absolute top-full left-1/2 z-[100] w-72 pt-6"
-    >
-      <div className="bg-background rounded-xl border border-white/10 px-2 py-3 shadow-xl">
-        <ProjectMenuItems onClick={onSelect} />
-        <ExternalMenuItems onClick={onSelect} />
-      </div>
-    </motion.div>
-  );
-}
-
+/** Opens on hover, or with a tap or the keyboard. */
 export function ProjectsDropdown() {
-  const [open, setOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
-  const close = useCallback(() => setOpen(false), []);
-
-  useDismiss({ ref: menuRef, buttonRef, open, onDismiss: close });
-
-  const handlePointerEnter = (event: React.PointerEvent) => {
-    if (isMouse(event)) {
-      setOpen(true);
-    }
-  };
-
-  const handlePointerLeave = (event: React.PointerEvent) => {
-    if (isMouse(event)) {
-      close();
-    }
-  };
-
-  // A mouse already opened it on hover. Keyboard and touch toggle it.
-  const handleClick = (event: React.MouseEvent) => {
-    setOpen(isMouseClick(event) || !open);
-  };
-
   return (
-    <div
-      ref={menuRef}
-      className="relative"
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-    >
-      <MagneticButton>
-        <button
-          ref={buttonRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls={MENU_ID}
-          onClick={handleClick}
-          className="font-medium text-white/90 transition-colors duration-200 ease-linear hover:text-blue-500"
-        >
-          Projects
-        </button>
-      </MagneticButton>
+    <NavigationMenu.Root delayDuration={0} aria-label="Projects">
+      <NavigationMenu.List>
+        <NavigationMenu.Item className="relative">
+          <MagneticButton>
+            <NavigationMenu.Trigger
+              onClick={ignoreMouseClick}
+              className="font-medium text-white/90 transition-colors duration-200 ease-linear hover:text-blue-500"
+            >
+              Projects
+            </NavigationMenu.Trigger>
+          </MagneticButton>
 
-      <AnimatePresence>{open && <DropdownPanel onSelect={close} />}</AnimatePresence>
-    </div>
+          <NavigationMenu.Content className="data-[state=open]:animate-in data-[state=closed]:animate-out fade-in-0 fade-out-0 slide-in-from-top-2 slide-out-to-top-2 absolute top-full left-1/2 z-[100] -ml-36 w-72 pt-6 duration-200">
+            <div className="bg-background rounded-xl border border-white/10 px-2 py-3 shadow-xl">
+              <ProjectMenuItems wrapper={NavigationMenu.Link} />
+              <ExternalMenuItems wrapper={NavigationMenu.Link} />
+            </div>
+          </NavigationMenu.Content>
+        </NavigationMenu.Item>
+      </NavigationMenu.List>
+    </NavigationMenu.Root>
   );
 }

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const DELAY_STEP = 0.12;
 const DURATION = 0.6;

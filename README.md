@@ -42,7 +42,7 @@ Only the "Ask me" chat needs configuration. Copy `.env.example` to `.env` and ad
 - `src/app`: one folder per page. Work term reports are in `workterms`
 - `src/components/experience`: the write-up of each project at YNCU and Guelph
 - `src/components/ui`: the accordion, scroll area and tooltip. A button that's only an icon always has a tooltip
-- `src/components/particles`: the background dots, drawn with plain WebGL
+- `src/components/particles`: the background dots, drawn with three.js
 - `src/components/threejs`: the 3D scenes behind the project pages
 - `src/components/chat`, `src/server`, `src/lib`: the "Ask me" chat
 - `src/lib/persona.ts`: what the chat knows about me

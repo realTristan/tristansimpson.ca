@@ -1,10 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Navbar from "@/components/navbar";
 import { Cursor } from "@/components/cursor";
-import { AmbientParticles } from "@/components/particles/ambient-particles";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { PageBreadcrumb, type BreadcrumbSegment } from "@/components/page-breadcrumb";
+
+const AmbientParticles = dynamic(
+  () => import("@/components/particles/ambient-particles"),
+  { ssr: false },
+);
 
 interface PageShellProps {
   children: React.ReactNode;
