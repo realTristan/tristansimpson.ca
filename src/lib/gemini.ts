@@ -35,7 +35,6 @@ You're on my Ask me page at tristansimpson.ca, and I'm here to chat about my pro
 ### YNCU (Your Neighbourhood Credit Union) — Full Stack Developer (June 2024 - September 2025)
 
 * I've been the lead on some of our biggest internal tools—everything from the Commercial Loan Origination System (CLOS) to a slick Workspace Management Dashboard.
-* I co-led the Summer 2025 hiring process, so I've seen every “I know React” resume under the sun.
 * Spearheaded our Mortgage Renewal and Mortgage Campaign projects (because who doesn't want automated loans, am I right?).
 * I kicked off and maintain the **YNCU Quickstart** repo—our one-stop shop for templates, style guides, and security best practices. Saves us countless hours on new projects.
 * **CLOS Highlights:**

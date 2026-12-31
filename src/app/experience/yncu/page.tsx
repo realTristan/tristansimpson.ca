@@ -6,7 +6,6 @@ import { PageShell } from "@/components/page-shell";
 import { ProjectAccordion, type Project } from "@/components/project-accordion";
 import {
   Banknote,
-  Briefcase,
   ClipboardList,
   FileText,
   IdCard,
@@ -15,86 +14,10 @@ import {
   Link2,
   Rocket,
   TrendingUp,
-  UserPlus,
   Users,
   Wrench,
   Zap,
 } from "lucide-react";
-
-const Roles = () => {
-  return (
-    <DetailList>
-      {/* Full Stack Developer I, Full-time */}
-      <DetailCard
-        title="Full Stack Developer I, Full-time"
-        icon={Briefcase}
-        meta="May 2025 - September 2025"
-      >
-        <ul>
-          <li>Continued development of our commercial loan origination system (CLOS)</li>
-          <li>Co-led our Summer 2025 hiring process</li>
-          <li>Led our Mortgage Renewal project</li>
-          <li>Led our Mortgage Campaign project</li>
-          <li>Led our workspace management dashboard project</li>
-          <li>Led our application management dashboard project</li>
-          <li>
-            Started and maintained our &quot;YNCU Quickstart&quot; repo (templates,
-            configs, docs, style guides, security best practices)
-          </li>
-        </ul>
-      </DetailCard>
-
-      {/* Full Stack Developer I, Part-time */}
-      <DetailCard
-        title="Full Stack Developer I, Part-time"
-        icon={Briefcase}
-        meta="September 2024 - May 2025"
-      >
-        <ul>
-          <li>Continued development of our commercial loan origination system (CLOS)</li>
-          <li>Developed the ID Verification project with Salesforce</li>
-          <li>Developed the Automatic Onboarding System project with Salesforce</li>
-          <li>Refactored and improved our DNA API</li>
-        </ul>
-      </DetailCard>
-
-      {/* Full Stack Developer Intern, Full-time */}
-      <DetailCard
-        title="Full Stack Developer Intern, Full-time"
-        icon={Briefcase}
-        meta="June 2024 - September 2024"
-      >
-        <ul>
-          <li>Started development for our commercial loan origination system (CLOS)</li>
-          <li>Refactored and improved our YNCU Tools project</li>
-        </ul>
-      </DetailCard>
-    </DetailList>
-  );
-};
-
-const Summer2025Hiring = () => {
-  return (
-    <DetailList>
-      {/* Summer 2025 Hiring */}
-      <DetailCard title="Summary" icon={FileText}>
-        <ul>
-          <li>Co-led hiring full stack developer interns for Summer 2025</li>
-          <li>
-            Developed our entire full stack developer hiring process and pitched it to our
-            CIO
-          </li>
-          <li>
-            Created the YNCU Quickstart repo with templates, configs, docs, style guides,
-            and cybersecurity architecture
-          </li>
-          <li>This inspired me to build our applicant management dashboard</li>
-          <li>Mentored the Summer 2025 intern cohort</li>
-        </ul>
-      </DetailCard>
-    </DetailList>
-  );
-};
 
 const CommercialLoanOriginationSystem = () => {
   return (
@@ -1053,21 +976,6 @@ const projects: Project[] = [
     Component: MortgageCampaign,
     result: "Five websites that brought in 100+ leads and $30,000+",
     tags: ["Lead"],
-  },
-  {
-    id: "roles",
-    title: "Roles",
-    icon: Users,
-    Component: Roles,
-    result: "Intern to full-time developer, 2024 to 2025",
-    tags: [],
-  },
-  {
-    id: "summer-2025",
-    title: "Summer 2025 Hiring",
-    icon: UserPlus,
-    Component: Summer2025Hiring,
-    tags: ["Co-Lead"],
   },
   {
     id: "workspace",
