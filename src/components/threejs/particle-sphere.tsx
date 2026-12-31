@@ -1,162 +1,132 @@
 "use client";
 
-import React, { useRef, useMemo, useEffect } from "react";
+import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import * as THREE from "three";
-import { usePrefersReducedMotion } from "@/hooks/use-mobile";
+import { AdditiveBlending, Vector3, type Group, type Points } from "three";
 import { SimplexNoise } from "three/examples/jsm/math/SimplexNoise.js";
+import { usePrefersReducedMotion } from "@/hooks/use-mobile";
+import { usePointer } from "@/hooks/use-pointer";
+import { createColors, createSprite, followPoint } from "./shared/particles";
 
-interface ParticleSphereProps {
-  count?: number;
-  radius?: number;
-  radialNoiseScale?: number;
-  radialNoiseStrength?: number;
-  swirlNoiseScale?: number;
-  swirlNoiseStrength?: number;
-  swirlSpeed?: number;
-  size?: number;
-  color?: string;
-  secondaryColor?: string;
-  secondaryColorRatio?: number;
+const COLORS = {
+  color: "#88ccff",
+  secondaryColor: "#1d4ed8",
+  secondaryRatio: 0.25,
+};
+const SPRITE_STOPS: [number, number][] = [
+  [0, 1],
+  [0.2, 1],
+  [1, 0],
+];
+
+const RADIUS = 1.5;
+const PARTICLE_SIZE = 0.013;
+const PULSE_STRENGTH = 0.01;
+const SWIRL_SCALE = 0.3;
+const SWIRL_STRENGTH = Math.PI;
+const SWIRL_SPEED = 0.05;
+const SPIN_PER_FRAME = 0.0005;
+
+const TILT_FOLLOW_SPEED = 1.5;
+const TILT_STRENGTH = 0.15;
+
+const UP = new Vector3(0, 1, 0);
+const PARALLEL_THRESHOLD = 1e-6;
+
+interface Particle {
+  /** Where the particle belongs on a sphere with a radius of 1. */
+  anchor: Vector3;
+  /** What the particle swirls around. */
+  axis: Vector3;
 }
 
-const _tempVec = new THREE.Vector3();
+function randomPointOnSphere() {
+  const z = 2 * Math.random() - 1;
+  const angle = 2 * Math.PI * Math.random();
+  const ringRadius = Math.sqrt(1 - z * z);
 
-function ParticleSphere({
-  count = 3000,
-  radius = 1.5,
-  radialNoiseScale = 1,
-  radialNoiseStrength = 0.01,
-  swirlNoiseScale = 0.3,
-  swirlNoiseStrength = Math.PI * 1,
-  swirlSpeed = 0.05,
-  size = 0.013,
-  color = "#88ccff",
-  secondaryColor = "#1d4ed8",
-  secondaryColorRatio = 0.25,
-}: ParticleSphereProps) {
-  const pointsRef = useRef<THREE.Points>(null!);
+  return new Vector3(ringRadius * Math.cos(angle), ringRadius * Math.sin(angle), z);
+}
+
+function perpendicularAxis(anchor: Vector3) {
+  const axis = new Vector3().crossVectors(UP, anchor);
+  const isParallel = axis.lengthSq() < PARALLEL_THRESHOLD;
+
+  return isParallel ? new Vector3(1, 0, 0) : axis.normalize();
+}
+
+function createParticles(count: number): Particle[] {
+  return Array.from({ length: count }, () => {
+    const anchor = randomPointOnSphere();
+
+    return { anchor, axis: perpendicularAxis(anchor) };
+  });
+}
+
+function createPositions(particles: Particle[]) {
+  const positions = new Float32Array(particles.length * 3);
+
+  particles.forEach(({ anchor }, i) => {
+    positions.set([anchor.x * RADIUS, anchor.y * RADIUS, anchor.z * RADIUS], i * 3);
+  });
+
+  return positions;
+}
+
+/** How far a particle moves in or out. */
+function pulse(noise: SimplexNoise, { x, y, z }: Vector3, time: number) {
+  return noise.noise4d(x + time, y + time, z + time, time) * PULSE_STRENGTH;
+}
+
+/** How far a particle has turned around its axis. */
+function swirl(noise: SimplexNoise, { x, y, z }: Vector3, time: number) {
+  const offset = time * SWIRL_SPEED;
+  const value = noise.noise4d(
+    x * SWIRL_SCALE + offset,
+    y * SWIRL_SCALE + offset,
+    z * SWIRL_SCALE + offset,
+    offset,
+  );
+
+  return value * SWIRL_STRENGTH;
+}
+
+const nextPosition = new Vector3();
+
+function moveParticles(
+  positions: Float32Array,
+  particles: Particle[],
+  noise: SimplexNoise,
+  time: number,
+) {
+  particles.forEach(({ anchor, axis }, i) => {
+    nextPosition
+      .copy(anchor)
+      .applyAxisAngle(axis, swirl(noise, anchor, time))
+      .multiplyScalar(RADIUS + pulse(noise, anchor, time))
+      .toArray(positions, i * 3);
+  });
+}
+
+function ParticleSphere({ count }: { count: number }) {
+  const pointsRef = useRef<Points>(null);
+
   const noise = useMemo(() => new SimplexNoise(), []);
+  const sprite = useMemo(() => createSprite(SPRITE_STOPS), []);
+  const particles = useMemo(() => createParticles(count), [count]);
+  const positions = useMemo(() => createPositions(particles), [particles]);
+  const colors = useMemo(() => createColors(count, COLORS), [count]);
 
-  // build a soft circular sprite
-  const sprite = useMemo(() => {
-    const d = 64;
-
-    const canvas = document.createElement("canvas");
-    canvas.width = d;
-    canvas.height = d;
-
-    const ctx = canvas.getContext("2d")!;
-    const grad = ctx.createRadialGradient(d / 2, d / 2, 0, d / 2, d / 2, d / 2);
-
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.2, "rgba(255,255,255,1)");
-    grad.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, d, d);
-
-    return new THREE.CanvasTexture(canvas);
-  }, []);
-
-  // precompute anchors (unit vectors) & swirl axes —
-  const { anchors, axes } = useMemo(() => {
-    const a: THREE.Vector3[] = [];
-    const ax: THREE.Vector3[] = [];
-
-    for (let i = 0; i < count; i++) {
-      // random point on unit sphere
-      const z = 2 * Math.random() - 1;
-      const θ = 2 * Math.PI * Math.random();
-      const r = Math.sqrt(1 - z * z);
-      const v = new THREE.Vector3(r * Math.cos(θ), r * Math.sin(θ), z);
-
-      a.push(v);
-
-      // pick a perpendicular axis: cross with Y; fallback if parallel
-      const candidate = new THREE.Vector3(0, 1, 0).cross(v);
-
-      // check if v was nearly up/down, use X axis
-      if (candidate.lengthSq() < 1e-6) {
-        ax.push(new THREE.Vector3(1, 0, 0));
-      } else {
-        ax.push(candidate.normalize());
-      }
-    }
-    return { anchors: a, axes: ax };
-  }, [count]);
-
-  // initial positions array (on perfect sphere) —
-  const { positions, colors } = useMemo(() => {
-    const p = new Float32Array(count * 3);
-    const c = new Float32Array(count * 3);
-
-    for (let i = 0; i < count; i++) {
-      const v = anchors[i];
-
-      p[i * 3 + 0] = v.x * radius;
-      p[i * 3 + 1] = v.y * radius;
-      p[i * 3 + 2] = v.z * radius;
-
-      // Randomly assign secondary color to 1% of particles
-      const isSecondary = Math.random() < secondaryColorRatio;
-      const particleColor = isSecondary ? secondaryColor : color;
-
-      // Convert hex color to RGB
-      const r = parseInt(particleColor.slice(1, 3), 16) / 255;
-      const g = parseInt(particleColor.slice(3, 5), 16) / 255;
-      const b = parseInt(particleColor.slice(5, 7), 16) / 255;
-
-      c[i * 3 + 0] = r;
-      c[i * 3 + 1] = g;
-      c[i * 3 + 2] = b;
-    }
-    return { positions: p, colors: c };
-  }, [count, anchors, radius, color, secondaryColor, secondaryColorRatio]);
-
-  // animation loop: radial + swirl + global spin
   useFrame(({ clock }) => {
-    const t = clock.getElapsedTime();
+    const points = pointsRef.current;
 
-    const posAttr = pointsRef.current.geometry.attributes
-      .position as THREE.BufferAttribute;
-
-    const arr = posAttr.array as Float32Array;
-
-    for (let i = 0; i < count; i++) {
-      const v = anchors[i];
-      const ax = axes[i];
-
-      // radial noise for pulse
-      const nr = noise.noise4d(
-        v.x * radialNoiseScale + t,
-        v.y * radialNoiseScale + t,
-        v.z * radialNoiseScale + t,
-        t,
-      );
-
-      const rr = radius + nr * radialNoiseStrength;
-
-      // swirl noise for rotation angle
-      const ns = noise.noise4d(
-        v.x * swirlNoiseScale + t * swirlSpeed,
-        v.y * swirlNoiseScale + t * swirlSpeed,
-        v.z * swirlNoiseScale + t * swirlSpeed,
-        t * swirlSpeed,
-      );
-
-      const angle = ns * swirlNoiseStrength;
-
-      _tempVec.copy(v).applyAxisAngle(ax, angle).multiplyScalar(rr);
-
-      arr[i * 3 + 0] = _tempVec.x;
-      arr[i * 3 + 1] = _tempVec.y;
-      arr[i * 3 + 2] = _tempVec.z;
+    if (!points) {
+      return;
     }
 
-    posAttr.needsUpdate = true;
-
-    // very slow global spin
-    pointsRef.current.rotation.y += 0.0005;
+    moveParticles(positions, particles, noise, clock.getElapsedTime());
+    points.geometry.attributes.position.needsUpdate = true;
+    points.rotation.y += SPIN_PER_FRAME;
   });
 
   return (
@@ -170,42 +140,37 @@ function ParticleSphere({
         alphaTest={0.2}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={AdditiveBlending}
         sizeAttenuation
-        size={size}
+        size={PARTICLE_SIZE}
         vertexColors
       />
     </points>
   );
 }
 
+/** Tilts its children towards the mouse. */
 function MouseTiltGroup({ children }: { children: React.ReactNode }) {
-  const groupRef = useRef<THREE.Group>(null!);
-  const pointer = useRef({ x: 0, y: 0 });
-  const smooth = useRef({ x: 0, y: 0 });
-
-  useEffect(() => {
-    const onMouse = (e: MouseEvent) => {
-      pointer.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
-      pointer.current.y = -(e.clientY / window.innerHeight - 0.5) * 2;
-    };
-    window.addEventListener("mousemove", onMouse);
-    return () => window.removeEventListener("mousemove", onMouse);
-  }, []);
+  const groupRef = useRef<Group>(null);
+  const pointer = usePointer();
+  const smoothPointer = useRef({ x: 0, y: 0 });
 
   useFrame((_, delta) => {
-    if (!groupRef.current) return;
-    const dt = Math.min(delta, 0.1);
-    smooth.current.x += (pointer.current.x - smooth.current.x) * 1.5 * dt;
-    smooth.current.y += (pointer.current.y - smooth.current.y) * 1.5 * dt;
-    groupRef.current.rotation.x = smooth.current.y * 0.15;
-    groupRef.current.rotation.y = smooth.current.x * 0.15;
+    const group = groupRef.current;
+
+    if (!group) {
+      return;
+    }
+
+    followPoint(smoothPointer.current, pointer.current, TILT_FOLLOW_SPEED, delta);
+    group.rotation.x = smoothPointer.current.y * TILT_STRENGTH;
+    group.rotation.y = smoothPointer.current.x * TILT_STRENGTH;
   });
 
   return <group ref={groupRef}>{children}</group>;
 }
 
-export default function ParticleSphereScene(props: ParticleSphereProps) {
+export default function ParticleSphereScene({ count }: { count: number }) {
   const reducedMotion = usePrefersReducedMotion();
 
   return (
@@ -217,7 +182,7 @@ export default function ParticleSphereScene(props: ParticleSphereProps) {
       >
         <ambientLight intensity={0.2} />
         <MouseTiltGroup>
-          <ParticleSphere {...props} />
+          <ParticleSphere count={count} />
         </MouseTiltGroup>
       </Canvas>
     </div>

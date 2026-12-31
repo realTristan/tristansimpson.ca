@@ -2,6 +2,7 @@ import * as z from "zod";
 
 export const MAX_MESSAGE_LENGTH = 500;
 export const MAX_HISTORY = 8;
+export const MAX_HISTORY_MESSAGE_LENGTH = 4000;
 
 export const messageContent = z
   .string()
@@ -15,7 +16,7 @@ export const chatInput = z.object({
     .array(
       z.object({
         role: z.enum(["user", "assistant"]),
-        content: z.string().max(4000),
+        content: z.string().max(MAX_HISTORY_MESSAGE_LENGTH),
       }),
     )
     .max(MAX_HISTORY)

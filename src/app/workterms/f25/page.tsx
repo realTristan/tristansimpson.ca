@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ReportPage, type Report } from "@/components/report-page";
+import { ReportPage } from "@/components/report/report-page";
+import type { Report } from "@/components/report/types";
 
 export const metadata: Metadata = {
   title: "Fall 2025 at TextNow",

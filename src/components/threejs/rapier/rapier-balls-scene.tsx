@@ -39,33 +39,48 @@ export default function RapierBallsScene({
           </Physics>
           <Loaded onLoad={onLoad} />
 
-          <ambientLight intensity={1} />
-          <spotLight
-            position={[20, 20, 25]}
-            penumbra={1}
-            angle={0.2}
-            color="white"
-            castShadow
-            shadow-mapSize={[512, 512]}
-          />
-          <directionalLight position={[0, 5, -4]} intensity={4} />
-          <directionalLight position={[0, -15, 0]} intensity={2} color={primaryColor} />
-          <EffectComposer multisampling={0} enableNormalPass>
-            <SSAO
-              samples={16}
-              radius={0.1}
-              intensity={20}
-              luminanceInfluence={0.6}
-              color={new Color("black")}
-              worldDistanceThreshold={0}
-              worldDistanceFalloff={0}
-              worldProximityThreshold={0}
-              worldProximityFalloff={0}
-            />
-          </EffectComposer>
+          <Lights />
+          <Shading />
         </Suspense>
       </Canvas>
     </div>
+  );
+}
+
+function Lights() {
+  return (
+    <>
+      <ambientLight intensity={1} />
+      <spotLight
+        position={[20, 20, 25]}
+        penumbra={1}
+        angle={0.2}
+        color="white"
+        castShadow
+        shadow-mapSize={[512, 512]}
+      />
+      <directionalLight position={[0, 5, -4]} intensity={4} />
+      <directionalLight position={[0, -15, 0]} intensity={2} color={primaryColor} />
+    </>
+  );
+}
+
+/** Darkens the spots where shapes meet. */
+function Shading() {
+  return (
+    <EffectComposer multisampling={0} enableNormalPass>
+      <SSAO
+        samples={16}
+        radius={0.1}
+        intensity={20}
+        luminanceInfluence={0.6}
+        color={new Color("black")}
+        worldDistanceThreshold={0}
+        worldDistanceFalloff={0}
+        worldProximityThreshold={0}
+        worldProximityFalloff={0}
+      />
+    </EffectComposer>
   );
 }
 

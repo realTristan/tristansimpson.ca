@@ -30,3 +30,8 @@ export function DetailCard({ title, icon: Icon, meta, children }: DetailCardProp
     </section>
   );
 }
+
+/** The bold start of a list item. */
+export function Label({ children }: { children: React.ReactNode }) {
+  return <span className="font-semibold text-white">{children}</span>;
+}

@@ -20,6 +20,7 @@ export function MagneticButton({ children, className }: MagneticButtonProps) {
 
   function handleMouseMove(e: React.MouseEvent) {
     const rect = ref.current?.getBoundingClientRect();
+
     if (!rect) {
       return;
     }

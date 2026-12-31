@@ -12,6 +12,7 @@ export const chatRouter = router({
       } catch (error) {
         // Details stay in the server log. Visitors get a message they can act on.
         console.error("[chat] Error generating response:", error);
+
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "I couldn't answer that right now. Try again, or email me instead.",

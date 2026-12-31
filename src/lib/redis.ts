@@ -15,15 +15,47 @@ const redis = url && token ? new Redis({ url, token }) : null;
 
 // Used when Redis is missing or down, so the limit never disappears entirely.
 // It is per server instance, so Redis is still the stricter option.
-const local = new Map<string, number>();
+const localCounts = new Map<string, number>();
+
+function removeOldCounts(windowId: number) {
+  for (const key of localCounts.keys()) {
+    if (!key.endsWith(`:${windowId}`)) {
+      localCounts.delete(key);
+    }
+  }
+}
 
 function countLocally(key: string, windowId: number): number {
-  for (const k of local.keys()) {
-    if (!k.endsWith(`:${windowId}`)) local.delete(k);
-  }
-  const count = (local.get(key) ?? 0) + 1;
-  local.set(key, count);
+  removeOldCounts(windowId);
+
+  const count = (localCounts.get(key) ?? 0) + 1;
+  localCounts.set(key, count);
+
   return count;
+}
+
+async function countInRedis(client: Redis, key: string, windowMs: number) {
+  const [count] = await client
+    .pipeline()
+    .incr(key)
+    .pexpire(key, windowMs)
+    .exec<[number, number]>();
+
+  return count;
+}
+
+async function countRequest(key: string, windowId: number, windowMs: number) {
+  if (!redis) {
+    return countLocally(key, windowId);
+  }
+
+  try {
+    return await countInRedis(redis, key, windowMs);
+  } catch (error) {
+    console.error("[rate-limit] Redis failed, counting locally:", error);
+
+    return countLocally(key, windowId);
+  }
 }
 
 export async function rateLimit(
@@ -31,20 +63,10 @@ export async function rateLimit(
   { maxRequests, windowMs }: RateLimitConfig,
 ): Promise<RateLimitResult> {
   const windowId = Math.floor(Date.now() / windowMs);
-  const windowKey = `${key}:${windowId}`;
-  let count: number;
+  const count = await countRequest(`${key}:${windowId}`, windowId, windowMs);
 
-  try {
-    if (!redis) throw new Error("Redis is not configured");
-    [count] = await redis
-      .pipeline()
-      .incr(windowKey)
-      .pexpire(windowKey, windowMs)
-      .exec<[number, number]>();
-  } catch (error) {
-    if (redis) console.error("[rate-limit] Redis failed, counting locally:", error);
-    count = countLocally(windowKey, windowId);
-  }
-
-  return { success: count <= maxRequests, reset: (windowId + 1) * windowMs };
+  return {
+    success: count <= maxRequests,
+    reset: (windowId + 1) * windowMs,
+  };
 }

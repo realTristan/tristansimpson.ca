@@ -1,34 +1,37 @@
-import { InstancedRigidBodies, type InstancedRigidBodyProps } from "@react-three/rapier";
-import { generateSphereInstances } from "./utils/generate-sphere-instances";
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { InstancedRigidBodies, type RapierRigidBody } from "@react-three/rapier";
 import { Vector3 } from "three";
 import { config } from "./utils/config";
+import { generateSphereInstances } from "./utils/generate-sphere-instances";
 
-const _impulse = new Vector3();
+const PULL_STRENGTH = 400;
+
+const impulse = new Vector3();
+
+function pullToCenter(sphere: RapierRigidBody, delta: number) {
+  impulse
+    .copy(sphere.translation())
+    .normalize()
+    .multiplyScalar(-PULL_STRENGTH * delta);
+
+  sphere.applyImpulse(impulse, true);
+}
 
 export function RapierRigidBodies() {
-  const instances: InstancedRigidBodyProps[] = generateSphereInstances(
-    config.numberOfSphereInstances,
+  const bodiesRef = useRef<RapierRigidBody[]>(null);
+  const instances = useMemo(
+    () => generateSphereInstances(config.numberOfSphereInstances),
+    [],
   );
 
-  const ref = useRef<any>(null);
-
   useFrame((_, delta) => {
-    if (!ref.current) return;
-
-    ref.current.forEach((sphere: any) => {
-      _impulse
-        .copy(sphere.translation())
-        .normalize()
-        .multiplyScalar(-400 * delta);
-      sphere.applyImpulse(_impulse);
-    });
+    bodiesRef.current?.forEach((sphere) => pullToCenter(sphere, delta));
   });
 
   return (
     <InstancedRigidBodies
-      ref={ref}
+      ref={bodiesRef}
       linearDamping={0.65}
       angularDamping={0.95}
       instances={instances}

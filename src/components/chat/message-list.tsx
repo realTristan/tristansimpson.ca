@@ -1,0 +1,129 @@
+import { useEffect, useRef } from "react";
+import ReactMarkdown from "react-markdown";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import type { Message } from "@/lib/chat-storage";
+import { cn } from "@/lib/utils";
+
+const DOT_DELAYS = [0, 0.2, 0.4];
+
+const WELCOME: Message = {
+  id: "welcome",
+  role: "assistant",
+  content:
+    "Hi! Ask me about my work at YNCU, projects like Hermes and Versa, or anything technical.",
+};
+
+const SUGGESTIONS = [
+  "What did you build at YNCU?",
+  "How does Hermes search so fast?",
+  "Why did you rewrite Versa in Rust?",
+];
+
+function MessageBubble({ message }: { message: Message }) {
+  const isUser = message.role === "user";
+
+  return (
+    <div
+      className={cn(
+        "max-w-[90%] rounded-lg p-4 leading-relaxed break-words sm:max-w-[80%] [&_a]:text-blue-400 [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_ul]:list-disc",
+        isUser ? "ml-auto bg-blue-500/20 text-white" : "bg-white/5 text-gray-200",
+      )}
+    >
+      <ReactMarkdown>{message.content}</ReactMarkdown>
+    </div>
+  );
+}
+
+interface SuggestionsProps {
+  disabled: boolean;
+  onSelect: (text: string) => void;
+}
+
+function Suggestions({ disabled, onSelect }: SuggestionsProps) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {SUGGESTIONS.map((text) => (
+        <button
+          key={text}
+          type="button"
+          disabled={disabled}
+          onClick={() => onSelect(text)}
+          className="min-h-11 rounded-lg border border-white/10 px-4 py-2 text-left text-sm text-gray-200 transition-colors hover:border-blue-500 hover:text-blue-400"
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function TypingIndicator() {
+  return (
+    <div
+      role="status"
+      aria-label="Writing a reply"
+      className="flex w-fit items-center gap-2 rounded-lg bg-white/5 p-4"
+    >
+      {DOT_DELAYS.map((delay) => (
+        <span
+          key={delay}
+          className="size-2 animate-bounce rounded-full bg-blue-500"
+          style={{ animationDelay: `${delay}s` }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function ErrorMessage({ children }: { children: React.ReactNode }) {
+  return (
+    <p
+      role="alert"
+      className="w-fit max-w-[90%] rounded-lg bg-red-500/20 p-4 text-red-200"
+    >
+      {children}
+    </p>
+  );
+}
+
+interface MessageListProps {
+  messages: Message[];
+  isLoading: boolean;
+  error?: string;
+  onSuggestion: (text: string) => void;
+}
+
+export function MessageList({
+  messages,
+  isLoading,
+  error,
+  onSuggestion,
+}: MessageListProps) {
+  const endRef = useRef<HTMLDivElement>(null);
+  const isEmpty = messages.length === 0;
+
+  useEffect(() => {
+    if (isEmpty) {
+      return;
+    }
+
+    const viewport = endRef.current?.closest("[data-radix-scroll-area-viewport]");
+    viewport?.scrollTo({ top: viewport.scrollHeight });
+  }, [messages, isEmpty, isLoading, error]);
+
+  return (
+    <ScrollArea className="h-[min(500px,55svh)] w-full">
+      <div role="log" aria-live="polite" className="flex flex-col gap-4 p-4">
+        {[WELCOME, ...messages].map((message) => (
+          <MessageBubble key={message.id} message={message} />
+        ))}
+
+        {isEmpty && <Suggestions disabled={isLoading} onSelect={onSuggestion} />}
+        {isLoading && <TypingIndicator />}
+        {error && <ErrorMessage>{error}</ErrorMessage>}
+
+        <div ref={endRef} />
+      </div>
+    </ScrollArea>
+  );
+}

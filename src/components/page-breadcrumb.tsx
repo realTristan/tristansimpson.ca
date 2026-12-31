@@ -22,6 +22,7 @@ export function PageBreadcrumb({ segments }: { segments: BreadcrumbSegment[] }) 
       <BreadcrumbList>
         {segments.map((segment, i) => {
           const isLast = i === segments.length - 1;
+
           return (
             <React.Fragment key={i}>
               {i > 0 && <BreadcrumbSeparator />}

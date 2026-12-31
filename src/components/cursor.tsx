@@ -1,46 +1,69 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useHasMouse } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
 const INTERACTIVE = "a, button, [role='button'], [role='link']";
 
-export function Cursor() {
-  const hasMouse = useHasMouse();
-  const cursorRef = useRef<HTMLDivElement>(null);
+function isInteractive(target: EventTarget | null) {
+  return target instanceof Element && target.closest(INTERACTIVE) !== null;
+}
+
+function moveTo(cursor: HTMLElement, { clientX, clientY }: MouseEvent) {
+  cursor.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
+  cursor.style.opacity = "1";
+}
+
+/** Follows the mouse, and reports whether it is over something clickable. */
+function useCursor(cursorRef: RefObject<HTMLElement | null>, enabled: boolean) {
   const [active, setActive] = useState(false);
 
   useEffect(() => {
-    if (!hasMouse) return;
+    if (!enabled) {
+      return;
+    }
 
-    const onMove = (e: MouseEvent) => {
-      const el = cursorRef.current;
-      if (!el) return;
-      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      el.style.opacity = "1";
+    const page = document.documentElement;
+
+    const handleMove = (event: MouseEvent) => {
+      if (cursorRef.current) {
+        moveTo(cursorRef.current, event);
+      }
     };
 
-    const onOver = (e: MouseEvent) => {
-      setActive(e.target instanceof Element && e.target.closest(INTERACTIVE) !== null);
+    const handleOver = (event: MouseEvent) => {
+      setActive(isInteractive(event.target));
     };
 
-    const onLeave = () => {
-      if (cursorRef.current) cursorRef.current.style.opacity = "0";
+    const handleLeave = () => {
+      if (cursorRef.current) {
+        cursorRef.current.style.opacity = "0";
+      }
     };
 
-    document.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseover", onOver, { passive: true });
-    document.documentElement.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mousemove", handleMove, { passive: true });
+    document.addEventListener("mouseover", handleOver, { passive: true });
+    page.addEventListener("mouseleave", handleLeave);
 
     return () => {
-      document.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onOver);
-      document.documentElement.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mousemove", handleMove);
+      document.removeEventListener("mouseover", handleOver);
+      page.removeEventListener("mouseleave", handleLeave);
     };
-  }, [hasMouse]);
+  }, [cursorRef, enabled]);
 
-  if (!hasMouse) return null;
+  return active;
+}
+
+export function Cursor() {
+  const hasMouse = useHasMouse();
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const active = useCursor(cursorRef, Boolean(hasMouse));
+
+  if (!hasMouse) {
+    return null;
+  }
 
   return (
     <div

@@ -3,12 +3,23 @@
 import { Center } from "@react-three/drei";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "@/hooks/use-mobile";
-import * as THREE from "three";
-import { Box3, Vector3 } from "three";
+import { Box3, Vector3, type Camera, type Object3D, type PointLight } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import { usePrefersReducedMotion } from "@/hooks/use-mobile";
+import { usePointer } from "@/hooks/use-pointer";
 import { AmbientParticlesInner } from "./ambient-particles";
+import { MAX_FRAME_TIME } from "./shared/particles";
+
+/** Camera height, as a share of the model's height. */
+const EYE_LEVEL = 0.3;
+
+const LIGHT_RANGE_X = 4;
+const LIGHT_RANGE_Y = 4.5;
+const LIGHT_OFFSET_Y = 1.1;
+
+/** Where the light aims until the mouse first moves. */
+const LIGHT_START = { x: 0, y: 0.2 };
 
 export interface StatueFraming {
   lift: number;
@@ -65,85 +76,76 @@ interface ModelProps {
   onLoad: () => void;
 }
 
+/** Places the camera to fit the model, and returns how far to lift the model. */
+function frameModel(model: Object3D, camera: Camera, framing: StatueFraming) {
+  const size = new Box3().setFromObject(model).getSize(new Vector3());
+  const eyeLevel = size.y * EYE_LEVEL;
+  const distance = Math.max(size.x, size.y, size.z) * framing.distance;
+
+  camera.position.set(0, eyeLevel, distance);
+  camera.lookAt(framing.lookAtX, eyeLevel, 0);
+
+  return size.y * framing.lift;
+}
+
+/** A light that slowly follows the mouse. */
+function PointerLight() {
+  const lightRef = useRef<PointLight>(null);
+  const pointer = usePointer(LIGHT_START);
+
+  useFrame((_, delta) => {
+    const light = lightRef.current;
+
+    if (!light || delta > MAX_FRAME_TIME) {
+      return;
+    }
+
+    const targetX = pointer.current.x * LIGHT_RANGE_X;
+    const targetY = pointer.current.y * LIGHT_RANGE_Y + LIGHT_OFFSET_Y;
+
+    light.position.x += (targetX - light.position.x) * 2 * delta;
+    light.position.y += (targetY - light.position.y) * delta;
+  });
+
+  return (
+    <pointLight
+      ref={lightRef}
+      position={[30, 3, 1.8]}
+      distance={6}
+      decay={2.5}
+      intensity={0.45}
+      color={0xfff0e5}
+    />
+  );
+}
+
 function Model({ modelPath, framing, onLoad }: ModelProps) {
   const [lift, setLift] = useState(0);
   const hasInitialized = useRef(false);
+  const camera = useThree((state) => state.camera);
 
-  const gltf = useLoader(GLTFLoader, modelPath, (loader) => {
+  const { scene } = useLoader(GLTFLoader, modelPath, (loader) => {
     loader.setMeshoptDecoder(MeshoptDecoder);
   });
 
-  const modelRef = useRef<THREE.Object3D>(null);
-  const lightRef = useRef<THREE.PointLight>(null);
-  const { camera } = useThree();
-  const prevTime = useRef(0);
-  const pointer = useRef({ x: 0, y: 0 });
-
   useEffect(() => {
-    if (!gltf.scene || hasInitialized.current) {
+    if (hasInitialized.current) {
       return;
     }
 
     hasInitialized.current = true;
-
-    const box = new Box3().setFromObject(gltf.scene);
-    const size = box.getSize(new Vector3());
-    setLift(size.y * framing.lift);
-
-    const distance = Math.max(size.x, size.y, size.z) * framing.distance;
-    camera.position.set(0, size.y * 0.3, distance);
-    camera.lookAt(framing.lookAtX, size.y * 0.3, 0);
-
+    setLift(frameModel(scene, camera, framing));
     onLoad();
-  }, [gltf, camera, framing, onLoad]);
-
-  useEffect(() => {
-    const onMouse = (e: MouseEvent) => {
-      pointer.current.x = (e.clientX / window.innerWidth - 0.5) * 8;
-      pointer.current.y = (e.clientY / window.innerHeight - 0.4) * 9;
-    };
-
-    window.addEventListener("mousemove", onMouse);
-    return () => window.removeEventListener("mousemove", onMouse);
-  }, []);
-
-  useFrame((state) => {
-    const t = state.clock.elapsedTime;
-    const dt = t - prevTime.current;
-    prevTime.current = t;
-
-    if (dt > 0.1) {
-      return;
-    }
-
-    if (lightRef.current) {
-      lightRef.current.position.x +=
-        (pointer.current.x - lightRef.current.position.x) * 2 * dt;
-
-      lightRef.current.position.y -=
-        (pointer.current.y + lightRef.current.position.y - 2) * dt;
-    }
-  });
-
-  if (!gltf.scene) {
-    return null;
-  }
+  }, [scene, camera, framing, onLoad]);
 
   return (
     <group position={[framing.offsetX, lift, 0]}>
       <Center>
-        <primitive ref={modelRef} object={gltf.scene} />
+        <primitive object={scene} />
         <directionalLight position={[-10, 10, -10]} intensity={0.08} />
         <directionalLight position={[10, 10, 10]} intensity={0.06} />
         <directionalLight position={[-5, 0, -8]} intensity={0.12} color={0x88ccff} />
-        <pointLight
-          ref={lightRef}
-          position={[30, 3, 1.8]}
-          distance={6}
-          decay={2.5}
-          intensity={0.45}
-          color={0xfff0e5}
-        />
+        <PointerLight />
       </Center>
     </group>
   );

@@ -1,87 +1,109 @@
+import { useState } from "react";
+import { animated, useSpring } from "@react-spring/three";
 import { RigidBody } from "@react-three/rapier";
-import { Box, Cylinder, Sphere, Cone } from "@react-three/drei";
 import { config } from "./utils/config";
-import { useSpring, animated } from "@react-spring/three";
-import React, { useState } from "react";
 
-const shapes = [
-  { pos: [-6, -4, -6], rot: [0.2, 0.3, 0.1], type: "box" },
-  { pos: [6, -4, -6], rot: [0.4, 0.1, 0.2], type: "sphere" },
-  { pos: [-6, -4, 6], rot: [0.1, 0.4, 0.3], type: "pyramid" },
-  { pos: [6, -4, 6], rot: [0.3, 0.2, 0.4], type: "cylinder" },
-  { pos: [-7, 2, -7], rot: [0.4, 0.1, 0.2], type: "sphere" },
-  { pos: [7, 3, -7], rot: [0.1, 0.4, 0.3], type: "pyramid" },
-  { pos: [-7, 2, 7], rot: [0.3, 0.2, 0.4], type: "cylinder" },
-  { pos: [7, 0, 7], rot: [0.2, 0.3, 0.1], type: "box" },
-];
+type Vector = [number, number, number];
+type ShapeType = "box" | "sphere" | "pyramid" | "cylinder";
 
-export function StaticShapes({ animateIn = true }: { animateIn?: boolean }) {
-  return (
-    <>
-      {shapes.map((shape, i) => (
-        <AnimatedShape
-          key={i}
-          shape={shape}
-          material={config.materials.shapes}
-          delay={i * 80}
-          animateIn={animateIn}
-        />
-      ))}
-    </>
-  );
+interface Shape {
+  position: Vector;
+  rotation: Vector;
+  type: ShapeType;
 }
 
-function AnimatedShape({ shape, material, delay, animateIn }: any) {
-  const [done, setDone] = useState(false);
+const SIZE = 2;
+const START_HEIGHT = 20;
+const DELAY_STEP = 80;
+const SPRING = { mass: 1, tension: 120, friction: 18 };
 
-  const scale = 2;
+const shapes: Shape[] = [
+  { position: [-6, -4, -6], rotation: [0.2, 0.3, 0.1], type: "box" },
+  { position: [6, -4, -6], rotation: [0.4, 0.1, 0.2], type: "sphere" },
+  { position: [-6, -4, 6], rotation: [0.1, 0.4, 0.3], type: "pyramid" },
+  { position: [6, -4, 6], rotation: [0.3, 0.2, 0.4], type: "cylinder" },
+  { position: [-7, 2, -7], rotation: [0.4, 0.1, 0.2], type: "sphere" },
+  { position: [7, 3, -7], rotation: [0.1, 0.4, 0.3], type: "pyramid" },
+  { position: [-7, 2, 7], rotation: [0.3, 0.2, 0.4], type: "cylinder" },
+  { position: [7, 0, 7], rotation: [0.2, 0.3, 0.1], type: "box" },
+];
 
-  const spring = useSpring({
-    from: { position: [shape.pos[0], 20, shape.pos[2]] },
-    to: { position: animateIn ? shape.pos : [shape.pos[0], 20, shape.pos[2]] },
-    config: { mass: 1, tension: 120, friction: 18 },
-    delay,
-    onRest: () => setDone(true),
-  });
-
-  if (!done && animateIn) {
-    return (
-      <animated.mesh position={spring.position as any} rotation={shape.rot}>
-        {shape.type === "box" && <boxGeometry args={[scale, scale, scale]} />}
-        {shape.type === "cylinder" && (
-          <cylinderGeometry args={[scale / 2, scale / 2, scale * 2, 32]} />
-        )}
-        {shape.type === "sphere" && <sphereGeometry args={[scale / 1.5, 32, 32]} />}
-        {shape.type === "pyramid" && <coneGeometry args={[scale / 1.5, scale * 2, 4]} />}
-        <primitive object={material} attach="material" />
-      </animated.mesh>
-    );
+function ShapeGeometry({ type }: { type: ShapeType }) {
+  switch (type) {
+    case "box":
+      return <boxGeometry args={[SIZE, SIZE, SIZE]} />;
+    case "cylinder":
+      return <cylinderGeometry args={[SIZE / 2, SIZE / 2, SIZE * 2, 32]} />;
+    case "sphere":
+      return <sphereGeometry args={[SIZE / 1.5, 32, 32]} />;
+    case "pyramid":
+      return <coneGeometry args={[SIZE / 1.5, SIZE * 2, 4]} />;
   }
+}
 
-  // After animation, render as a physics object
+/** A shape the balls can bounce off. */
+function SolidShape({ shape }: { shape: Shape }) {
   return (
     <RigidBody
       type="fixed"
-      position={shape.pos}
-      rotation={shape.rot}
+      position={shape.position}
+      rotation={shape.rotation}
       colliders="cuboid"
       friction={1}
       restitution={0.2}
       density={1}
     >
-      {shape.type === "box" && <Box args={[scale, scale, scale]} material={material} />}
-
-      {shape.type === "cylinder" && (
-        <Cylinder args={[scale / 2, scale / 2, scale * 2, 32]} material={material} />
-      )}
-
-      {shape.type === "sphere" && (
-        <Sphere args={[scale / 1.5, 32, 32]} material={material} />
-      )}
-
-      {shape.type === "pyramid" && (
-        <Cone args={[scale / 1.5, scale * 2, 4]} material={material} />
-      )}
+      <mesh material={config.materials.shapes}>
+        <ShapeGeometry type={shape.type} />
+      </mesh>
     </RigidBody>
   );
+}
+
+interface AnimatedShapeProps {
+  shape: Shape;
+  delay: number;
+  animateIn: boolean;
+}
+
+/** Drops into place, then becomes solid. */
+function AnimatedShape({ shape, delay, animateIn }: AnimatedShapeProps) {
+  const [hasLanded, setHasLanded] = useState(false);
+
+  const [x, , z] = shape.position;
+  const start: Vector = [x, START_HEIGHT, z];
+
+  const { position } = useSpring({
+    from: { position: start },
+    to: { position: animateIn ? shape.position : start },
+    config: SPRING,
+    delay,
+    onRest: () => setHasLanded(true),
+  });
+
+  if (hasLanded || !animateIn) {
+    return <SolidShape shape={shape} />;
+  }
+
+  return (
+    <animated.mesh
+      // Spring values are missing from the types of animated.mesh
+      position={position as unknown as Vector}
+      rotation={shape.rotation}
+      material={config.materials.shapes}
+    >
+      <ShapeGeometry type={shape.type} />
+    </animated.mesh>
+  );
+}
+
+export function StaticShapes({ animateIn = true }: { animateIn?: boolean }) {
+  return shapes.map((shape, index) => (
+    <AnimatedShape
+      key={index}
+      shape={shape}
+      delay={index * DELAY_STEP}
+      animateIn={animateIn}
+    />
+  ));
 }

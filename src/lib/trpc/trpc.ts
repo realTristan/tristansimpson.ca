@@ -21,6 +21,7 @@ export const rateLimitedProcedure = (config: RateLimitConfig) =>
 
     if (!success) {
       const seconds = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
+
       throw new TRPCError({
         code: "TOO_MANY_REQUESTS",
         message: `That's a lot of questions! Try again in ${seconds} seconds.`,
