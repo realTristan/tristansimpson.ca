@@ -15,29 +15,30 @@ const report: Report = {
   facts: ["Summer 2025", "Kitchener, Ontario"],
 
   summary:
-    "Four months as a Full Stack Developer at a credit union, building systems that employees and members use every day.",
+    "I spent four months as a Full Stack Developer at YNCU, building stuff that employees and members use every day.",
   introduction:
-    "Before YNCU, I loved programming but had no real understanding of how software affects people's daily lives. It clicked when I worked alongside loan officers and saw our systems remove thousands of hours of manual work. The code was making people's jobs easier.",
+    "Before YNCU, I loved programming but I didn't really get how much software affects people's day-to-day. Then I started working with loan officers and watched our systems wipe out thousands of hours of manual work. That's when it clicked: the code I was writing was actually making people's jobs easier.",
   employer: {
-    about: "A credit union that serves members across Ontario.",
+    about: "YNCU is a credit union with members across Ontario.",
     overview: [
       "Owned by its members",
       "Focused on digital banking and member experience",
-      "Uses technology to run more efficiently",
+      "Uses tech to cut down on manual work",
     ],
     relevance:
-      "The work covers full-stack development, databases, security and connecting different systems. It put what I learned in class to use on problems that affect thousands of people.",
+      "It's a bit of everything: full-stack development, databases, security, and getting different systems to talk to each other. I got to take what I learned in class and use it on problems that affect thousands of people.",
   },
   roleSummary:
-    "My projects saved the credit union over half a million dollars, made banking easier to reach for thousands of members, and improved the daily work of hundreds of employees.",
+    "My projects saved the credit union over half a million dollars, made banking easier for thousands of members, and made the workday better for hundreds of employees.",
   built: [
     {
       title: "Commercial Loan Origination System (CLOS)",
       text: (
         <>
-          Led design, development, data modelling, DevOps, security and user acceptance
-          testing, and integrated Fiserv DNA for real-time banking data.{" "}
-          <strong>Saved $500,000 at launch and $80,000 a year.</strong>
+          I led this one through design, development, data modelling, DevOps, security,
+          and user testing. It&apos;s hooked up to Fiserv DNA, so the banking data&apos;s
+          in real time.{" "}
+          <strong>It saved $500,000 at launch and saves another $80,000 a year.</strong>
         </>
       ),
     },
@@ -45,11 +46,11 @@ const report: Report = {
       title: "Account Opening System & ID Verification",
       text: (
         <>
-          Built the Account Opening System with our CRM team on Salesforce, which brought
-          in <strong>1,000+ new memberships online.</strong> Designed, built and deployed
-          our ID verification system in under two months. It processed{" "}
-          <strong>20,000+ IDs and removed 10,000+ hours</strong> of manual checks in
-          branches.
+          I built the Account Opening System on Salesforce with our CRM team, and
+          it&apos;s brought in <strong>1,000+ new memberships online.</strong> I also
+          designed, built, and shipped our ID verification system in under two months.
+          It&apos;s processed <strong>20,000+ IDs and saved 10,000+ hours</strong> of
+          checking them by hand in branches.
         </>
       ),
     },
@@ -57,10 +58,10 @@ const report: Report = {
       title: "YNCU Tools Refactor",
       text: (
         <>
-          Led the redesign and refactor of a platform with 20,000+ lines of code, using
-          React Hook Form, Zod and TanStack.{" "}
+          I led the redesign and refactor of the whole platform (20,000+ lines of code)
+          with React Hook Form, Zod, and TanStack.{" "}
           <strong>
-            It runs 10x faster in a fifth of the code, with dozens of accessibility
+            It&apos;s 10x faster with a fifth of the code, plus dozens of accessibility
             improvements.
           </strong>
         </>
@@ -71,19 +72,19 @@ const report: Report = {
       text: (
         <>
           The Mortgage Campaign brought in <strong>100+ leads and $30,000+.</strong> The
-          Applicant Dashboard processed <strong>1,000+ applications</strong>, and together
-          with the Workspace Dashboard it <strong>saves $22,000 a year.</strong>
+          Applicant Dashboard has handled <strong>1,000+ applications</strong>. Add in the
+          Workspace Dashboard and the two of them <strong>save $22,000 a year.</strong>
         </>
       ),
     },
     {
       title: "Go Applications",
-      text: "Led the development of smaller applications in Go, which run faster and use fewer resources.",
+      text: "I also led some smaller apps in Go. They're faster and don't use as many resources.",
     },
   ],
   learned: [
-    "Banking software needs to be rock solid. When you handle people's money and personal information, there's no room for mistakes. I learned to build secure systems that hold up under thousands of users.",
-    "I also learned to break down big, messy problems. The 20,000-line YNCU Tools codebase seemed impossible at first, so I worked through it piece by piece. Now I'm comfortable jumping into a project no matter how complicated it looks.",
+    "Banking software has to be rock solid. It's people's money and personal info, so you can't really afford to mess up. I learned how to build secure systems that don't fall over when thousands of people are using them.",
+    "I also got a lot better at big, messy problems. The YNCU Tools codebase was 20,000 lines and looked impossible at first, so I just went through it piece by piece. Now I'm fine jumping into pretty much any project, even if it looks complicated.",
   ],
   goals: [
     {
@@ -123,13 +124,13 @@ const report: Report = {
     },
   ],
   next: [
-    "Algorithms and databases felt abstract in school. Now, when I'm optimizing a slow query or designing a new system, I understand why they matter.",
-    "This term got me interested in fintech and how people manage their money. Handling loan applications and sensitive financial data prepared me for the complex, high-stakes projects I want to work on after graduation.",
+    "Algorithms and databases felt pretty abstract in school. Now when I'm fixing a slow query or designing something new, I get why they matter.",
+    "This term also got me into fintech and how people manage their money. I've now worked with loan applications and sensitive financial data, so I feel ready for the bigger, high-stakes projects I want to work on after I graduate.",
   ],
   thanks: [
-    "Thank you to the whole YNCU technology team for your mentorship, and for trusting me with bigger projects as the term went on.",
-    "Thank you to my supervisors and every team we worked with for your patience, and to the University of Guelph co-op program for making this possible.",
-    "And thank you Matt, Jeremy, Alex and Rabo for your support and guidance all term.",
+    "Thanks to the whole YNCU tech team for the mentorship, and for trusting me with bigger projects as the term went on.",
+    "Thanks to my supervisors and every team we worked with for being so patient, and to the University of Guelph co-op program for making it happen.",
+    "And thanks Matt, Jeremy, Alex, and Rabo for all your help this term.",
   ],
 };
 

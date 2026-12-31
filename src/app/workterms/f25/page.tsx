@@ -15,30 +15,30 @@ const report: Report = {
   facts: ["Fall 2025", "Remote / Waterloo, Ontario"],
 
   summary:
-    "Four months of automation as a Software Developer: 20+ projects led and 200+ n8n workflows built for teams across the company.",
+    "I spent four months at TextNow automating things. I led 20+ projects and built 200+ n8n workflows for teams across the company.",
   introduction:
-    "Before TextNow, I knew how to program but had little experience with automation. This term changed how I think about connecting systems. It clicked when I saw our workflows remove hundreds of hours of manual work, and whole teams get that time back.",
+    "Before TextNow, I knew how to program but I hadn't done much automation. This term changed how I think about connecting systems. It clicked when I saw our workflows save hundreds of hours of manual work and whole teams got that time back.",
   employer: {
     about:
-      "A telecommunications company that gives millions of people free calling and messaging.",
+      "TextNow is a telecom company that gives millions of people free calling and texting.",
     overview: [
-      "Serves millions of users around the world",
-      "Invests in automation, workflows and data pipelines",
-      "Uses technology to run more efficiently",
+      "Millions of users around the world",
+      "Big on automation, workflows, and data pipelines",
+      "Uses tech to cut down on manual work",
     ],
     relevance:
-      "The work covers workflow automation, data pipelines and API integrations. It put what I learned in class to use on problems that affect thousands of people.",
+      "It's workflow automation, data pipelines, and a lot of API integrations. I got to take what I learned in class and use it on problems that affect thousands of people.",
   },
   roleSummary:
-    "I led 20+ projects from idea to deployment, working mainly with n8n, Python and PostgreSQL. Each one solved a real problem for a team.",
+    "I led 20+ projects from idea to deployment, mostly with n8n, Python, and PostgreSQL. Every one of them fixed a real problem for a team.",
   built: [
     {
       title: "Customer Support Copilot",
       text: (
         <>
-          Built with our Customer Care team, using n8n and pgvector. It automates support
-          work, improves response times and{" "}
-          <strong>saves more than $15,000 a year.</strong>
+          I built this with our Customer Care team using n8n and pgvector. It automates
+          support work, gets customers answers faster, and{" "}
+          <strong>saves $15,000+ a year.</strong>
         </>
       ),
     },
@@ -46,28 +46,29 @@ const report: Report = {
       title: "Workflow Automation",
       text: (
         <>
-          Built <strong>200+ n8n workflows</strong> for several departments, connected to
-          20+ external APIs including Salesforce, Slack and Jira. They removed hundreds of
-          hours of manual work and keep data consistent between systems.
+          I built <strong>200+ n8n workflows</strong> for a bunch of departments and
+          hooked them up to 20+ APIs like Salesforce, Slack, and Jira. They&apos;ve saved
+          hundreds of hours of manual work, and they keep the data in sync between
+          systems.
         </>
       ),
     },
     {
       title: "Automatic Documentation",
-      text: "Built systems that write technical documentation and keep it current as the code changes.",
+      text: "I built systems that write our technical docs and update them when the code changes.",
     },
     {
       title: "Snowflake Data Pipelines",
-      text: "Designed and built pipelines that sync data in real time, process thousands of records and feed the company's analytics.",
+      text: "I designed and built pipelines that sync data in real time. They go through thousands of records and feed the company's analytics.",
     },
     {
       title: "MCP Servers & TestRail Automation",
-      text: "Built MCP (Model Context Protocol) servers that connect AI tools to our systems, and automated TestRail workflows so test coverage is easier to track.",
+      text: "I built MCP (Model Context Protocol) servers so AI tools can talk to our systems. I also automated our TestRail workflows, so it's easier to see what's tested and what isn't.",
     },
   ],
   learned: [
-    "When a system connects 20+ APIs, there's no room for brittle integrations. I learned to build workflows that handle failures and recover on their own.",
-    "I also learned to see the bigger picture: how systems connect, where data gets stuck, and what would help a whole team. Now I'm comfortable designing a complex integration from scratch.",
+    "When you're connecting 20+ APIs, something's going to break. I learned how to build workflows that can handle that and recover on their own.",
+    "I also got better at seeing the bigger picture, like how systems connect, where data gets stuck, and what would actually help a whole team. Now I'm comfortable designing a complex integration from scratch.",
   ],
   goals: [
     {
@@ -107,12 +108,12 @@ const report: Report = {
     },
   ],
   next: [
-    "APIs and databases felt abstract in school. Now, when I'm connecting several systems or optimizing a data pipeline, I understand why they matter and how they fit together.",
-    "I'd like to keep working on projects that connect many systems after graduation. I'm most excited about where AI and automation meet, especially after building the Customer Support Copilot.",
+    "APIs and databases felt pretty abstract in school. Now when I'm connecting a bunch of systems or speeding up a data pipeline, I get why they matter and how they fit together.",
+    "After I graduate, I'd love to keep working on projects that connect a lot of systems. I'm most excited about mixing AI with automation, especially after building the Customer Support Copilot.",
   ],
   thanks: [
-    "Thank you to the TextNow automation and integration team for your mentorship, and for trusting me to lead so many projects.",
-    "Thank you to my supervisors and every team we worked with for your patience, and to the University of Guelph co-op program for making this possible.",
+    "Thanks to the TextNow automation and integration team for the mentorship, and for trusting me to lead so many projects.",
+    "Thanks to my supervisors and every team we worked with for being so patient, and to the University of Guelph co-op program for making it happen.",
   ],
 };
 

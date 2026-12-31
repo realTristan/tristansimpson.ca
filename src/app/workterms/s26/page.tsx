@@ -15,59 +15,59 @@ const report: Report = {
   facts: ["Summer 2026", "Waterloo, Ontario"],
   tags: ["Ruby on Rails", "React", "SQL", "Snowflake", "Python", "n8n", "JavaScript"],
   summary:
-    "I'm back at TextNow for my second co-op term. Last fall I was mostly building n8n workflows; this time I'm building full-stack dashboards.",
+    "I'm back at TextNow for my second co-op term. Last fall I was mostly building n8n workflows. This time it's full-stack dashboards.",
   introduction:
-    "My Fall 2025 term was all about workflow automation and n8n. When I came back for Summer 2026, the focus shifted to internal dashboards and analytics tools that teams use every day. I've been working across Ruby on Rails, React, Snowflake, Python, and n8n, and it's been a lot faster than last term. Shipping eight systems in the first month taught me that writing the code is usually the easy part. The hard part is figuring out what people actually need and getting something useful in front of them quickly.",
+    "Fall 2025 was all workflow automation and n8n. This summer I'm building internal dashboards and analytics tools that teams use every day. I'm bouncing between Ruby on Rails, React, Snowflake, Python, and n8n, and it's moving a lot faster than last term. I shipped eight systems in the first month, and honestly, writing the code is usually the easy part. It's harder to figure out what people actually need and get something useful in front of them quickly.",
   employer: {
     about:
-      "A telecommunications company that gives millions of people free calling and messaging.",
+      "TextNow is a telecom company that gives millions of people free calling and texting.",
     overview: [
-      "Serves millions of users around the world",
-      "Builds its own dashboards, analytics tools and AI integrations",
-      "Hosts the internal tools it depends on",
+      "Millions of users around the world",
+      "Builds its own dashboards, analytics tools, and AI integrations",
+      "Hosts its own internal tools",
     ],
     relevance:
-      "TextNow's internal tooling covers a lot of what you learn in comp sci: SQL and relational databases, Rails APIs, React frontends, Snowflake for data, and integrations with a bunch of third-party services. It's a good place to take classroom concepts and apply them to work that affects how teams work day to day.",
+      "The internal tools here cover a lot of what you learn in comp sci: SQL and relational databases, Rails APIs, React frontends, Snowflake for data, and a bunch of third-party integrations. It's a good place to take what you learned in class and use it on stuff that teams rely on every day.",
   },
   roleSummary:
-    "I'm leading full-stack dashboard work across the company. About a month in, I've shipped eight production systems for HR, Legal, Customer Care, and Engineering.",
+    "I'm leading full-stack dashboard work across the company. I'm about a month in and I've already shipped eight production systems for HR, Legal, Customer Care, and Engineering.",
   built: [
     {
       title: "AI Analytics Dashboard",
-      text: "The biggest project so far. Built a dashboard for pulling, cleaning, and visualizing AI usage across the company. Integrated with Snowflake, Rails, and React, and connected to dozens of APIs (Claude, OpenAI, Cursor, and others).",
+      text: "This is the biggest one so far. It pulls in AI usage from across the company, cleans it up, and shows it all in one dashboard. It's built with Snowflake, Rails, and React, and it's hooked up to dozens of APIs (Claude, OpenAI, Cursor, and others).",
     },
     {
       title: "Metrics Dashboard Builder",
-      text: "Built a Wix-style website builder so teams can create their own metrics dashboards without writing code. Runs entirely on TextNow infrastructure.",
+      text: "It's basically Wix, but for metrics dashboards. Teams can build their own without writing any code, and it all runs on TextNow's infrastructure.",
     },
     {
       title: "HR Analytics Dashboard",
-      text: "Gave HR a place to see turnover, terminations, hires, new co-ops, promotions, and other workforce metrics in one spot.",
+      text: "HR can now see turnover, terminations, hires, new co-ops, promotions, and other workforce metrics all in one spot.",
     },
     {
       title: "Paid Time Off Dashboard",
-      text: "Full Dayforce integration showing upcoming PTO by org, user, and team. Also flags work that might not get done because someone's going on leave, so managers can plan around it.",
+      text: "This one's fully integrated with Dayforce and shows upcoming PTO by org, user, and team. It also flags work that might not get done because someone's going on leave, so managers can plan around it.",
     },
     {
       title: "Full DPIA Dashboard",
-      text: "Built the full Data Protection Impact Assessment workflow and dashboard so Legal can run the whole DPIA process in one place, from intake through review and approval.",
+      text: "DPIA stands for Data Protection Impact Assessment. I built the whole workflow and dashboard, so Legal can do everything in one place, from intake to review to approval.",
     },
     {
       title: "Care Copilot",
-      text: "Hooked up Confluence vector search and an AI agent inside Zendesk so Customer Care agents can pull up relevant docs while they're talking to customers.",
+      text: "I hooked up Confluence vector search and an AI agent inside Zendesk, so Customer Care agents can pull up the right docs while they're talking to customers.",
     },
     {
       title: "Recognition Dashboard",
-      text: "Built charts and metrics so teams can see how they're recognizing each other's work.",
+      text: "I built charts and metrics so teams can see how they're recognizing each other's work.",
     },
     {
       title: "Unit Testing Agent",
-      text: "Built an agent that generates unit tests automatically when someone opens a new GitHub pull request.",
+      text: "I built an agent that writes unit tests automatically whenever someone opens a GitHub pull request.",
     },
   ],
   learned: [
-    "Coming back for a second term made a big difference. I already knew the team and the tooling, so I could hit the ground running. Shipping eight dashboards in a month also showed me what happens when you move fast without thinking about architecture first. The AI Analytics Dashboard especially forced me to get serious about normalizing data, caching, and making complex analytics actually readable.",
-    "The main shift from Fall 2025 is going from n8n automation to full-stack product work. The Metrics Dashboard Builder (basically a no-code site builder on our own infra) was the hardest frontend I've done. I'm a lot more comfortable now owning something from the database schema all the way to the deployed UI, and I have a much better sense of how Rails, React, Snowflake, and n8n fit together in production.",
+    "Coming back for a second term made a big difference. I already knew the team and the tools, so I could just get going. Shipping eight systems in a month also showed me what happens when you move fast and don't think about architecture first. The AI Analytics Dashboard really forced me to get serious about normalizing data, caching, and making complicated analytics easy to read.",
+    "The big change from Fall 2025 is going from n8n automation to full-stack product work. The Metrics Dashboard Builder (basically a no-code site builder on our own infra) was the hardest frontend I've done. I'm way more comfortable now owning something from the database schema all the way to the deployed UI, and I've got a much better idea of how Rails, React, Snowflake, and n8n fit together in production.",
   ],
   goals: [
     {
@@ -107,13 +107,13 @@ const report: Report = {
     },
   ],
   next: [
-    "School teaches databases and web frameworks separately. Here I'm wiring Snowflake into Rails into React charts, while also plugging into a bunch of external APIs. You don't get that kind of end-to-end experience from assignments.",
-    "The AI Analytics Dashboard got me interested in how companies actually track and manage AI tool usage. That's going to matter more and more, and building it from scratch was a good learning experience. I'm looking forward to shipping more through the rest of the term and bringing what I've learned back to my last couple years at Guelph.",
+    "In school, you learn databases and web frameworks separately. Here I'm wiring Snowflake into Rails into React charts and plugging into a bunch of external APIs at the same time. You don't really get that from assignments.",
+    "The AI Analytics Dashboard got me curious about how companies actually keep track of their AI tools. I think that's going to matter more and more, and I learned a lot building it from scratch. I'm looking forward to shipping more this term and taking what I've learned back to Guelph for my last couple years.",
   ],
   thanks: [
-    "Thanks to everyone at TextNow for having me back and letting me run with some pretty big projects. Shipping eight systems in the first month, and building the AI Analytics Dashboard from scratch, has been a huge part of my growth this term.",
-    "Also want to thank the HR, Legal, and Customer Care teams for working with me on the dashboards they use. And thanks to the University of Guelph co-op program for setting this up.",
-    "Thank you to the entire TextNow team for your support this term.",
+    "Thanks to everyone at TextNow for having me back and letting me run with some pretty big projects. I've grown a lot from shipping eight systems in the first month and building the AI Analytics Dashboard from scratch.",
+    "Thanks to the HR, Legal, and Customer Care teams for working with me on the dashboards they use, and to the University of Guelph co-op program for setting this up.",
+    "And thanks to the whole TextNow team for all the support this term.",
   ],
 };
 
