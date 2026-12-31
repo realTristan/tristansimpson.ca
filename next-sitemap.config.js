@@ -6,7 +6,7 @@ module.exports = {
   changefreq: "weekly",
   priority: 0.7,
   sitemapSize: 7000,
-  exclude: ["/api/*", "/admin/*", "/opengraph-image"],
+  exclude: ["/api/*", "/admin/*", "/opengraph-image", "/workterms/*"],
   robotsTxtOptions: {
     additionalSitemaps: [],
     policies: [

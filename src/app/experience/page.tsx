@@ -9,15 +9,16 @@ interface Experience {
   title: string;
   role: string;
   period: string;
-  description?: string;
+  description: string;
   link: string;
 }
 
 const experiences: Experience[] = [
   {
     title: "TextNow",
-    role: "Software Developer Co-op",
+    role: "Software Developer",
     period: "Sep 2025 - Present",
+    description: "Full-stack development and AI integration",
     link: "/experience/textnow",
   },
   {
@@ -96,11 +97,9 @@ export default function ExperiencePage() {
                   {period}
                 </span>
               </span>
-              {description && (
-                <span className="leading-relaxed text-pretty text-gray-300">
-                  {description}
-                </span>
-              )}
+              <span className="leading-relaxed text-pretty text-gray-300">
+                {description}
+              </span>
             </Link>
           </motion.li>
         ))}
