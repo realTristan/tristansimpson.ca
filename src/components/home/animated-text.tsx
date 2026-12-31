@@ -1,35 +1,20 @@
-import { motion, type Variants } from "motion/react";
+import { order } from "@/lib/order";
+import { cn } from "@/lib/utils";
 
 const NON_BREAKING_SPACE = "\u00A0";
 
-/** Shows its children one after another. */
-export const stagger: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.05 },
-  },
-};
-
-export const rise: Variants = {
-  hidden: { y: 10, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: { type: "spring", damping: 12, stiffness: 100 },
-  },
-};
-
 interface AnimatedTextProps {
   text: string;
+  /** When the first letter shows up. The rest follow it one by one. */
+  start: number;
   /** Applied to every letter. */
   className?: string;
 }
 
-export function AnimatedText({ text, className }: AnimatedTextProps) {
+export function AnimatedText({ text, start, className }: AnimatedTextProps) {
   return text.split("").map((character, index) => (
-    <motion.span key={index} variants={rise} className={className}>
+    <span key={index} style={order(start + index)} className={cn("rise", className)}>
       {character === " " ? NON_BREAKING_SPACE : character}
-    </motion.span>
+    </span>
   ));
 }

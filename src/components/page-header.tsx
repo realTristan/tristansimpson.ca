@@ -1,5 +1,4 @@
 import { Fragment } from "react";
-import * as motion from "motion/react-client";
 import { Badges } from "@/components/badges";
 import { cn } from "@/lib/utils";
 
@@ -40,12 +39,7 @@ function Facts({ facts }: { facts: string[] }) {
 
 export function PageHeader({ title, facts, summary, tags }: PageHeaderProps) {
   return (
-    <motion.header
-      className="flex flex-col items-center justify-center gap-4 pt-10 pb-10 text-center sm:pt-14 sm:pb-12"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
+    <header className="rise flex flex-col items-center justify-center gap-4 pt-10 pb-10 text-center sm:pt-14 sm:pb-12">
       <h1 className="text-3xl leading-tight font-bold tracking-tight text-balance text-white sm:text-4xl">
         {title}
       </h1>
@@ -57,6 +51,6 @@ export function PageHeader({ title, facts, summary, tags }: PageHeaderProps) {
       )}
 
       {tags && <Badges labels={tags} className="pt-2 text-center" />}
-    </motion.header>
+    </header>
   );
 }

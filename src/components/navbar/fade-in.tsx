@@ -1,7 +1,5 @@
-import { motion } from "motion/react";
-
-const DELAY_STEP = 0.12;
-const DURATION = 0.6;
+import { order as toOrder } from "@/lib/order";
+import { cn } from "@/lib/utils";
 
 interface FadeInProps {
   /** Items with a higher order appear later. */
@@ -12,13 +10,8 @@ interface FadeInProps {
 
 export function FadeIn({ order, className, children }: FadeInProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: order * DELAY_STEP, duration: DURATION }}
-      className={className}
-    >
+    <div style={toOrder(order)} className={cn("fade", className)}>
       {children}
-    </motion.div>
+    </div>
   );
 }

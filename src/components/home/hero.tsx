@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { MagneticButton } from "@/components/magnetic-button";
 import { GITHUB, LINKEDIN } from "@/components/navbar/links";
+import { order } from "@/lib/order";
 import { cn } from "@/lib/utils";
-import { AnimatedText, rise, stagger } from "./animated-text";
+import { AnimatedText } from "./animated-text";
 
 // The gap after the last letter would push each line slightly off center
 const TRIM_LETTER_SPACING = "-mr-[0.03em]";
@@ -32,39 +32,33 @@ function Role() {
   const role = "full stack developer";
 
   return (
-    <motion.p
-      className="-mr-[0.1em] text-base tracking-widest text-gray-400 sm:text-lg"
-      variants={stagger}
-    >
+    <p className="-mr-[0.1em] text-base tracking-widest text-gray-400 sm:text-lg">
       <span className="sr-only">{role}</span>
       <span aria-hidden="true">
-        <AnimatedText text={role} />
+        <AnimatedText text={role} start={0} />
       </span>
-    </motion.p>
+    </p>
   );
 }
 
 function Name() {
   return (
-    <motion.h1
-      className="flex flex-col items-center gap-1 font-black tracking-wide sm:gap-4 sm:tracking-widest"
-      variants={stagger}
-    >
+    <h1 className="flex flex-col items-center gap-1 font-black tracking-wide sm:gap-4 sm:tracking-widest">
       <span className="sr-only">Tristan Simpson, @realtristan</span>
 
       <span
         aria-hidden="true"
         className="flex w-full flex-row items-center justify-center gap-1 text-[clamp(2.25rem,11.5vw,3rem)] leading-none sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl"
       >
-        <motion.span
-          className="text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl"
-          variants={rise}
+        <span
+          style={order(1)}
+          className="rise text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl"
         >
           @
-        </motion.span>
+        </span>
 
         <span className={cn("inline-block", TRIM_LETTER_SPACING)}>
-          <AnimatedText text="realtristan" className={LETTER_STYLE} />
+          <AnimatedText text="realtristan" start={2} className={LETTER_STYLE} />
         </span>
       </span>
 
@@ -75,33 +69,30 @@ function Name() {
           TRIM_LETTER_SPACING,
         )}
       >
-        <AnimatedText text="simpson" className={LETTER_STYLE} />
+        <AnimatedText text="simpson" start={13} className={LETTER_STYLE} />
       </span>
-    </motion.h1>
+    </h1>
   );
 }
 
 function Intro() {
   return (
-    <motion.p
-      variants={rise}
-      className="max-w-md pt-2 text-base leading-relaxed text-balance text-gray-300 sm:max-w-xl sm:text-lg"
+    <p
+      style={order(4)}
+      className="rise max-w-md pt-2 text-base leading-relaxed text-balance text-gray-300 sm:max-w-xl sm:text-lg"
     >
       I&apos;ve built <WorkLink href="/experience">internal tools</WorkLink>,{" "}
       <WorkLink href="/experience/yncu">banking systems</WorkLink> and a{" "}
       <WorkLink href="/projects/hermes">really fast search engine</WorkLink>.
-    </motion.p>
+    </p>
   );
 }
 
 function SocialLinks() {
   return (
-    <motion.div
-      className="flex flex-row items-center justify-center gap-8 text-base sm:gap-12"
-      variants={stagger}
-    >
-      {socialLinks.map(({ href, label }) => (
-        <motion.div key={href} variants={rise}>
+    <div className="flex flex-row items-center justify-center gap-8 text-base sm:gap-12">
+      {socialLinks.map(({ href, label }, index) => (
+        <div key={href} style={order(5 + index)} className="rise">
           <MagneticButton className="transition-colors duration-200 ease-linear hover:text-blue-500">
             <a
               href={href}
@@ -113,20 +104,15 @@ function SocialLinks() {
               <ExternalLink aria-hidden="true" className="size-4" />
             </a>
           </MagneticButton>
-        </motion.div>
+        </div>
       ))}
-    </motion.div>
+    </div>
   );
 }
 
 export function Hero() {
   return (
-    <motion.div
-      className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-10 text-center sm:gap-12"
-      variants={stagger}
-      initial="hidden"
-      animate="visible"
-    >
+    <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 px-4 pb-10 text-center [--stagger:50ms] sm:gap-12">
       <div className="flex w-full flex-col items-center gap-4">
         <Role />
         <Name />
@@ -134,6 +120,6 @@ export function Hero() {
       </div>
 
       <SocialLinks />
-    </motion.div>
+    </div>
   );
 }
