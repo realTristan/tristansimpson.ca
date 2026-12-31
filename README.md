@@ -14,7 +14,7 @@ A modern, interactive portfolio website showcasing my experience as a Full Stack
 
 ## Tech Stack
 
-- **Frontend Framework:** Next.js 15 with App Router + TypeScript
+- **Frontend Framework:** Next.js 16 with App Router + TypeScript
 - **Styling:** Tailwind CSS with shadcn/ui components
 - **3D & Animations:**
   - Three.js for 3D scenes
@@ -65,7 +65,7 @@ npm run dev
 
 ## Development
 
-- Built with Next.js 15 and TypeScript
+- Built with Next.js 16 and TypeScript
 - Uses Tailwind CSS for styling
 - Implements custom 3D scenes and animations
 - Features responsive design and mobile optimization

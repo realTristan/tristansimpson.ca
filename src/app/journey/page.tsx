@@ -2,17 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { Send } from "lucide-react";
 import { useForm } from "react-hook-form";
 import ReactMarkdown from "react-markdown";
-import { z } from "zod";
+import * as z from "zod";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { MAX_HISTORY, messageContent } from "@/lib/chat";
-import { trpc } from "@/lib/trpc/client";
+import { useTRPC } from "@/lib/trpc/client";
 import { cn } from "@/lib/utils";
 
 const messageSchema = z.object({
@@ -63,11 +64,14 @@ export default function ChatPage() {
     formState: { errors },
   } = useForm<FormData>({ resolver: zodResolver(formSchema) });
 
-  const sendMessage = trpc.chat.send.useMutation({
-    onSuccess: ({ content }) => {
-      addMessage("assistant", content);
-    },
-  });
+  const trpc = useTRPC();
+  const sendMessage = useMutation(
+    trpc.chat.send.mutationOptions({
+      onSuccess: ({ content }) => {
+        addMessage("assistant", content);
+      },
+    }),
+  );
 
   const isLoading = sendMessage.isPending;
 

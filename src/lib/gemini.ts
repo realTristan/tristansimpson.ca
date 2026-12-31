@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import type { ChatInput } from "@/lib/chat";
 
 const persona = `
@@ -154,24 +154,29 @@ export async function generateResponse({ content, history }: ChatInput): Promise
     throw new Error("Missing GOOGLE_API_KEY environment variable");
   }
 
-  const model = new GoogleGenerativeAI(apiKey).getGenerativeModel({
-    model: MODEL,
-    systemInstruction: persona,
-  });
-
   // Gemini requires the conversation to open with a user message.
   const start = history.findIndex(({ role }) => role === "user");
   const previous = start === -1 ? [] : history.slice(start);
 
-  const result = await model.generateContent({
+  const result = await new GoogleGenAI({
+    apiKey,
+    httpOptions: { apiVersion: "v1beta" },
+  }).models.generateContent({
+    model: MODEL,
     contents: [...previous, { role: "user", content }].map((message) => ({
       role: message.role === "assistant" ? "model" : "user",
       parts: [{ text: message.content }],
     })),
-    generationConfig: { temperature: 0.7, topK: 40, topP: 0.95, maxOutputTokens: 1024 },
+    config: {
+      systemInstruction: persona,
+      temperature: 0.7,
+      topK: 40,
+      topP: 0.95,
+      maxOutputTokens: 1024,
+    },
   });
 
-  const text = result.response.text().trim();
+  const text = result.text?.trim();
   if (!text) {
     throw new Error("Gemini returned an empty response");
   }

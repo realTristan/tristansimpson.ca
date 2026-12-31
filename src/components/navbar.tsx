@@ -11,11 +11,10 @@ import {
   File,
   Home,
   Code,
-  Linkedin,
-  Twitter,
   Briefcase,
   MessageCircle,
 } from "lucide-react";
+import { Linkedin, Twitter } from "@/components/brand-icons";
 import { cn } from "@/lib/utils";
 import { MagneticButton } from "@/components/magnetic-button";
 
