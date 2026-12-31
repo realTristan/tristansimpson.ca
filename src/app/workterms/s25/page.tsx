@@ -73,7 +73,7 @@ const report: Report = {
         <>
           The Mortgage Campaign brought in <strong>100+ leads and $30,000+.</strong> The
           Applicant Dashboard has handled <strong>1,000+ applications</strong>. Add in the
-          Workspace Dashboard and the two of them <strong>save $22,000 a year.</strong>
+          Workspace Dashboard and the two of them <strong>save $12,000 a year.</strong>
         </>
       ),
     },
