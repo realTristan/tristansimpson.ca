@@ -19,7 +19,7 @@ export default function EngineeringAmbitionPage() {
       <PageHeader
         title="Engineering Ambition"
         facts={["Founder and Lead Software Developer", "Dec 2023 - Jun 2024"]}
-        summary="A team of 15 student engineers and designers building real software for local organizations, and getting real experience from it."
+        summary="I started a team of 15 student engineers and designers. We built software for local organizations and got real experience doing it."
         tags={["TypeScript", "React", "Next.js", "tRPC", "Python", "PostgreSQL", "AWS"]}
       />
       <DetailPanel>
@@ -32,7 +32,7 @@ export default function EngineeringAmbitionPage() {
         <DetailCard title="My role">
           <ul>
             <li>Founded the team and led it from ideas through design to release</li>
-            <li>Planned milestones, ran meetings and kept the documentation current</li>
+            <li>Planned milestones, ran meetings and kept the docs up to date</li>
             <li>Reviewed and refactored the team&apos;s code</li>
             <li>Maintained the development systems and infrastructure</li>
           </ul>

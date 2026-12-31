@@ -5,16 +5,10 @@ export function YNCUTools() {
     <DetailList>
       <DetailCard title="Summary">
         <ul>
+          <li>I led the redesign and refactor of our whole internal tools platform.</li>
           <li>
-            Led the complete redesign and refactoring of our internal tools platform
-          </li>
-          <li>
-            Modernized the frontend with React Hook Form, Zod, TanStack Router, and
-            TanStack Query
-          </li>
-          <li>
-            Enhanced key workflows including Equifax Credit Check, Performance Calculator,
-            and Vendor Management
+            It covers things like Equifax credit checks, the performance calculator and
+            vendor management.
           </li>
         </ul>
       </DetailCard>
@@ -22,19 +16,16 @@ export function YNCUTools() {
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Optimizations:</Label> Achieving significant performance &
-            accessibility improvements
+            <Label>Performance:</Label> It&apos;s a lot faster, and more accessible
           </li>
           <li>
-            <Label>Code Quality:</Label> Over 20,000 lines of code updated and improved
+            <Label>Reliability:</Label> Way fewer bugs, and it&apos;s more stable
           </li>
           <li>
-            <Label>Efficiency:</Label> Streamlined workflows for credit checks and vendor
-            management
+            <Label>Workflows:</Label> Credit checks and vendor management take fewer steps
           </li>
           <li>
-            <Label>Reliability:</Label> Eliminated numerous bugs and improved system
-            stability
+            <Label>Size:</Label> Over 20,000 lines of code reworked
           </li>
         </ul>
       </DetailCard>
@@ -56,40 +47,27 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What I Built">
         <ul>
-          <li>Completely redesigned and modernized the frontend interface</li>
-          <li>
-            Implemented form validation and type safety with React Hook Form and Zod
-          </li>
-          <li>
-            Enhanced Equifax Credit Check workflow with improved error handling and user
-            feedback
-          </li>
-          <li>Fixed numerous bugs and improved overall system stability</li>
+          <li>A completely new frontend</li>
+          <li>Form validation and type safety with React Hook Form and Zod</li>
+          <li>A better Equifax credit check, with clearer errors and feedback</li>
+          <li>Fixes for a long list of bugs</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Performance:</Label> System was slow and inefficient, impacting daily
-            operations
+            <Label>Performance:</Label> It was slow enough to get in the way of
+            people&apos;s work
           </li>
           <li>
-            <Label>Modernization:</Label> Needed to update to modern development practices
-            and tools
+            <Label>Bugs:</Label> There were a lot of them, and people noticed
           </li>
           <li>
-            <Label>Reliability:</Label> Numerous bugs were affecting user experience and
-            productivity
-          </li>
-          <li>
-            <Label>Efficiency:</Label> Workflows needed optimization for better user
-            experience
-          </li>
-          <li>
-            <Label>Maintenance:</Label> Required better code organization and type safety
+            <Label>Old code:</Label> It was hard to maintain, with outdated tools and no
+            type safety
           </li>
         </ul>
       </DetailCard>

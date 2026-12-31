@@ -6,11 +6,11 @@ export function SocietyOfComputingAndInformationScience() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Led, organized, and managed tech initiatives, projects, and sponsorships as
-            Vice President of Technology
+            I was the Vice President of Technology, so I ran our tech projects and
+            sponsorships.
           </li>
           <li>
-            Developed and maintained the entire{" "}
+            I built and maintained all of{" "}
             <a
               href="https://socis.ca"
               target="_blank"
@@ -19,43 +19,12 @@ export function SocietyOfComputingAndInformationScience() {
             >
               socis.ca
             </a>{" "}
-            website as Lead Website Developer
+            as the lead website developer.
           </li>
           <li>
-            Managed system infrastructure and technical operations as Systems
-            Administrator
+            I looked after our servers and infrastructure as the systems administrator.
           </li>
-          <li>
-            Coordinated project schedules, objectives, and timelines as Project Manager
-          </li>
-        </ul>
-      </DetailCard>
-
-      <DetailCard title="Impact & Stats">
-        <ul>
-          <li>
-            <Label>Website:</Label> Developed and maintained the complete{" "}
-            <a
-              href="https://socis.ca"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-blue-400"
-            >
-              socis.ca
-            </a>{" "}
-            platform
-          </li>
-          <li>
-            <Label>Leadership:</Label> Managed multiple technical roles and
-            responsibilities
-          </li>
-          <li>
-            <Label>Projects:</Label> Coordinated various tech initiatives and sponsorships
-          </li>
-          <li>
-            <Label>Infrastructure:</Label> Maintained system operations and technical
-            infrastructure
-          </li>
+          <li>I kept projects on schedule as the project manager.</li>
         </ul>
       </DetailCard>
 
@@ -79,18 +48,15 @@ export function SocietyOfComputingAndInformationScience() {
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Community:</Label> Build and maintain a strong computing community at
-            UofG
+            <Label>Community:</Label> We wanted a strong computing community at UofG
           </li>
           <li>
-            <Label>Innovation:</Label> Foster technical innovation and learning
+            <Label>Learning:</Label> Students get to try new things and learn from each
+            other
           </li>
           <li>
-            <Label>Leadership:</Label> Provide technical leadership and guidance
-          </li>
-          <li>
-            <Label>Development:</Label> Create and maintain essential technical
-            infrastructure
+            <Label>Infrastructure:</Label> The society needs a website and systems that
+            work
           </li>
         </ul>
       </DetailCard>

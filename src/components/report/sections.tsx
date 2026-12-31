@@ -32,9 +32,9 @@ function BuiltSection({ summary, items }: { summary: string; items: BuiltItem[] 
 
 function GoalsSection({ goals }: { goals: Goal[] }) {
   return (
-    <div className="divide-y divide-white/10">
+    <div className="flex flex-col gap-8">
       {goals.map(({ area, title, plan, reflection }) => (
-        <div key={title} className="flex flex-col gap-2 py-5 first:pt-0 last:pb-0">
+        <div key={title} className="flex flex-col gap-2">
           <p className="text-sm text-gray-400">{area}</p>
           <Heading>{title}</Heading>
           <p>{plan}</p>

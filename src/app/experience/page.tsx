@@ -53,6 +53,12 @@ const experiences: Experience[] = [
   },
 ];
 
+const reports = [
+  { term: "Summer 2026", link: "/workterms/s26" },
+  { term: "Fall 2025", link: "/workterms/f25" },
+  { term: "Summer 2025", link: "/workterms/s25" },
+];
+
 const container: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { staggerChildren: 0.08 } },
@@ -62,6 +68,26 @@ const item: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: { opacity: 1, y: 0 },
 };
+
+function WorkTermReports() {
+  return (
+    <section className="flex w-full flex-col items-center gap-3 pt-10 text-center">
+      <h2 className="text-base font-semibold text-white">Work term reports</h2>
+      <ul className="flex flex-wrap justify-center gap-x-6">
+        {reports.map(({ term, link }) => (
+          <li key={link}>
+            <Link
+              href={link}
+              className="flex min-h-11 items-center text-gray-400 transition-colors hover:text-blue-400"
+            >
+              {term}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function ExperiencePage() {
   return (
@@ -100,6 +126,8 @@ export default function ExperiencePage() {
           </motion.li>
         ))}
       </motion.ol>
+
+      <WorkTermReports />
     </PageShell>
   );
 }

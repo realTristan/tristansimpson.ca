@@ -12,6 +12,9 @@ const PATHS = [
   "/projects/versa",
   "/projects/graphics",
   "/journey",
+  "/workterms/s26",
+  "/workterms/f25",
+  "/workterms/s25",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

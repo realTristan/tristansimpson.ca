@@ -5,28 +5,19 @@ export function EclipseExpositions() {
     <DetailList>
       <DetailCard title="Summary">
         <ul>
-          <li>
-            Led the design and development of full-stack applications and UI components
-          </li>
-          <li>Spearheaded the migration from REST to tRPC</li>
-          <li>Developed and deployed the Eclipse Expositions React component library</li>
+          <li>I led the design and development of full-stack apps and UI components.</li>
+          <li>I moved the API from REST to tRPC.</li>
+          <li>I built and released the Eclipse Expositions React component library.</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Architecture:</Label>
-            Successfully migrated from REST to tRPC
+            <Label>Performance:</Label> The apps got faster
           </li>
           <li>
-            <Label>Components:</Label> Developed reusable React component library
-          </li>
-          <li>
-            <Label>Performance:</Label> Optimized application performance
-          </li>
-          <li>
-            <Label>Development:</Label> Improved team collaboration and code quality
+            <Label>Teamwork:</Label> Cleaner code that&apos;s easier to work on together
           </li>
         </ul>
       </DetailCard>
@@ -48,29 +39,22 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What I Built">
         <ul>
-          <li>Designed and implemented intuitive web interfaces</li>
-          <li>Migrated from REST to tRPC architecture</li>
-          <li>Developed React component library</li>
-          <li>Refactored and optimized team code</li>
-          <li>Implemented DevOps and workflow improvements</li>
+          <li>Web interfaces that are easy to use</li>
+          <li>The React component library</li>
+          <li>Refactors of the team&apos;s code to clean it up and speed it up</li>
+          <li>DevOps and workflow improvements</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Architecture:</Label> Improve system performance and maintainability
+            <Label>Architecture:</Label> We wanted it to be faster and easier to maintain
           </li>
           <li>
-            <Label>Development:</Label> Enhance team collaboration and code quality
-          </li>
-          <li>
-            <Label>Experience:</Label> Build reusable components for future projects
-          </li>
-          <li>
-            <Label>Innovation:</Label> Implement modern development practices
+            <Label>Components:</Label> Future projects can reuse them
           </li>
         </ul>
       </DetailCard>

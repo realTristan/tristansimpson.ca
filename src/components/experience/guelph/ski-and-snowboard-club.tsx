@@ -5,16 +5,9 @@ export function SkiAndSnowboardClub() {
     <DetailList>
       <DetailCard title="Summary">
         <ul>
-          <li>
-            Developed and maintained a functional and visually appealing full-stack web
-            application
-          </li>
-          <li>
-            Leveraged Google Cloud Platform (GCP) and Vercel for hosting and deployment
-          </li>
-          <li>
-            Designed and implemented a modern UI with NextUI, shadcn, and Tailwind CSS
-          </li>
+          <li>I built and maintained the club&apos;s full-stack web app.</li>
+          <li>I designed the UI with NextUI, shadcn and Tailwind CSS.</li>
+          <li>It&apos;s hosted on Google Cloud Platform (GCP) and Vercel.</li>
         </ul>
       </DetailCard>
 

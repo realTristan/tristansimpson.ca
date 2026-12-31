@@ -17,14 +17,14 @@ export interface Section {
   content: React.ReactNode;
 }
 
-/** One bordered list of rows. Everything starts closed. */
+/** One card with a list of rows. Everything starts closed. */
 export function SectionList({
   sections,
   footer,
   className,
 }: {
   sections: Section[];
-  /** A last row inside the same border. */
+  /** A last row inside the same card. */
   footer?: React.ReactNode;
   className?: string;
 }) {
@@ -33,22 +33,18 @@ export function SectionList({
       type="single"
       collapsible
       className={cn(
-        "bg-background/60 w-full rounded-xl border border-white/10",
+        "bg-background/60 w-full rounded-xl border border-white/10 py-2",
         className,
       )}
     >
       {sections.map(({ id, title, icon, result, content }) => (
-        <AccordionItem
-          key={id}
-          value={id}
-          className="border-white/10 px-5 last:border-b-0 sm:px-6"
-        >
-          <AccordionTrigger className="gap-4 py-5 text-left text-white hover:text-blue-400 hover:no-underline focus-visible:text-blue-400">
+        <AccordionItem key={id} value={id} className="px-5 sm:px-6">
+          <AccordionTrigger className="group gap-4 py-4 text-left text-white hover:text-blue-400 focus-visible:text-blue-400">
             <span className="flex min-w-0 items-start gap-3">
               {icon && (
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-gray-400 [&_svg]:size-5"
+                  className="mt-0.5 shrink-0 text-gray-400 transition-colors group-hover:text-blue-400 group-focus-visible:text-blue-400 [&_svg]:size-5"
                 >
                   {icon}
                 </span>

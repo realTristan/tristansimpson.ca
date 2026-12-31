@@ -24,7 +24,7 @@ function toSection({ id, title, icon, result, tags, content }: Project): Section
     result,
     content: (
       <>
-        <Badges labels={tags} className="pb-4" />
+        <Badges labels={tags} className="pb-5" />
         {content}
       </>
     ),
@@ -59,7 +59,7 @@ export function ProjectAccordion({
               type="button"
               aria-expanded={showMore}
               onClick={() => setShowMore((open) => !open)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left font-medium text-gray-400 transition-colors hover:text-blue-400 sm:px-6"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-medium text-gray-400 transition-colors hover:text-blue-400 sm:px-6"
             >
               {showMore ? "Show less" : `${more.length} ${moreLabel}`}
               <ChevronDown
