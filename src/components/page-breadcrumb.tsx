@@ -1,45 +1,51 @@
-"use client";
-
-import React from "react";
+import { Fragment } from "react";
 import Link from "next/link";
-import {
-  Breadcrumb,
-  BreadcrumbList,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
+import { ChevronRight } from "lucide-react";
 
 export interface BreadcrumbSegment {
   label: string;
+  /** The current page has no link. */
   href?: string;
+}
+
+function Segment({ label, href }: BreadcrumbSegment) {
+  if (!href) {
+    return (
+      <span aria-current="page" className="text-white/90">
+        {label}
+      </span>
+    );
+  }
+
+  return (
+    <Link href={href} className="text-white/60 transition-colors hover:text-white/80">
+      {label}
+    </Link>
+  );
+}
+
+function Separator() {
+  return (
+    <li aria-hidden="true" className="text-gray-400">
+      <ChevronRight className="size-3.5" />
+    </li>
+  );
 }
 
 export function PageBreadcrumb({ segments }: { segments: BreadcrumbSegment[] }) {
   return (
-    <Breadcrumb className="z-50 w-full max-w-7xl px-4">
-      <BreadcrumbList>
-        {segments.map((segment, i) => {
-          const isLast = i === segments.length - 1;
-          return (
-            <React.Fragment key={i}>
-              {i > 0 && <BreadcrumbSeparator />}
-              <BreadcrumbItem>
-                {isLast || !segment.href ? (
-                  <BreadcrumbPage className="text-white/60">{segment.label}</BreadcrumbPage>
-                ) : (
-                  <BreadcrumbLink asChild>
-                    <Link href={segment.href} className="text-white/40 hover:text-white/80">
-                      {segment.label}
-                    </Link>
-                  </BreadcrumbLink>
-                )}
-              </BreadcrumbItem>
-            </React.Fragment>
-          );
-        })}
-      </BreadcrumbList>
-    </Breadcrumb>
+    // Lines up with where the round corner of the navbar ends
+    <nav aria-label="Breadcrumb" className="w-full px-2">
+      <ol className="flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5">
+        {segments.map((segment, index) => (
+          <Fragment key={segment.label}>
+            {index > 0 && <Separator />}
+            <li className="inline-flex items-center gap-1.5">
+              <Segment {...segment} />
+            </li>
+          </Fragment>
+        ))}
+      </ol>
+    </nav>
   );
 }
