@@ -15,7 +15,7 @@ const items: ProjectItem[] = [
     id: "ui",
     title: "Versa UI",
     description:
-      "The desktop interface, built with PyQt5. It monitors in real time, captures screenshots and detects running programs.",
+      "The desktop interface, built with Python and Qt. It monitors in real time, captures screenshots and detects running programs.",
     icon: <Monitor />,
   },
   {

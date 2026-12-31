@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { cn } from "@/lib/utils";
 
 export interface Section {
   id: string;
@@ -20,16 +21,21 @@ export interface Section {
 export function SectionList({
   sections,
   footer,
+  className,
 }: {
   sections: Section[];
   /** A last row inside the same border. */
   footer?: React.ReactNode;
+  className?: string;
 }) {
   return (
     <Accordion
       type="single"
       collapsible
-      className="bg-background/60 w-full rounded-xl border border-white/10"
+      className={cn(
+        "bg-background/60 w-full rounded-xl border border-white/10",
+        className,
+      )}
     >
       {sections.map(({ id, title, icon, result, content }) => (
         <AccordionItem

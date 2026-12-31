@@ -17,7 +17,7 @@ export default function RapierBallsScene({ onLoad, animateIn }: RapierBallsScene
   return (
     <div className="absolute top-0 left-0 z-0 h-full w-full">
       <Canvas
-        shadows
+        shadows="percentage"
         gl={{ alpha: true, stencil: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
