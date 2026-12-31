@@ -21,9 +21,12 @@ export interface Section {
 export function SectionList({
   sections,
   defaultOpen,
+  footer,
 }: {
   sections: Section[];
   defaultOpen?: string;
+  /** A last row inside the same border. */
+  footer?: React.ReactNode;
 }) {
   return (
     <Accordion
@@ -59,6 +62,7 @@ export function SectionList({
           </AccordionContent>
         </AccordionItem>
       ))}
+      {footer}
     </Accordion>
   );
 }

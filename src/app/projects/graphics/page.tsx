@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
+import { useReducedMotion } from "framer-motion";
 import { Bolt, Cpu, GitMerge } from "lucide-react";
 import { ProjectPage, type ProjectItem } from "@/components/project-page";
 
@@ -10,6 +11,28 @@ const RapierBallsScene = dynamic(
   { ssr: false },
 );
 
+/** Loops silently while the Verlet row is open. Stays on the poster if motion is reduced. */
+function VerletClip() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <video
+      autoPlay={!reduceMotion}
+      loop
+      muted
+      playsInline
+      preload={reduceMotion ? "none" : "auto"}
+      poster="/projects/verlet.webp"
+      width={800}
+      height={600}
+      aria-label="Verlet simulating hundreds of colliding particles in a circle"
+      className="h-auto w-full rounded-lg"
+    >
+      <source src="/projects/verlet.mp4" type="video/mp4" />
+    </video>
+  );
+}
+
 const items: ProjectItem[] = [
   {
     id: "verlet",
@@ -17,6 +40,7 @@ const items: ProjectItem[] = [
     description:
       "A C++ physics sandbox built on Verlet integration. It simulates particles, constraints and soft bodies in real time.",
     icon: Bolt,
+    visual: <VerletClip />,
   },
   {
     id: "cgl",
@@ -46,26 +70,6 @@ export default function GraphicsPage() {
         { label: "CGL", href: "https://github.com/realTristan/cgl" },
         { label: "WinGL", href: "https://github.com/realTristan/wingl" },
       ]}
-      visual={
-        <figure className="mx-auto flex w-full max-w-lg flex-col gap-2">
-          <video
-            controls
-            muted
-            playsInline
-            preload="none"
-            poster="/projects/verlet.webp"
-            width={800}
-            height={600}
-            aria-label="Verlet simulating hundreds of colliding particles in a circle"
-            className="h-auto w-full rounded-lg border border-white/10"
-          >
-            <source src="/projects/verlet.mp4" type="video/mp4" />
-          </video>
-          <figcaption className="text-sm text-gray-400">
-            Verlet running its fluid demo
-          </figcaption>
-        </figure>
-      }
       items={items}
       sceneReady={ready}
       scene={

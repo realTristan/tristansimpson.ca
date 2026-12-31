@@ -11,11 +11,8 @@ const longest = Math.max(...results.map((r) => r.time));
 export function HermesBenchmark() {
   return (
     <figure className="w-full text-left">
-      <figcaption className="pb-4">
-        <span className="block font-semibold text-white">Time per search</span>
-        <span className="block text-sm text-gray-400">
-          Microseconds, over 208,092 words. Shorter is faster.
-        </span>
+      <figcaption className="pb-3 text-sm text-gray-400">
+        Microseconds per search, over 208,092 words
       </figcaption>
       <dl className="flex flex-col gap-3">
         {results.map(({ label, time }) => (
@@ -27,7 +24,7 @@ export function HermesBenchmark() {
             <dd className="flex items-center gap-2 border-l border-white/20 text-sm text-white tabular-nums">
               <span
                 aria-hidden="true"
-                className="h-3 rounded-r bg-blue-500"
+                className="h-1.5 rounded-r-full bg-blue-500"
                 style={{ width: `calc((100% - 3.5rem) * ${time / longest})` }}
               />
               {time}

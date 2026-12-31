@@ -15,6 +15,8 @@ export interface ProjectItem {
   title: string;
   description: string;
   icon: LucideIcon;
+  /** Shown under the description once the row is open. */
+  visual?: React.ReactNode;
 }
 
 export interface ProjectLink {
@@ -27,8 +29,6 @@ interface ProjectPageProps {
   description: string;
   items: ProjectItem[];
   links: ProjectLink[];
-  /** A chart, image or clip of the project itself. */
-  visual?: React.ReactNode;
   /** Desktop only. Rendered behind the text, which never waits for it. */
   scene: React.ReactNode;
   sceneReady: boolean;
@@ -49,7 +49,6 @@ export function ProjectPage({
   description,
   items,
   links,
-  visual,
   scene,
   sceneReady,
 }: ProjectPageProps) {
@@ -108,17 +107,18 @@ export function ProjectPage({
             ))}
           </motion.div>
 
-          {visual && (
-            <motion.div variants={item} className="pointer-events-auto w-full">
-              {visual}
-            </motion.div>
-          )}
-
           <motion.div variants={item} className="pointer-events-auto w-full">
             <SectionList
-              sections={items.map(({ description, ...item }) => ({
+              sections={items.map(({ description, visual, ...item }) => ({
                 ...item,
-                content: description,
+                content: visual ? (
+                  <div className="flex flex-col gap-5">
+                    <p>{description}</p>
+                    {visual}
+                  </div>
+                ) : (
+                  description
+                ),
               }))}
             />
           </motion.div>

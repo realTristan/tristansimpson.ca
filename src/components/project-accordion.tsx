@@ -11,7 +11,7 @@ export interface Project {
   icon: LucideIcon;
   Component: React.FC;
   tags: string[];
-  /** Projects with a result are listed first. The rest wait behind a button. */
+  /** Projects with a result are listed first. The rest wait behind the last row. */
   result?: string;
 }
 
@@ -49,27 +49,27 @@ export function ProjectAccordion({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex w-full flex-col items-center gap-4"
+      className="w-full"
     >
-      <SectionList sections={featured.map(toSection)} />
-
-      {more.length > 0 && (
-        <>
-          <button
-            type="button"
-            aria-expanded={showMore}
-            onClick={() => setShowMore((open) => !open)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-medium text-gray-300 transition-colors hover:text-blue-400"
-          >
-            {showMore ? "Show less" : `${more.length} ${moreLabel}`}
-            <ChevronDown
-              aria-hidden="true"
-              className={`size-4 transition-transform ${showMore ? "rotate-180" : ""}`}
-            />
-          </button>
-          {showMore && <SectionList sections={more.map(toSection)} />}
-        </>
-      )}
+      <SectionList
+        sections={(showMore ? [...featured, ...more] : featured).map(toSection)}
+        footer={
+          more.length > 0 && (
+            <button
+              type="button"
+              aria-expanded={showMore}
+              onClick={() => setShowMore((open) => !open)}
+              className="flex w-full items-center justify-between gap-4 px-4 py-5 text-left font-medium text-gray-400 transition-colors hover:text-blue-400 sm:px-6"
+            >
+              {showMore ? "Show less" : `${more.length} ${moreLabel}`}
+              <ChevronDown
+                aria-hidden="true"
+                className={`size-4 shrink-0 transition-transform ${showMore ? "rotate-180" : ""}`}
+              />
+            </button>
+          )
+        }
+      />
     </motion.div>
   );
 }

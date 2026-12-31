@@ -26,6 +26,7 @@ const items: ProjectItem[] = [
     description:
       "The full-text search engine behind it, with fuzzy matching, strict mode, configurable word length and storage limits.",
     icon: Search,
+    visual: <HermesBenchmark />,
   },
   {
     id: "websocket",
@@ -44,7 +45,6 @@ export default function HermesPage() {
       title="hermes"
       description="Full-text search and caching for Go. Hermes answers searches in 10 to 300 microseconds, straight from memory."
       links={[{ label: "View on GitHub", href: "https://github.com/realTristan/hermes" }]}
-      visual={<HermesBenchmark />}
       items={items}
       sceneReady={ready}
       scene={
