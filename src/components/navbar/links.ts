@@ -1,5 +1,5 @@
 import { Briefcase, Home, Mail, MessageCircle } from "lucide-react";
-import { Linkedin, Twitter } from "@/components/brand-icons";
+import { Linkedin } from "@/components/brand-icons";
 
 export const RESUME = "/Tristan_Simpson___Resume_2025.pdf";
 
@@ -20,7 +20,6 @@ export const externalLinks = [
 export const contactLinks = [
   { href: "mailto:tsimps01@uoguelph.ca", label: "Email", icon: Mail },
   { href: LINKEDIN, label: "LinkedIn", icon: Linkedin },
-  { href: "https://x.com/tristans121", label: "X (Twitter)", icon: Twitter },
 ];
 
 export const mobileLinks = [
