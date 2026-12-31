@@ -34,11 +34,8 @@ function Separator() {
 
 export function PageBreadcrumb({ segments }: { segments: BreadcrumbSegment[] }) {
   return (
-    // The same padding and border as the navbar, so both start at the same spot
-    <nav
-      aria-label="Breadcrumb"
-      className="w-full border-x border-transparent pr-3 pl-5 md:px-6"
-    >
+    // Lines up with where the round corner of the navbar ends
+    <nav aria-label="Breadcrumb" className="w-full px-2">
       <ol className="flex flex-wrap items-center gap-1.5 text-sm break-words sm:gap-2.5">
         {segments.map((segment, index) => (
           <Fragment key={segment.label}>
