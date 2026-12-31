@@ -29,6 +29,16 @@ const PARTICLE_PALETTE: Palette = {
 /** Where the light aims until the mouse first moves. */
 const LIGHT_START = { x: 0, y: 0.2 };
 
+/** Far off to the side, so the light sweeps in. */
+const LIGHT_ENTRANCE = [30, 3, 1.8] as const;
+
+/** Where the light ends up. With reduced motion it's already there. */
+const LIGHT_RESTING = [
+  LIGHT_START.x * LIGHT_RANGE_X,
+  LIGHT_START.y * LIGHT_RANGE_Y + LIGHT_OFFSET_Y,
+  1.8,
+] as const;
+
 export interface StatueFraming {
   lift: number;
   distance: number;
@@ -97,6 +107,7 @@ function frameModel(model: Object3D, camera: Camera, framing: StatueFraming) {
 function PointerLight() {
   const lightRef = useRef<PointLight>(null);
   const pointer = usePointer(LIGHT_START);
+  const reducedMotion = usePrefersReducedMotion();
 
   useFrame((_, delta) => {
     const light = lightRef.current;
@@ -117,7 +128,7 @@ function PointerLight() {
   return (
     <pointLight
       ref={lightRef}
-      position={[30, 3, 1.8]}
+      position={reducedMotion ? LIGHT_RESTING : LIGHT_ENTRANCE}
       distance={6}
       decay={2.5}
       intensity={0.45}

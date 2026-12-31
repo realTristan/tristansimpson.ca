@@ -17,7 +17,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Cost savings:</Label> About $10,000 at launch, and $6,000 a year after
@@ -29,7 +29,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Vite, React, shadcn, Tailwind CSS
@@ -57,7 +57,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>Dashboards for facilities, workspaces and reservations</li>
           <li>Backend APIs that show what&apos;s available in real time</li>
@@ -68,7 +68,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Cost:</Label> The other options weren&apos;t in our budget

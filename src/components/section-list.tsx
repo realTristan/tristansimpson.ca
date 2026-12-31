@@ -29,9 +29,9 @@ export function SectionList({
   className?: string;
 }) {
   return (
+    // Closing the others would move the row that was just opened
     <Accordion
-      type="single"
-      collapsible
+      type="multiple"
       className={cn(
         "bg-background/60 w-full rounded-xl border border-white/10 py-2",
         className,

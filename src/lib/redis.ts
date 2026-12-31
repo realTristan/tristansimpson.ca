@@ -16,7 +16,8 @@ interface LocalCount {
 }
 
 const { UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token } = process.env;
-const redis = url && token ? new Redis({ url, token }) : null;
+// Without retries, because counting locally beats making the visitor wait
+const redis = url && token ? new Redis({ url, token, retry: false }) : null;
 
 // Used when Redis is missing or down, so the limit never disappears entirely.
 // It is per server instance, so Redis is still the stricter option.

@@ -61,7 +61,7 @@ export function MobileMenu({ open, onOpenChange, children }: MobileMenuProps) {
         <Popover.Content
           aria-label="Menu"
           sideOffset={GAP}
-          className="bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fade-in-0 fade-out-0 slide-in-from-bottom-2 slide-out-to-bottom-2 z-[100] max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto rounded-xl border border-white/10 px-2 py-3 text-sm shadow-xl duration-200 md:hidden"
+          className="bg-background data-[state=open]:animate-in data-[state=closed]:animate-out fade-in-0 fade-out-0 slide-in-from-bottom-2 slide-out-to-bottom-2 z-[100] max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto rounded-xl border border-white/10 px-1 py-3 text-sm shadow-xl duration-200 md:hidden"
         >
           <MenuItems />
         </Popover.Content>

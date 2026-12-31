@@ -56,7 +56,7 @@ const projects: Project[] = [
     title: "STEM Fellowship",
     icon: <GraduationCap />,
     content: <STEMFellowship />,
-    tags: ["Researcher", "Optimization", "Algorithms"],
+    tags: ["Researcher", "Optimization"],
   },
   {
     id: "eclipse",

@@ -17,7 +17,7 @@ export function EnactusGuelph() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> TypeScript, Next.js, Tailwind CSS

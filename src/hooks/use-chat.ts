@@ -51,15 +51,25 @@ export function useChat() {
   const trpc = useTRPC();
   const [messages, setMessages] = useStoredMessages();
 
-  const addMessage = (role: Message["role"], content: string) => {
-    setMessages((previous) => [...previous, createMessage(role, content)]);
+  /** Another tab can clear the chat, ask something or get this reply first. */
+  const addReply = (content: string, question: string) => {
+    setMessages((previous) => {
+      const index = previous.findLastIndex(
+        (message) => message.role === "user" && message.content === question,
+      );
+      const isWaiting = index !== -1 && previous[index + 1]?.role !== "assistant";
+
+      return isWaiting
+        ? previous.toSpliced(index + 1, 0, createMessage("assistant", content))
+        : previous;
+    });
   };
 
   const reply = useMutation(
     trpc.chat.send.mutationOptions({
       // By default this waits until the device is back online, without saying so
       networkMode: "always",
-      onSuccess: ({ content }) => addMessage("assistant", content),
+      onSuccess: ({ content }, question) => addReply(content, question.content),
     }),
   );
 
@@ -68,7 +78,7 @@ export function useChat() {
       return;
     }
 
-    addMessage("user", content);
+    setMessages((previous) => [...previous, createMessage("user", content)]);
     reply.mutate({ content, history: buildHistory(messages) });
   };
 

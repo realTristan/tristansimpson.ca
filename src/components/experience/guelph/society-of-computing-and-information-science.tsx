@@ -15,7 +15,7 @@ export function SocietyOfComputingAndInformationScience() {
               href="https://socis.ca"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-400"
+              className="text-blue-400 transition-colors hover:text-blue-300"
             >
               socis.ca
             </a>{" "}
@@ -28,7 +28,7 @@ export function SocietyOfComputingAndInformationScience() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, React, Tailwind CSS, TypeScript
@@ -45,7 +45,7 @@ export function SocietyOfComputingAndInformationScience() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Community:</Label> We wanted a strong computing community at UofG

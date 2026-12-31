@@ -17,7 +17,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Cost savings:</Label> About $6,000 a year
@@ -35,7 +35,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Vite, React, shadcn, Tailwind CSS
@@ -63,7 +63,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>Filtering, sorting and search, so it&apos;s easy to find an applicant</li>
           <li>
@@ -76,7 +76,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Cost:</Label> The other options weren&apos;t in our budget

@@ -47,7 +47,7 @@ export function Chat() {
           type="button"
           onClick={clearChat}
           disabled={isLoading}
-          className="mt-2 min-h-11 px-4 text-sm text-gray-400 transition-colors hover:text-white"
+          className="mt-2 min-h-11 px-4 text-sm text-gray-400 transition-colors hover:text-white disabled:pointer-events-none disabled:opacity-50"
         >
           Clear chat
         </button>
