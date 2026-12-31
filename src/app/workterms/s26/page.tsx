@@ -37,8 +37,8 @@ const report: Report = {
       text: "This is the biggest one so far. It pulls in AI usage from across the company, cleans it up, and shows it all in one dashboard. It's built with Snowflake, Rails, and React, and it's hooked up to dozens of APIs (Claude, OpenAI, Cursor, and others).",
     },
     {
-      title: "Metrics Dashboard Builder",
-      text: "It's basically Wix, but for metrics dashboards. Teams can build their own without writing any code, and it all runs on TextNow's infrastructure.",
+      title: "Aero Cortex",
+      text: "Aero Cortex is where teams build complex analytical dashboards. It's basically Wix, but for analytics: no code needed, and it all runs on TextNow's infrastructure.",
     },
     {
       title: "HR Analytics Dashboard",
@@ -67,7 +67,7 @@ const report: Report = {
   ],
   learned: [
     "Coming back for a second term made a big difference. I already knew the team and the tools, so I could just get going. Shipping eight systems in a month also showed me what happens when you move fast and don't think about architecture first. The AI Analytics Dashboard really forced me to get serious about normalizing data, caching, and making complicated analytics easy to read.",
-    "The big change from Fall 2025 is going from n8n automation to full-stack product work. The Metrics Dashboard Builder (basically a no-code site builder on our own infra) was the hardest frontend I've done. I'm way more comfortable now owning something from the database schema all the way to the deployed UI, and I've got a much better idea of how Rails, React, Snowflake, and n8n fit together in production.",
+    "The big change from Fall 2025 is going from n8n automation to full-stack product work. Aero Cortex (basically a no-code dashboard builder on our own infra) was the hardest frontend I've done. I'm way more comfortable now owning something from the database schema all the way to the deployed UI, and I've got a much better idea of how Rails, React, Snowflake, and n8n fit together in production.",
   ],
   goals: [
     {
@@ -96,7 +96,7 @@ const report: Report = {
       title: "Master Full-Stack Dashboard Development",
       plan: "Build production Rails + React applications, integrate with Snowflake and external APIs, and deploy on internal infrastructure",
       reflection:
-        '"The Metrics Dashboard Builder is basically a Wix-style site builder running on our own infra. It forced me to figure out component architecture, drag-and-drop state, and rendering in ways I never dealt with in school. Easily the hardest frontend I\'ve shipped so far."',
+        '"Aero Cortex is basically a Wix-style dashboard builder running on our own infra. It forced me to figure out component architecture, drag-and-drop state, and rendering in ways I never dealt with in school. Easily the hardest frontend I\'ve shipped so far."',
     },
     {
       area: "Professional & Ethical Behaviour - Teamwork",
