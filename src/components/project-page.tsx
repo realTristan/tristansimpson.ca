@@ -6,12 +6,7 @@ import { ExternalLink, type LucideIcon } from "lucide-react";
 import Navbar from "@/components/navbar";
 import { Cursor } from "@/components/cursor";
 import { SceneBoundary } from "@/components/scene-boundary";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { SectionList } from "@/components/section-list";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +27,8 @@ interface ProjectPageProps {
   description: string;
   items: ProjectItem[];
   links: ProjectLink[];
+  /** A chart, image or clip of the project itself. */
+  visual?: React.ReactNode;
   /** Desktop only. Rendered behind the text, which never waits for it. */
   scene: React.ReactNode;
   sceneReady: boolean;
@@ -52,6 +49,7 @@ export function ProjectPage({
   description,
   items,
   links,
+  visual,
   scene,
   sceneReady,
 }: ProjectPageProps) {
@@ -110,31 +108,19 @@ export function ProjectPage({
             ))}
           </motion.div>
 
+          {visual && (
+            <motion.div variants={item} className="pointer-events-auto w-full">
+              {visual}
+            </motion.div>
+          )}
+
           <motion.div variants={item} className="pointer-events-auto w-full">
-            <Accordion
-              type="single"
-              collapsible
-              defaultValue={items[0]?.id}
-              className="rounded-xl border border-white/10"
-            >
-              {items.map(({ id, title: name, description: text, icon: Icon }) => (
-                <AccordionItem
-                  key={id}
-                  value={id}
-                  className="border-white/10 px-4 last:border-b-0"
-                >
-                  <AccordionTrigger className="text-left font-semibold text-white hover:text-blue-400 hover:no-underline focus-visible:text-blue-400">
-                    <span className="flex items-center gap-3">
-                      <Icon className="size-4 shrink-0" />
-                      {name}
-                    </span>
-                  </AccordionTrigger>
-                  <AccordionContent className="text-left text-base leading-relaxed text-gray-300">
-                    {text}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <SectionList
+              sections={items.map(({ description, ...item }) => ({
+                ...item,
+                content: description,
+              }))}
+            />
           </motion.div>
         </div>
       </motion.section>

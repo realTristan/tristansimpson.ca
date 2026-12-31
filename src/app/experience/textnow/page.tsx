@@ -32,7 +32,7 @@ function ReportLink({ href, children }: { href: string; children: React.ReactNod
   );
 }
 
-const Journey = () => (
+const Roles = () => (
   <DetailList>
     <DetailCard title="Summer 2026" icon={Briefcase}>
       <ul>
@@ -60,7 +60,7 @@ const Journey = () => (
 function panel(summary: string, points: string[], stack?: string) {
   return function Panel() {
     return (
-      <div className="flex flex-col gap-4 sm:gap-6">
+      <DetailList>
         <DetailCard title="Summary" icon={FileText}>
           <p className="max-w-2xl">{summary}</p>
           <ul>
@@ -74,23 +74,48 @@ function panel(summary: string, points: string[], stack?: string) {
             <p>{stack}</p>
           </DetailCard>
         )}
-      </div>
+      </DetailList>
     );
   };
 }
 
 const projects: Project[] = [
   {
-    id: "journey",
-    title: "My Journey",
-    icon: Users,
-    Component: Journey,
-    tags: [],
+    id: "care-copilot",
+    title: "Care Copilot",
+    icon: Headset,
+    result: "Saves more than $15,000 a year",
+    tags: ["Fall 2025", "Summer 2026", "Customer Care"],
+    Component: panel(
+      "An AI agent that finds relevant documentation while Customer Care agents talk to customers.",
+      [
+        "Fall 2025: automated support workflows, saving more than $15,000 a year",
+        "Summer 2026: added Confluence vector search and an AI agent inside Zendesk",
+      ],
+      "n8n, pgvector, Confluence, Zendesk",
+    ),
+  },
+  {
+    id: "automation",
+    title: "Workflow Automation",
+    icon: Workflow,
+    result: "200+ workflows that replaced hundreds of hours of manual work",
+    tags: ["Fall 2025"],
+    Component: panel(
+      "200+ n8n workflows that removed hundreds of hours of manual work.",
+      [
+        "Integrates 20+ external APIs, including Salesforce, Slack and Jira",
+        "Snowflake pipelines for data sync and analytics",
+        "Systems that generate technical documentation and keep it current",
+      ],
+      "n8n, Python, PostgreSQL, Snowflake",
+    ),
   },
   {
     id: "ai-analytics",
     title: "AI Analytics Dashboard",
     icon: BarChart3,
+    result: "Tracks AI usage across the company",
     tags: ["Summer 2026", "Engineering"],
     Component: panel(
       "Pulls, cleans and visualizes AI usage across the company.",
@@ -100,6 +125,14 @@ const projects: Project[] = [
       ],
       "Ruby on Rails, React, Snowflake",
     ),
+  },
+  {
+    id: "roles",
+    title: "Roles",
+    icon: Users,
+    Component: Roles,
+    result: "Two co-op terms, with a report on each",
+    tags: [],
   },
   {
     id: "dashboard-builder",
@@ -135,35 +168,6 @@ const projects: Project[] = [
         "Covers intake, review and approval",
         "Designed by sitting with Legal and mapping their process step by step",
       ],
-    ),
-  },
-  {
-    id: "care-copilot",
-    title: "Care Copilot",
-    icon: Headset,
-    tags: ["Fall 2025", "Summer 2026", "Customer Care"],
-    Component: panel(
-      "An AI agent that finds relevant documentation while Customer Care agents talk to customers.",
-      [
-        "Fall 2025: automated support workflows, saving more than $15,000 a year",
-        "Summer 2026: added Confluence vector search and an AI agent inside Zendesk",
-      ],
-      "n8n, pgvector, Confluence, Zendesk",
-    ),
-  },
-  {
-    id: "automation",
-    title: "Workflow Automation",
-    icon: Workflow,
-    tags: ["Fall 2025"],
-    Component: panel(
-      "200+ n8n workflows that removed hundreds of hours of manual work.",
-      [
-        "Integrates 20+ external APIs, including Salesforce, Slack and Jira",
-        "Snowflake pipelines for data sync and analytics",
-        "Systems that generate technical documentation and keep it current",
-      ],
-      "n8n, Python, PostgreSQL, Snowflake",
     ),
   },
   {

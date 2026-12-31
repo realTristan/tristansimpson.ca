@@ -46,6 +46,26 @@ export default function GraphicsPage() {
         { label: "CGL", href: "https://github.com/realTristan/cgl" },
         { label: "WinGL", href: "https://github.com/realTristan/wingl" },
       ]}
+      visual={
+        <figure className="mx-auto flex w-full max-w-lg flex-col gap-2">
+          <video
+            controls
+            muted
+            playsInline
+            preload="none"
+            poster="/projects/verlet.webp"
+            width={800}
+            height={600}
+            aria-label="Verlet simulating hundreds of colliding particles in a circle"
+            className="h-auto w-full rounded-lg border border-white/10"
+          >
+            <source src="/projects/verlet.mp4" type="video/mp4" />
+          </video>
+          <figcaption className="text-sm text-gray-400">
+            Verlet running its fluid demo
+          </figcaption>
+        </figure>
+      }
       items={items}
       sceneReady={ready}
       scene={

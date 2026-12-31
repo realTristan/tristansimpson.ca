@@ -45,7 +45,7 @@ const contactLinks = [
 const mobileLinks = [
   { href: "/", label: "Home", icon: Home },
   { href: "/experience", label: "Experience", icon: Briefcase },
-  { href: "/journey", label: "Journey", icon: MessageCircle },
+  { href: "/journey", label: "Ask me", icon: MessageCircle },
 ];
 
 const menuItem =
@@ -251,7 +251,7 @@ export default function Navbar() {
               <ProjectsDropdown />
             </motion.div>
             <motion.div variants={fadeIn} initial="hidden" animate="visible" custom={2}>
-              <NavLink href="/journey">Journey</NavLink>
+              <NavLink href="/journey">Ask me</NavLink>
             </motion.div>
             <motion.div variants={fadeIn} initial="hidden" animate="visible" custom={3}>
               <NavLink href={RESUME} external>

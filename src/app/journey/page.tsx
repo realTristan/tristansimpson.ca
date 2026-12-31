@@ -31,7 +31,7 @@ const welcome: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! I'm an AI version of Tristan. Ask me about my work at TextNow and YNCU, projects like Hermes and Versa, or anything technical.",
+    "Hi! Ask me about my work at TextNow and YNCU, projects like Hermes and Versa, or anything technical.",
 };
 
 const suggestions = [
@@ -116,8 +116,8 @@ export default function ChatPage() {
   return (
     <PageShell>
       <PageHeader
-        title="My Journey"
-        facts={["Ask me anything about my work and projects"]}
+        title="Ask me"
+        facts={["Chat with an AI version of me about my work and projects"]}
       />
 
       <section

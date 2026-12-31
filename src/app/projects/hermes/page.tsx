@@ -3,6 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Database, Search, Zap } from "lucide-react";
+import { HermesBenchmark } from "@/components/hermes-benchmark";
 import { ProjectPage, type ProjectItem } from "@/components/project-page";
 
 const StatueScene = dynamic(() => import("@/components/threejs/statue-scene"), {
@@ -43,6 +44,7 @@ export default function HermesPage() {
       title="hermes"
       description="Full-text search and caching for Go. Hermes answers searches in 10 to 300 microseconds, straight from memory."
       links={[{ label: "View on GitHub", href: "https://github.com/realTristan/hermes" }]}
+      visual={<HermesBenchmark />}
       items={items}
       sceneReady={ready}
       scene={

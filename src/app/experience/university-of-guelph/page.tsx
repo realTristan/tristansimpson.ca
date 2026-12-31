@@ -3,7 +3,6 @@
 import {
   Users,
   Code2,
-  Rocket,
   GraduationCap,
   Building2,
   Shield,
@@ -15,100 +14,6 @@ import { DetailCard, DetailList } from "@/components/detail-card";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 import { ProjectAccordion, type Project } from "@/components/project-accordion";
-
-const EngineeringAmbition = () => {
-  return (
-    <DetailList>
-      {/* Summary */}
-      <DetailCard title="Summary" icon={FileText}>
-        <ul>
-          <li>Founded and led a team of 15 student software engineers and designers</li>
-          <li>
-            Developed full-stack applications for companies, local organizations, and
-            university clubs
-          </li>
-          <li>Managed project workflows and team coordination using ClickUp</li>
-        </ul>
-      </DetailCard>
-
-      {/* Impact & Stats */}
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
-        <ul>
-          <li>
-            <span className="font-semibold text-white">Team Size:</span> Led 15 student
-            engineers and designers
-          </li>
-          <li>
-            <span className="font-semibold text-white">Productivity:</span> Boosted team
-            efficiency through collaborative innovation
-          </li>
-          <li>
-            <span className="font-semibold text-white">Leadership:</span> Successfully
-            managed software development and design teams
-          </li>
-          <li>
-            <span className="font-semibold text-white">Projects:</span> Delivered multiple
-            full-stack applications
-          </li>
-        </ul>
-      </DetailCard>
-
-      {/* Tech Stack */}
-      <DetailCard title="Tech Stack" icon={Layers}>
-        <ul>
-          <li>
-            <span className="font-semibold text-white">Frontend:</span> Next.js, React,
-            Tailwind CSS, TypeScript
-          </li>
-          <li>
-            <span className="font-semibold text-white">Backend:</span> tRPC, Python
-          </li>
-          <li>
-            <span className="font-semibold text-white">Database:</span> Supabase, MySQL,
-            PostgreSQL
-          </li>
-          <li>
-            <span className="font-semibold text-white">Tools:</span> ClickUp, Figma, Git,
-            Vercel, AWS
-          </li>
-        </ul>
-      </DetailCard>
-
-      {/* Project Scope */}
-      <DetailCard title="Project Scope" icon={ClipboardList}>
-        <ul>
-          <li>Led team collaboration for ideation, design, and implementation</li>
-          <li>Managed project workflows, milestones, and documentation</li>
-          <li>Reviewed and refactored team code</li>
-          <li>Coordinated team meetings and brainstorming sessions</li>
-          <li>Maintained development systems and infrastructure</li>
-        </ul>
-      </DetailCard>
-
-      {/* Why We Did It */}
-      <DetailCard title="Why We Did It" icon={Zap}>
-        <ul>
-          <li>
-            <span className="font-semibold text-white">Experience:</span> Provide
-            real-world development experience for students
-          </li>
-          <li>
-            <span className="font-semibold text-white">Innovation:</span> Create tailored
-            solutions for local organizations
-          </li>
-          <li>
-            <span className="font-semibold text-white">Learning:</span> Foster
-            collaborative learning and skill development
-          </li>
-          <li>
-            <span className="font-semibold text-white">Community:</span> Build connections
-            between students and local organizations
-          </li>
-        </ul>
-      </DetailCard>
-    </DetailList>
-  );
-};
 
 const GoogleDeveloperStudentClub = () => {
   return (
@@ -677,18 +582,28 @@ const ArtificialIntelligenceClub = () => {
 
 const projects: Project[] = [
   {
-    id: "engineering-ambition",
-    title: "Engineering Ambition",
-    icon: Rocket,
-    Component: EngineeringAmbition,
-    tags: ["Founder", "Lead"],
+    id: "socis",
+    title: "Society of Computing and Information Science",
+    icon: Users,
+    Component: SocietyOfComputingAndInformationScience,
+    result: "Vice President of Technology, running socis.ca",
+    tags: ["Vice President", "Lead Developer", "Systems Admin", "Project Manager"],
   },
   {
     id: "gdsc",
     title: "Google Developer Student Club",
     icon: Code2,
     Component: GoogleDeveloperStudentClub,
+    result: "Led events and the GDSC Hacks 2024 hackathon",
     tags: ["Director", "Lead"],
+  },
+  {
+    id: "gcss",
+    title: "Guelph Cyber Security Society",
+    icon: Shield,
+    Component: GuelphCyberSecuritySociety,
+    result: "Led a machine learning turret project",
+    tags: ["Project Lead", "Web Developer"],
   },
   {
     id: "stem-fellowship",
@@ -719,20 +634,6 @@ const projects: Project[] = [
     tags: ["Web Developer"],
   },
   {
-    id: "gcss",
-    title: "Guelph Cyber Security Society",
-    icon: Shield,
-    Component: GuelphCyberSecuritySociety,
-    tags: ["Project Lead", "Web Developer"],
-  },
-  {
-    id: "socis",
-    title: "Society of Computing and Information Science",
-    icon: Users,
-    Component: SocietyOfComputingAndInformationScience,
-    tags: ["Vice President", "Lead Developer", "Systems Admin", "Project Manager"],
-  },
-  {
     id: "ski-club",
     title: "Ski & Snowboard Club",
     icon: Mountain,
@@ -761,7 +662,7 @@ export default function UniversityOfGuelphPage() {
         facts={["Computer Science Student", "2023 - 2028", "Guelph, Ontario"]}
         tags={["TypeScript", "React", "Next.js", "Python", "Tailwind CSS"]}
       />
-      <ProjectAccordion projects={projects} />
+      <ProjectAccordion projects={projects} moreLabel="more clubs and teams" />
     </PageShell>
   );
 }

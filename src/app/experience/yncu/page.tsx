@@ -21,7 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 
-const Journey = () => {
+const Roles = () => {
   return (
     <DetailList>
       {/* Full Stack Developer I, Full-time */}
@@ -1031,10 +1031,35 @@ const MortgageCampaign = () => {
 
 const projects: Project[] = [
   {
-    id: "journey",
-    title: "My Journey",
+    id: "clos",
+    title: "Commercial Loan Origination System",
+    icon: Banknote,
+    Component: CommercialLoanOriginationSystem,
+    result: "Saved $500,000 at launch and $80,000 a year",
+    tags: ["Lead"],
+  },
+  {
+    id: "id-verification",
+    title: "ID Verification",
+    icon: IdCard,
+    Component: IDVerification,
+    result: "Processed 20,000+ IDs and saved thousands of hours",
+    tags: ["Salesforce"],
+  },
+  {
+    id: "mortgage-campaign",
+    title: "Mortgage Campaign",
+    icon: Banknote,
+    Component: MortgageCampaign,
+    result: "Five websites that brought in 100+ leads and $30,000+",
+    tags: ["Lead"],
+  },
+  {
+    id: "roles",
+    title: "Roles",
     icon: Users,
-    Component: Journey,
+    Component: Roles,
+    result: "Intern to full-time developer, 2024 to 2025",
     tags: [],
   },
   {
@@ -1043,13 +1068,6 @@ const projects: Project[] = [
     icon: UserPlus,
     Component: Summer2025Hiring,
     tags: ["Co-Lead"],
-  },
-  {
-    id: "clos",
-    title: "Commercial Loan Origination System",
-    icon: Banknote,
-    Component: CommercialLoanOriginationSystem,
-    tags: ["Lead"],
   },
   {
     id: "workspace",
@@ -1071,20 +1089,6 @@ const projects: Project[] = [
     icon: Banknote,
     Component: MortgageRenewalSystem,
     tags: ["Lead"],
-  },
-  {
-    id: "mortgage-campaign",
-    title: "Mortgage Campaign",
-    icon: Banknote,
-    Component: MortgageCampaign,
-    tags: ["Lead"],
-  },
-  {
-    id: "id-verification",
-    title: "ID Verification",
-    icon: IdCard,
-    Component: IDVerification,
-    tags: ["Salesforce"],
   },
   {
     id: "fiserv",

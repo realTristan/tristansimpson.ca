@@ -2,6 +2,7 @@
 
 import React from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { Cursor } from "@/components/cursor";
 import { SceneBoundary } from "@/components/scene-boundary";
 import Navbar from "@/components/navbar";
@@ -37,11 +38,54 @@ const HomePage = () => {
         firstName="realtristan"
         lastName="simpson"
         subheader="full stack developer"
-        className="relative z-10 pb-20"
+        className="relative z-10 pb-10"
       />
+
+      <SelectedWork />
     </main>
   );
 };
+
+const work = [
+  {
+    href: "/experience/yncu",
+    title: "Loan system for YNCU",
+    result: "Saved $500,000 at launch",
+  },
+  {
+    href: "/experience/textnow",
+    title: "Internal tools at TextNow",
+    result: "Eight systems in one month",
+  },
+  {
+    href: "/projects/hermes",
+    title: "Hermes search engine",
+    result: "Answers in microseconds",
+  },
+];
+
+const SelectedWork = () => (
+  <motion.nav
+    aria-label="Selected work"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ delay: 0.8, duration: 0.6 }}
+    className="relative z-10 grid w-full max-w-4xl px-4 pb-8 sm:grid-cols-3 sm:gap-8 sm:px-12 sm:pb-12"
+  >
+    {work.map(({ href, title, result }) => (
+      <Link
+        key={href}
+        href={href}
+        className="group flex flex-col border-t border-white/10 py-3 transition-colors hover:border-blue-500 sm:py-4"
+      >
+        <span className="font-semibold text-white transition-colors group-hover:text-blue-400">
+          {title}
+        </span>
+        <span className="text-sm text-gray-400">{result}</span>
+      </Link>
+    ))}
+  </motion.nav>
+);
 
 const container: Variants = {
   hidden: { opacity: 0 },

@@ -10,7 +10,9 @@ interface DetailCardProps {
 /** Stacks sections inside an accordion panel, separated by hairlines. */
 export function DetailList({ children }: { children: React.ReactNode }) {
   return (
-    <div className="divide-y divide-white/10 border-t border-white/10">{children}</div>
+    <div className="w-full divide-y divide-white/10 border-t border-white/10">
+      {children}
+    </div>
   );
 }
 

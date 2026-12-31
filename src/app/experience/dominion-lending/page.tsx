@@ -15,7 +15,7 @@ import {
   Zap,
 } from "lucide-react";
 
-const Journey = () => {
+const Roles = () => {
   return (
     <DetailList>
       <DetailCard
@@ -216,17 +216,11 @@ const Pulse = () => {
 
 const projects: Project[] = [
   {
-    id: "journey",
-    title: "My Journey",
-    icon: Users,
-    Component: Journey,
-    tags: [],
-  },
-  {
     id: "pulse",
     title: "Pulse",
     icon: Zap,
     Component: Pulse,
+    result: "Internal communication platform that saves about $8,000 a year",
     tags: ["Lead Developer"],
   },
   {
@@ -234,7 +228,16 @@ const projects: Project[] = [
     title: "Corporate Website",
     icon: Globe,
     Component: CorporateWebsite,
+    result: "Public website with an analytics dashboard",
     tags: ["Lead Developer"],
+  },
+  {
+    id: "roles",
+    title: "Roles",
+    icon: Users,
+    Component: Roles,
+    result: "Software Developer, summer 2023",
+    tags: [],
   },
 ];
 
