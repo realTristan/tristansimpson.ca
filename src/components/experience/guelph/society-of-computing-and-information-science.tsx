@@ -1,10 +1,9 @@
-import { FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function SocietyOfComputingAndInformationScience() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led, organized, and managed tech initiatives, projects, and sponsorships as
@@ -32,7 +31,7 @@ export function SocietyOfComputingAndInformationScience() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Website:</Label> Developed and maintained the complete{" "}
@@ -60,7 +59,7 @@ export function SocietyOfComputingAndInformationScience() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, React, Tailwind CSS, TypeScript
@@ -77,7 +76,7 @@ export function SocietyOfComputingAndInformationScience() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Community:</Label> Build and maintain a strong computing community at

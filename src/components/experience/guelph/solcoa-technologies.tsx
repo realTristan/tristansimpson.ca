@@ -1,17 +1,16 @@
-import { FileText, Layers } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function SolcoaTechnologies() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>Designed and developed web applications and software solutions</li>
           <li>Contributed to science and technology initiatives</li>
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Web Development:</Label> Full-stack development

@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function CommercialLoanOriginationSystem() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the development of our Commercial Loan Origination Software (CLOS);
@@ -22,7 +21,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Cost savings:</Label> ~$500,000 saved at launch and ~$80,000 saved each
@@ -38,7 +37,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Vite, React, shadcn, Tailwind CSS
@@ -66,7 +65,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>
             Built every piece of CLOS from UI components to backend services, data models,
@@ -84,7 +83,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>New rules:</Label> FSRA introduced stricter data-capture standards

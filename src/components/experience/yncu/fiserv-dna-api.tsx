@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function FiservDNAAPI() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Co-led the development and enhancement of our Fiserv DNA API integration
@@ -14,7 +13,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Integration:</Label> Successfully connected three major systems to DNA
@@ -33,7 +32,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Backend:</Label> Node.js, Express
@@ -47,7 +46,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>
             Developed and implemented 10 new API endpoints for various business processes
@@ -59,7 +58,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Integration Needs:</Label>

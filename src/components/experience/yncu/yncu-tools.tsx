@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function YNCUTools() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the complete redesign and refactoring of our internal tools platform
@@ -20,7 +19,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Optimizations:</Label> Achieving significant performance &
@@ -40,7 +39,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> React, React Hook Form, Zod
@@ -57,7 +56,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>Completely redesigned and modernized the frontend interface</li>
           <li>
@@ -71,7 +70,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Performance:</Label> System was slow and inefficient, impacting daily

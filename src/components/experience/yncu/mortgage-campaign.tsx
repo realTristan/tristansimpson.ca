@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function MortgageCampaign() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>Led the development of five tailored websites for our mortgage campaign</li>
           <li>Integrated with Salesforce Marketing Cloud for campaign management</li>
@@ -12,7 +11,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Scale:</Label> Successfully launched five unique campaign websites
@@ -29,7 +28,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce, Salesforce Marketing Cloud
@@ -46,7 +45,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>Designed and developed five unique campaign websites</li>
           <li>Created custom Lightning Web Components for each campaign</li>
@@ -56,7 +55,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Campaign Needs:</Label> Required tailored web applications for our

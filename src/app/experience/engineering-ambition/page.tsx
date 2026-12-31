@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ClipboardList, FileText } from "lucide-react";
 import { DetailCard, DetailList } from "@/components/detail-card";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
@@ -24,13 +23,13 @@ export default function EngineeringAmbitionPage() {
         tags={["TypeScript", "React", "Next.js", "tRPC", "Python", "PostgreSQL", "AWS"]}
       />
       <DetailList>
-        <DetailCard title="What we built" icon={FileText}>
+        <DetailCard title="What we built">
           <p>
             Full-stack applications for companies, local organizations and university
             clubs.
           </p>
         </DetailCard>
-        <DetailCard title="My role" icon={ClipboardList}>
+        <DetailCard title="My role">
           <ul>
             <li>Founded the team and led it from ideas through design to release</li>
             <li>Planned milestones, ran meetings and kept the documentation current</li>

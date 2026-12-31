@@ -1,10 +1,9 @@
-import { FileText, Layers } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function SkiAndSnowboardClub() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Developed and maintained a functional and visually appealing full-stack web
@@ -19,7 +18,7 @@ export function SkiAndSnowboardClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, Tailwind CSS, TypeScript

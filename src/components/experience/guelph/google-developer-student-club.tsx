@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function GoogleDeveloperStudentClub() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the GDSC events team in organizing workshops and the GDSC Hacks 2024
@@ -18,7 +17,7 @@ export function GoogleDeveloperStudentClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Events:</Label> Organized multiple workshops and hackathon
@@ -36,7 +35,7 @@ export function GoogleDeveloperStudentClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> React, Angular, HTML/CSS, JavaScript
@@ -53,7 +52,7 @@ export function GoogleDeveloperStudentClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>Organized and managed GDSC Hacks 2024 hackathon</li>
           <li>Developed event registration system</li>
@@ -63,7 +62,7 @@ export function GoogleDeveloperStudentClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Learning:</Label> Expose students to Google technologies and

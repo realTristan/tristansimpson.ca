@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function ApplicantManagementDashboard() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the development of our Applicant Management Dashboard; Designed and
@@ -21,7 +20,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Cost savings:</Label> ~$6,000 saved annually
@@ -40,7 +39,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Vite, React, shadcn, Tailwind CSS
@@ -68,7 +67,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>
             Designed and built an intuitive dashboard for tracking applications across all
@@ -97,7 +96,7 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Affordability:</Label> Other solutions weren&apos;t budget friendly

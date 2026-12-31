@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function EclipseExpositions() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the design and development of full-stack applications and UI components
@@ -14,7 +13,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Architecture:</Label>
@@ -32,7 +31,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, React, Tailwind CSS, TypeScript
@@ -49,7 +48,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>Designed and implemented intuitive web interfaces</li>
           <li>Migrated from REST to tRPC architecture</li>
@@ -59,7 +58,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Architecture:</Label> Improve system performance and maintainability

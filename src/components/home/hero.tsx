@@ -2,7 +2,11 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { MagneticButton } from "@/components/magnetic-button";
+import { cn } from "@/lib/utils";
 import { AnimatedText, rise, stagger } from "./animated-text";
+
+// The gap after the last letter would push each line slightly off center
+const TRIM_LETTER_SPACING = "-mr-[0.03em]";
 
 const LETTER_STYLE =
   "inline-block transition-colors duration-200 ease-in-out hover:text-blue-500";
@@ -16,7 +20,7 @@ function WorkLink({ href, children }: { href: string; children: React.ReactNode 
   return (
     <Link
       href={href}
-      className="underline decoration-white/20 underline-offset-4 transition-colors duration-200 hover:text-blue-500 hover:decoration-blue-500"
+      className="underline decoration-white/20 decoration-1 underline-offset-[6px] transition-colors duration-200 [text-decoration-skip-ink:none] hover:text-blue-500 hover:decoration-blue-500"
     >
       {children}
     </Link>
@@ -28,7 +32,7 @@ function Role() {
 
   return (
     <motion.p
-      className="w-full text-base tracking-widest text-gray-400 sm:text-lg"
+      className="-mr-[0.1em] text-base tracking-widest text-gray-400 sm:text-lg"
       variants={stagger}
       aria-label={role}
     >
@@ -52,12 +56,17 @@ function Name() {
           @
         </motion.span>
 
-        <span className="inline-block">
+        <span className={cn("inline-block", TRIM_LETTER_SPACING)}>
           <AnimatedText text="realtristan" className={LETTER_STYLE} />
         </span>
       </div>
 
-      <span className="inline-block text-[clamp(2.25rem,11.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl">
+      <span
+        className={cn(
+          "inline-block text-[clamp(2.25rem,11.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl",
+          TRIM_LETTER_SPACING,
+        )}
+      >
         <AnimatedText text="simpson" className={LETTER_STYLE} />
       </span>
     </motion.h1>

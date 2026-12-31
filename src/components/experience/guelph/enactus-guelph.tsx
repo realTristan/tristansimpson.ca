@@ -1,10 +1,9 @@
-import { FileText, Layers } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function EnactusGuelph() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Spearheaded the design and development of Enactus full-stack web applications
@@ -20,7 +19,7 @@ export function EnactusGuelph() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> TypeScript, Next.js, Tailwind CSS

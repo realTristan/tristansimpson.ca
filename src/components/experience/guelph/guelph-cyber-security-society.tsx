@@ -1,10 +1,9 @@
-import { FileText, Layers } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function GuelphCyberSecuritySociety() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>Led the Machine Learning Turret Project</li>
           <li>Developed the Guelph Cyber Security Website</li>
@@ -12,7 +11,7 @@ export function GuelphCyberSecuritySociety() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, React, TypeScript

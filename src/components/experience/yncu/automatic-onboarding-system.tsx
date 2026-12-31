@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function AutomaticOnboardingSystem() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Developed, alongside four other team members, our Automatic Onboarding System
@@ -20,7 +19,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Efficiency:</Label> Reduced onboarding time from days to minutes
@@ -38,7 +37,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce
@@ -55,7 +54,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>
             Designed and implemented automated onboarding workflows for all member
@@ -70,7 +69,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Member Experience:</Label> Long onboarding process was causing member

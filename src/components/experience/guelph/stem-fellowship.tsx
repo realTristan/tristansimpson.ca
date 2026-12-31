@@ -1,17 +1,16 @@
-import { ClipboardList, FileText } from "lucide-react";
 import { DetailCard, DetailList } from "@/components/detail-card";
 
 export function STEMFellowship() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <p>
           Researched the Travelling Salesman Problem with four other students, focusing on
           combinatorial optimization, heuristic algorithms and approximation techniques.
         </p>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>
             Built optimization algorithms and visualizations together, in a codebase of

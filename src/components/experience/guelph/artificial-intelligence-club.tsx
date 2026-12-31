@@ -1,10 +1,9 @@
-import { FileText, Layers } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function ArtificialIntelligenceClub() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>Contributed to AI initiatives and projects</li>
           <li>Participated in executive team activities</li>
@@ -12,7 +11,7 @@ export function ArtificialIntelligenceClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Tools:</Label> GitHub, AI/ML technologies

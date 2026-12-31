@@ -1,10 +1,9 @@
-import { FileText, Layers, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function MortgageRenewalSystem() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the development of our Mortgage Renewal System; Designed and implemented
@@ -21,7 +20,7 @@ export function MortgageRenewalSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce
@@ -38,7 +37,7 @@ export function MortgageRenewalSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Member Experience:</Label> Large number of members needing mortgage

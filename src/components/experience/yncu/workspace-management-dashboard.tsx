@@ -1,10 +1,9 @@
-import { ClipboardList, FileText, Layers, TrendingUp, Zap } from "lucide-react";
 import { DetailCard, DetailList, Label } from "@/components/detail-card";
 
 export function WorkspaceManagementDashboard() {
   return (
     <DetailList>
-      <DetailCard title="Summary" icon={FileText}>
+      <DetailCard title="Summary">
         <ul>
           <li>
             Led the development of our Workspace Management Dashboard; Designed and
@@ -19,7 +18,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats" icon={TrendingUp}>
+      <DetailCard title="Impact & Stats">
         <ul>
           <li>
             <Label>Cost savings:</Label> ~$10,000 at launch and ~$6,000 per year
@@ -30,7 +29,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack" icon={Layers}>
+      <DetailCard title="Tech Stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Vite, React, shadcn, Tailwind CSS
@@ -58,7 +57,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope" icon={ClipboardList}>
+      <DetailCard title="Project Scope">
         <ul>
           <li>
             Designed and built the UI for facility, workspace, and reservation management.
@@ -80,7 +79,7 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It" icon={Zap}>
+      <DetailCard title="Why We Did It">
         <ul>
           <li>
             <Label>Affordability:</Label> Other solutions weren&apos;t budget friendly
