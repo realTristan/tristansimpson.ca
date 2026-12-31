@@ -16,6 +16,8 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    overscroll-behavior: none;
   }
 
   body {

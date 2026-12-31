@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DetailCard, DetailList } from "@/components/detail-card";
+import { DetailCard, DetailPanel } from "@/components/detail-card";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 
@@ -22,7 +22,7 @@ export default function EngineeringAmbitionPage() {
         summary="A team of 15 student engineers and designers building real software for local organizations, and getting real experience from it."
         tags={["TypeScript", "React", "Next.js", "tRPC", "Python", "PostgreSQL", "AWS"]}
       />
-      <DetailList>
+      <DetailPanel>
         <DetailCard title="What we built">
           <p>
             Full-stack applications for companies, local organizations and university
@@ -37,7 +37,7 @@ export default function EngineeringAmbitionPage() {
             <li>Maintained the development systems and infrastructure</li>
           </ul>
         </DetailCard>
-      </DetailList>
+      </DetailPanel>
     </PageShell>
   );
 }

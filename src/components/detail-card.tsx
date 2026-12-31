@@ -13,6 +13,15 @@ export function DetailList({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** The same sections in a card of their own, for pages without an accordion. */
+export function DetailPanel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="bg-background/60 w-full divide-y divide-white/10 rounded-xl border border-white/10 px-5 sm:px-6">
+      {children}
+    </div>
+  );
+}
+
 export function DetailCard({ title, meta, children }: DetailCardProps) {
   return (
     <section className="flex flex-col gap-3 py-6 text-base leading-relaxed text-gray-300 [&_li]:pl-1 [&_li]:marker:text-gray-500 [&_ul]:flex [&_ul]:list-disc [&_ul]:flex-col [&_ul]:gap-2 [&_ul]:pl-5">
