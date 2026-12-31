@@ -7,6 +7,8 @@ import { cn } from "@/lib/utils";
 
 const formSchema = z.object({ content: messageContent });
 
+const ERROR_ID = "message-error";
+
 type FormValues = z.infer<typeof formSchema>;
 
 interface MessageFormProps {
@@ -41,6 +43,7 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
             {...register("content")}
             aria-label="Your message"
             aria-invalid={!!error}
+            aria-describedby={error && ERROR_ID}
             autoComplete="off"
             placeholder="Ask about my work..."
             className={cn(
@@ -49,7 +52,7 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
             )}
           />
           {error && (
-            <p role="alert" className="mt-1 text-xs text-red-400">
+            <p id={ERROR_ID} role="alert" className="mt-1 text-xs text-red-400">
               {error.message}
             </p>
           )}
@@ -57,9 +60,9 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
 
         <button
           type="submit"
-          disabled={disabled}
+          aria-disabled={disabled}
           aria-label="Send message"
-          className="inline-flex size-11 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-500 disabled:pointer-events-none disabled:opacity-50"
+          className="inline-flex size-11 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-500 aria-disabled:pointer-events-none aria-disabled:opacity-50"
         >
           <Send aria-hidden="true" className="size-4" />
         </button>

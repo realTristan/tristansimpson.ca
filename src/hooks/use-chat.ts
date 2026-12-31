@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import type { TRPCClientErrorLike } from "@trpc/client";
 import { MAX_HISTORY, MAX_HISTORY_MESSAGE_LENGTH } from "@/lib/chat";
-import { readMessages, saveMessages, type Message } from "@/lib/chat-storage";
+import {
+  readMessages,
+  saveMessages,
+  watchMessages,
+  type Message,
+} from "@/lib/chat-storage";
 import { useTRPC } from "@/lib/trpc/client";
-import type { AppRouter } from "@/server/routers/_app";
+import { describeError } from "@/lib/trpc/describe-error";
 
-const CONNECTION_ERROR = "I couldn't connect. Check your internet and try again.";
+const UNANSWERED = "I didn't get to answer that one.";
 
 function createMessage(role: Message["role"], content: string): Message {
   return { id: crypto.randomUUID(), role, content };
@@ -26,8 +30,12 @@ function useStoredMessages() {
   const [restored, setRestored] = useState(false);
 
   useEffect(() => {
-    setMessages(readMessages());
+    const restore = () => setMessages(readMessages());
+
+    restore();
     setRestored(true);
+
+    return watchMessages(restore);
   }, []);
 
   useEffect(() => {
@@ -37,17 +45,6 @@ function useStoredMessages() {
   }, [messages, restored]);
 
   return [messages, setMessages] as const;
-}
-
-type ChatError = TRPCClientErrorLike<AppRouter>;
-
-/** Errors from the server are written for visitors. Anything else is a lost connection. */
-function describeError(error: ChatError | null) {
-  if (!error) {
-    return undefined;
-  }
-
-  return error.data ? error.message : CONNECTION_ERROR;
 }
 
 export function useChat() {
@@ -60,6 +57,8 @@ export function useChat() {
 
   const reply = useMutation(
     trpc.chat.send.mutationOptions({
+      // By default this waits until the device is back online, without saying so
+      networkMode: "always",
       onSuccess: ({ content }) => addMessage("assistant", content),
     }),
   );
@@ -73,9 +72,14 @@ export function useChat() {
     reply.mutate({ content, history: buildHistory(messages) });
   };
 
+  // This also covers a reload, or leaving the page before the reply arrived
+  const lastMessage = messages.at(-1);
+  const isUnanswered = lastMessage?.role === "user" && !reply.isPending;
+
   const retry = () => {
-    if (reply.variables) {
-      reply.mutate(reply.variables);
+    if (isUnanswered) {
+      const history = buildHistory(messages.slice(0, -1));
+      reply.mutate({ content: lastMessage.content, history });
     }
   };
 
@@ -90,6 +94,6 @@ export function useChat() {
     retry,
     clear,
     isLoading: reply.isPending,
-    error: describeError(reply.error),
+    error: isUnanswered ? describeError(reply.error, UNANSWERED) : undefined,
   };
 }

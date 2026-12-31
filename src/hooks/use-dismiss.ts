@@ -1,36 +1,50 @@
 import { useEffect, type RefObject } from "react";
 
-/** Calls onDismiss on Escape, or on a press outside the element. */
-export function useDismiss(
-  ref: RefObject<HTMLElement | null>,
-  active: boolean,
-  onDismiss: () => void,
-) {
+interface DismissOptions {
+  /** The open menu, together with the button that opens it. */
+  ref: RefObject<HTMLElement | null>;
+  buttonRef: RefObject<HTMLElement | null>;
+  open: boolean;
+  onDismiss: () => void;
+}
+
+/** Closes a menu on Escape, on a press outside, or when the focus moves somewhere else. */
+export function useDismiss({ ref, buttonRef, open, onDismiss }: DismissOptions) {
   useEffect(() => {
-    if (!active) {
+    if (!open) {
       return;
     }
 
+    const isInside = (target: EventTarget | null) =>
+      Boolean(ref.current?.contains(target as Node | null));
+
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onDismiss();
+      if (event.key !== "Escape") {
+        return;
       }
+
+      // The focused item is about to disappear
+      if (isInside(document.activeElement)) {
+        buttonRef.current?.focus();
+      }
+
+      onDismiss();
     };
 
-    const handlePointerDown = (event: PointerEvent) => {
-      const pressedInside = ref.current?.contains(event.target as Node);
-
-      if (!pressedInside) {
+    const handleOutside = (event: Event) => {
+      if (!isInside(event.target)) {
         onDismiss();
       }
     };
 
     document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("focusin", handleOutside);
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("focusin", handleOutside);
     };
-  }, [ref, active, onDismiss]);
+  }, [ref, buttonRef, open, onDismiss]);
 }

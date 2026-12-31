@@ -48,7 +48,11 @@ function clampedPixelRatio() {
 export class ParticleRenderer {
   private readonly program: WebGLProgram;
 
+  private readonly colorBuffer: WebGLBuffer;
+
   private readonly positionBuffer: WebGLBuffer;
+
+  private readonly sprite: WebGLTexture;
 
   private readonly focalLength: number;
 
@@ -62,13 +66,13 @@ export class ParticleRenderer {
     this.program = createProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
     this.focalLength = 1 / Math.tan((camera.fieldOfView * Math.PI) / 360);
 
-    const colorBuffer = createPointBuffer(gl, this.program, "color");
+    this.colorBuffer = createPointBuffer(gl, this.program, "color");
     this.positionBuffer = createPointBuffer(gl, this.program, "position");
 
-    gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.colorBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, colors, gl.STATIC_DRAW);
 
-    uploadTexture(gl, createSprite(style.spriteStops));
+    this.sprite = uploadTexture(gl, createSprite(style.spriteStops));
 
     // Overlapping points add up to a brighter glow
     gl.enable(gl.BLEND);
@@ -110,6 +114,16 @@ export class ParticleRenderer {
 
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.POINTS, 0, positions.length / 3);
+  }
+
+  /** Frees the graphics memory. */
+  dispose() {
+    const { gl } = this;
+
+    gl.deleteTexture(this.sprite);
+    gl.deleteBuffer(this.colorBuffer);
+    gl.deleteBuffer(this.positionBuffer);
+    gl.deleteProgram(this.program);
   }
 
   private uniform(name: string) {

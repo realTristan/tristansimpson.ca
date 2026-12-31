@@ -3,8 +3,16 @@ import { chatInput } from "@/lib/chat";
 import { generateResponse } from "@/lib/gemini";
 import { rateLimitedProcedure, router } from "@/lib/trpc/trpc";
 
+const MINUTE_MS = 60_000;
+const DAY_MS = 24 * 60 * MINUTE_MS;
+
+const LIMITS = {
+  perVisitor: { maxRequests: 10, windowMs: MINUTE_MS },
+  total: { maxRequests: 1000, windowMs: DAY_MS },
+};
+
 export const chatRouter = router({
-  send: rateLimitedProcedure({ maxRequests: 10, windowMs: 60_000 })
+  send: rateLimitedProcedure(LIMITS)
     .input(chatInput)
     .mutation(async ({ input }) => {
       try {

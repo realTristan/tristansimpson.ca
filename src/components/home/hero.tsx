@@ -34,9 +34,11 @@ function Role() {
     <motion.p
       className="-mr-[0.1em] text-base tracking-widest text-gray-400 sm:text-lg"
       variants={stagger}
-      aria-label={role}
     >
-      <AnimatedText text={role} />
+      <span className="sr-only">{role}</span>
+      <span aria-hidden="true">
+        <AnimatedText text={role} />
+      </span>
     </motion.p>
   );
 }
@@ -46,9 +48,13 @@ function Name() {
     <motion.h1
       className="flex flex-col items-center gap-1 font-black tracking-wide sm:gap-4 sm:tracking-widest"
       variants={stagger}
-      aria-label="Tristan Simpson, @realtristan"
     >
-      <div className="flex w-full flex-row items-center justify-center gap-1 text-[clamp(2.25rem,11.5vw,3rem)] leading-none sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl">
+      <span className="sr-only">Tristan Simpson, @realtristan</span>
+
+      <span
+        aria-hidden="true"
+        className="flex w-full flex-row items-center justify-center gap-1 text-[clamp(2.25rem,11.5vw,3rem)] leading-none sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl"
+      >
         <motion.span
           className="text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl"
           variants={rise}
@@ -59,9 +65,10 @@ function Name() {
         <span className={cn("inline-block", TRIM_LETTER_SPACING)}>
           <AnimatedText text="realtristan" className={LETTER_STYLE} />
         </span>
-      </div>
+      </span>
 
       <span
+        aria-hidden="true"
         className={cn(
           "inline-block text-[clamp(2.25rem,11.5vw,3rem)] leading-none sm:text-6xl md:text-7xl lg:text-8xl",
           TRIM_LETTER_SPACING,

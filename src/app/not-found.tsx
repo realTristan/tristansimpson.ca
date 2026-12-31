@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 
-export const metadata: Metadata = { title: "Page not found" };
+export const metadata: Metadata = {
+  title: "Page not found",
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

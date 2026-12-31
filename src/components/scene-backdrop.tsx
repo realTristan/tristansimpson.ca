@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import dynamic from "next/dynamic";
 import { SceneBoundary } from "@/components/scene-boundary";
 import type { StatueFraming } from "@/components/threejs/statue-scene";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { useIsMobile, usePrefersReducedMotion } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 
 const StatueScene = dynamic(() => import("@/components/threejs/statue-scene"), {
@@ -59,7 +59,14 @@ export function StatueBackdrop({ modelPath, framing }: StatueBackdropProps) {
   );
 }
 
+/** The balls never stop moving, so visitors who prefer less motion go without. */
 export function BallsBackdrop() {
+  const reducedMotion = usePrefersReducedMotion();
+
+  if (reducedMotion !== false) {
+    return null;
+  }
+
   return (
     <SceneBackdrop>
       {({ ready, onLoad }) => <BallsScene animateIn={ready} onLoad={onLoad} />}

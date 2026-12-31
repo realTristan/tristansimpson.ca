@@ -10,15 +10,18 @@ const HIDDEN = { opacity: 0, y: 10 };
 const VISIBLE = { opacity: 1, y: 0 };
 
 interface MobileMenuButtonProps {
+  ref: React.Ref<HTMLButtonElement>;
   open: boolean;
   onToggle: () => void;
 }
 
-export function MobileMenuButton({ open, onToggle }: MobileMenuButtonProps) {
+export function MobileMenuButton({ ref, open, onToggle }: MobileMenuButtonProps) {
   const Icon = open ? X : Menu;
 
   return (
     <motion.button
+      ref={ref}
+      type="button"
       whileTap={{ scale: 0.95 }}
       onClick={onToggle}
       aria-label={open ? "Close menu" : "Open menu"}

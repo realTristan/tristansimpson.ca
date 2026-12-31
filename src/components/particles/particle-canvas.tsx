@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { SceneBoundary } from "@/components/scene-boundary";
 import { usePrefersReducedMotion } from "@/hooks/use-mobile";
 import { usePointer } from "@/hooks/use-pointer";
 import type { Point } from "./motion";
@@ -54,8 +55,7 @@ interface ParticleCanvasProps {
   createScene: () => ParticleScene;
 }
 
-/** Fills the screen with particles, behind the page. */
-export function ParticleCanvas({ createScene }: ParticleCanvasProps) {
+function Particles({ createScene }: ParticleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointer = usePointer();
   const reducedMotion = Boolean(usePrefersReducedMotion());
@@ -70,13 +70,17 @@ export function ParticleCanvas({ createScene }: ParticleCanvasProps) {
     }
 
     const scene = createScene();
+
+    // The browser can take the context away at any time. It comes back in the handler below
     const createRenderer = () =>
-      new ParticleRenderer(canvas, gl, scene.style, scene.camera, scene.colors);
+      gl.isContextLost()
+        ? undefined
+        : new ParticleRenderer(canvas, gl, scene.style, scene.camera, scene.colors);
 
     let renderer = createRenderer();
     let placement: Placement = {};
 
-    const redraw = () => renderer.draw(scene.positions, placement);
+    const redraw = () => renderer?.draw(scene.positions, placement);
 
     const drawFrame = (time: number, delta: number) => {
       placement = scene.update({ time, delta, pointer: pointer.current });
@@ -84,7 +88,7 @@ export function ParticleCanvas({ createScene }: ParticleCanvasProps) {
     };
 
     const resizeObserver = new ResizeObserver(() => {
-      renderer.resize();
+      renderer?.resize();
       redraw();
     });
 
@@ -104,6 +108,7 @@ export function ParticleCanvas({ createScene }: ParticleCanvasProps) {
 
     return () => {
       stopLoop?.();
+      renderer?.dispose();
       resizeObserver.disconnect();
       canvas.removeEventListener("webglcontextlost", handleContextLost);
       canvas.removeEventListener("webglcontextrestored", handleContextRestored);
@@ -116,5 +121,14 @@ export function ParticleCanvas({ createScene }: ParticleCanvasProps) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 h-full w-full"
     />
+  );
+}
+
+/** Fills the screen with particles, behind the page. */
+export function ParticleCanvas(props: ParticleCanvasProps) {
+  return (
+    <SceneBoundary>
+      <Particles {...props} />
+    </SceneBoundary>
   );
 }

@@ -1,8 +1,17 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const SPRING = { stiffness: 300, damping: 20 };
+const MAX_DISTANCE = 40;
+const PULL = 0.3;
+
+/** How far to move towards a mouse that is this far from the center. */
+function getPull(distance: number) {
+  return Math.max(Math.min(distance, MAX_DISTANCE), -MAX_DISTANCE) * PULL;
+}
 
 interface MagneticButtonProps {
   children: React.ReactNode;
@@ -11,32 +20,23 @@ interface MagneticButtonProps {
 
 export function MagneticButton({ children, className }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const springX = useSpring(x, { stiffness: 300, damping: 20 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20 });
+  const springX = useSpring(x, SPRING);
+  const springY = useSpring(y, SPRING);
 
   function handleMouseMove(e: React.MouseEvent) {
     const rect = ref.current?.getBoundingClientRect();
 
-    if (!rect) {
+    if (!rect || reducedMotion) {
       return;
     }
 
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Calculate distance from center, clamp max offset
-    const maxDist = 40;
-    const distX = Math.max(Math.min(mouseX - centerX, maxDist), -maxDist);
-    const distY = Math.max(Math.min(mouseY - centerY, maxDist), -maxDist);
-
-    x.set(distX * 0.3);
-    y.set(distY * 0.3);
+    x.set(getPull(e.clientX - rect.left - rect.width / 2));
+    y.set(getPull(e.clientY - rect.top - rect.height / 2));
   }
 
   function handleMouseLeave() {
