@@ -21,7 +21,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Cost savings:</Label> About $500,000 at launch, and $80,000 a year
@@ -37,7 +37,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Vite, React, shadcn, Tailwind CSS
@@ -65,7 +65,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>
             All of it: the UI components, backend services, data models, caching and
@@ -82,7 +82,7 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>New rules:</Label> FSRA got stricter about how loan data has to be

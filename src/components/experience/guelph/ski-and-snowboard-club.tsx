@@ -11,7 +11,7 @@ export function SkiAndSnowboardClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, Tailwind CSS, TypeScript

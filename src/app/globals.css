@@ -50,11 +50,7 @@
 
 @layer base {
   /* Browsers only show the pointer on links */
-  button:not(:disabled),
-  summary,
-  select,
-  label[for],
-  [role="button"] {
+  button:not(:disabled) {
     cursor: pointer;
   }
 }

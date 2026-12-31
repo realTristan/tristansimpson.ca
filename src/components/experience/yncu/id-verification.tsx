@@ -16,7 +16,7 @@ export function IDVerification() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Scale:</Label> Over 20,000 member IDs verified
@@ -33,7 +33,7 @@ export function IDVerification() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce
@@ -50,7 +50,7 @@ export function IDVerification() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What We Built">
+      <DetailCard title="What we built">
         <ul>
           <li>Automated ID verification, wherever a member deals with us</li>
           <li>One place to track and manage ID documents</li>
@@ -62,7 +62,7 @@ export function IDVerification() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Compliance:</Label> The rules require us to identify our members

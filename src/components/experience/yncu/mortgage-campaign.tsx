@@ -15,7 +15,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Results:</Label> More leads and more applications
@@ -29,7 +29,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce, Salesforce Marketing Cloud
@@ -46,7 +46,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>Five campaign websites, with custom components for each one</li>
           <li>Automated marketing workflows</li>
@@ -54,7 +54,7 @@ export function MortgageCampaign() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Members:</Label> Different groups need different information

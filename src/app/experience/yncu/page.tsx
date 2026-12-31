@@ -50,7 +50,7 @@ const projects: Project[] = [
     icon: <Banknote />,
     content: <MortgageCampaign />,
     result: "Five websites that brought in 100+ leads and $30,000+",
-    tags: ["Lead", "Salesforce", "Marketing Cloud"],
+    tags: ["Lead", "Marketing Cloud"],
   },
   {
     id: "workspace",

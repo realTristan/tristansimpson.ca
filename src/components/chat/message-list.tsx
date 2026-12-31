@@ -40,12 +40,16 @@ function MessageBubble({ message }: { message: Message }) {
         isUser ? "ml-auto bg-blue-500/20 text-white" : "bg-white/5 text-gray-200",
       )}
     >
-      <ReactMarkdown
-        components={markdownComponents}
-        disallowedElements={BLOCKED_ELEMENTS}
-      >
-        {message.content}
-      </ReactMarkdown>
+      {isUser ? (
+        <p>{message.content}</p>
+      ) : (
+        <ReactMarkdown
+          components={markdownComponents}
+          disallowedElements={BLOCKED_ELEMENTS}
+        >
+          {message.content}
+        </ReactMarkdown>
+      )}
     </div>
   );
 }
@@ -64,7 +68,7 @@ function Suggestions({ disabled, onSelect }: SuggestionsProps) {
           type="button"
           disabled={disabled}
           onClick={() => onSelect(text)}
-          className="min-h-11 rounded-lg border border-white/10 px-4 py-2 text-left text-sm text-gray-200 transition-colors hover:border-blue-500 hover:text-blue-400"
+          className="min-h-11 rounded-lg border border-white/10 px-4 py-2 text-left text-sm text-gray-200 transition-colors hover:border-blue-500 hover:text-blue-400 disabled:pointer-events-none disabled:opacity-50"
         >
           {text}
         </button>

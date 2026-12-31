@@ -3,6 +3,9 @@ import { Linkedin, Twitter } from "@/components/brand-icons";
 
 export const RESUME = "/Tristan_Simpson___Resume_2025.pdf";
 
+export const GITHUB = "https://github.com/realtristan";
+export const LINKEDIN = "https://www.linkedin.com/in/tristansimpsonn/";
+
 export const projectLinks = [
   { href: "/projects/hermes", label: "Hermes" },
   { href: "/projects/versa", label: "Versa" },
@@ -11,16 +14,12 @@ export const projectLinks = [
 
 export const externalLinks = [
   { href: "https://simpsonresearch.ca", label: "Simpson Research (All)" },
-  { href: "https://github.com/realtristan", label: "GitHub (@realtristan)" },
+  { href: GITHUB, label: "GitHub (@realtristan)" },
 ];
 
 export const contactLinks = [
   { href: "mailto:tsimps01@uoguelph.ca", label: "Email", icon: Mail },
-  {
-    href: "https://www.linkedin.com/in/tristansimpsonn/",
-    label: "LinkedIn",
-    icon: Linkedin,
-  },
+  { href: LINKEDIN, label: "LinkedIn", icon: Linkedin },
   { href: "https://x.com/tristans121", label: "X (Twitter)", icon: Twitter },
 ];
 

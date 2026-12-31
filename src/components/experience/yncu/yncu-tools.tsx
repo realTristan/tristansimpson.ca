@@ -13,7 +13,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Performance:</Label> It&apos;s a lot faster, and more accessible
@@ -30,7 +30,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> React, React Hook Form, Zod
@@ -47,7 +47,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>A completely new frontend</li>
           <li>Form validation and type safety with React Hook Form and Zod</li>
@@ -56,7 +56,7 @@ export function YNCUTools() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Performance:</Label> It was slow enough to get in the way of

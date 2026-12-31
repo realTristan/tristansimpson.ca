@@ -15,7 +15,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Connections:</Label> Three major systems now get their data through it
@@ -29,7 +29,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Backend:</Label> Node.js, Express
@@ -43,7 +43,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>10 new endpoints for different parts of the business</li>
           <li>Security protocols and access controls</li>
@@ -52,7 +52,7 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Onboarding:</Label> The Automatic Onboarding System needed secure,

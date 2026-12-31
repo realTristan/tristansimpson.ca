@@ -24,7 +24,7 @@ const experiences: Experience[] = [
     title: "TextNow",
     role: "Software Developer",
     period: "Sep 2025 - Present",
-    description: "Full-stack development and AI integration",
+    description: "Full-stack development and AI integration.",
     link: "/experience/textnow",
   },
   {

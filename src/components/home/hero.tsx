@@ -2,6 +2,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import { MagneticButton } from "@/components/magnetic-button";
+import { GITHUB, LINKEDIN } from "@/components/navbar/links";
 import { cn } from "@/lib/utils";
 import { AnimatedText, rise, stagger } from "./animated-text";
 
@@ -12,8 +13,8 @@ const LETTER_STYLE =
   "inline-block transition-colors duration-200 ease-in-out hover:text-blue-500";
 
 const socialLinks = [
-  { href: "https://github.com/realtristan", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/tristansimpsonn", label: "LinkedIn" },
+  { href: GITHUB, label: "GitHub" },
+  { href: LINKEDIN, label: "LinkedIn" },
 ];
 
 function WorkLink({ href, children }: { href: string; children: React.ReactNode }) {

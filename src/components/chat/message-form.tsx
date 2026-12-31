@@ -34,7 +34,7 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit(submit)} className="bg-background p-3 sm:p-4">
+    <form onSubmit={handleSubmit(submit)} className="bg-background p-4">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <input

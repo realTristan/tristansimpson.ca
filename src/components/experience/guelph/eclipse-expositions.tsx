@@ -11,7 +11,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Performance:</Label> The apps got faster
@@ -22,7 +22,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> Next.js, React, Tailwind CSS, TypeScript
@@ -39,7 +39,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What I Built">
+      <DetailCard title="What I built">
         <ul>
           <li>Web interfaces that are easy to use</li>
           <li>The React component library</li>
@@ -48,7 +48,7 @@ export function EclipseExpositions() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Architecture:</Label> We wanted it to be faster and easier to maintain

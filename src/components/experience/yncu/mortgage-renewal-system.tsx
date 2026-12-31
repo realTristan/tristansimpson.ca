@@ -17,7 +17,7 @@ export function MortgageRenewalSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce
@@ -34,7 +34,7 @@ export function MortgageRenewalSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Members:</Label> A lot of mortgages were up for renewal, so it had to

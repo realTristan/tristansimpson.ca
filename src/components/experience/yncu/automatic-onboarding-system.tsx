@@ -16,7 +16,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Impact & Stats">
+      <DetailCard title="Impact & stats">
         <ul>
           <li>
             <Label>Speed:</Label> Onboarding went from days to minutes
@@ -33,7 +33,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Platform:</Label> Salesforce
@@ -50,7 +50,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="What We Built">
+      <DetailCard title="What we built">
         <ul>
           <li>Automated onboarding, wherever a member signs up</li>
           <li>One place to collect and manage member documents</li>
@@ -62,7 +62,7 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Members:</Label> Onboarding took so long that people got frustrated

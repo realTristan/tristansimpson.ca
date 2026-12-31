@@ -15,7 +15,7 @@ export function GoogleDeveloperStudentClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Tech Stack">
+      <DetailCard title="Tech stack">
         <ul>
           <li>
             <Label>Frontend:</Label> React, Angular, HTML/CSS, JavaScript
@@ -32,7 +32,7 @@ export function GoogleDeveloperStudentClub() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Why We Did It">
+      <DetailCard title="Why we did it">
         <ul>
           <li>
             <Label>Learning:</Label> Students got to try Google&apos;s tools hands-on
