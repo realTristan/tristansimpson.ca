@@ -88,11 +88,16 @@ function FloatingTechGrid({
   }, [connections]);
 
   const connectionGeometries = useMemo(() => {
-    return connections.map(([start, end]) =>
-      new Float32Array([
-        nodes[start].x, nodes[start].y, nodes[start].z,
-        nodes[end].x, nodes[end].y, nodes[end].z,
-      ]),
+    return connections.map(
+      ([start, end]) =>
+        new Float32Array([
+          nodes[start].x,
+          nodes[start].y,
+          nodes[start].z,
+          nodes[end].x,
+          nodes[end].y,
+          nodes[end].z,
+        ]),
     );
   }, [connections, nodes]);
 

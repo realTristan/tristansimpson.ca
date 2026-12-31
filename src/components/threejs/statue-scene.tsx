@@ -2,34 +2,33 @@
 
 import { Center } from "@react-three/drei";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
-import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/hooks/use-mobile";
 import * as THREE from "three";
 import { Box3, Vector3 } from "three";
-import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { AmbientParticlesInner } from "./ambient-particles";
 
-let _sharedDraco: DRACOLoader | null = null;
-function getSharedDraco() {
-  if (!_sharedDraco) {
-    _sharedDraco = new DRACOLoader();
-    _sharedDraco.setDecoderPath("/draco/");
-    _sharedDraco.setDecoderConfig({ type: "js" });
-  }
-  return _sharedDraco;
+export interface StatueFraming {
+  lift: number;
+  distance: number;
+  lookAtX: number;
+  offsetX: number;
 }
 
-interface LionSceneProps {
+interface StatueSceneProps {
   modelPath: string;
+  framing: StatueFraming;
   onObjectLoad: () => void;
 }
 
-export default function LionScene({ modelPath, onObjectLoad }: LionSceneProps) {
-  const [dpr, setDpr] = useState<[number, number]>([1, 1]);
-
-  useEffect(() => {
-    setDpr([1, window.devicePixelRatio]);
-  }, []);
+export default function StatueScene({
+  modelPath,
+  framing,
+  onObjectLoad,
+}: StatueSceneProps) {
+  const reducedMotion = usePrefersReducedMotion();
 
   return (
     <Canvas
@@ -39,7 +38,8 @@ export default function LionScene({ modelPath, onObjectLoad }: LionSceneProps) {
         powerPreference: "high-performance",
         alpha: true,
       }}
-      dpr={dpr}
+      dpr={[1, 1.5]}
+      frameloop={reducedMotion ? "demand" : "always"}
       style={{
         background: "radial-gradient(circle at center, #171717 0%, #050505 58%)",
       }}
@@ -53,7 +53,7 @@ export default function LionScene({ modelPath, onObjectLoad }: LionSceneProps) {
         parallaxStrength={0.2}
       />
       <Suspense fallback={null}>
-        <Model modelPath={modelPath} onLoad={onObjectLoad} />
+        <Model modelPath={modelPath} framing={framing} onLoad={onObjectLoad} />
       </Suspense>
     </Canvas>
   );
@@ -61,15 +61,16 @@ export default function LionScene({ modelPath, onObjectLoad }: LionSceneProps) {
 
 interface ModelProps {
   modelPath: string;
+  framing: StatueFraming;
   onLoad: () => void;
 }
 
-function Model({ modelPath, onLoad }: ModelProps) {
+function Model({ modelPath, framing, onLoad }: ModelProps) {
   const [lift, setLift] = useState(0);
   const hasInitialized = useRef(false);
 
   const gltf = useLoader(GLTFLoader, modelPath, (loader) => {
-    loader.setDRACOLoader(getSharedDraco());
+    loader.setMeshoptDecoder(MeshoptDecoder);
   });
 
   const modelRef = useRef<THREE.Object3D>(null);
@@ -77,8 +78,6 @@ function Model({ modelPath, onLoad }: ModelProps) {
   const { camera } = useThree();
   const prevTime = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
-
-  const stableOnLoad = useCallback(onLoad, [onLoad]);
 
   useEffect(() => {
     if (!gltf.scene || hasInitialized.current) {
@@ -89,17 +88,14 @@ function Model({ modelPath, onLoad }: ModelProps) {
 
     const box = new Box3().setFromObject(gltf.scene);
     const size = box.getSize(new Vector3());
-    const center = box.getCenter(new Vector3());
+    setLift(size.y * framing.lift);
 
-    gltf.scene.position.sub(center);
-    setLift(size.y * 0.15);
-
-    const distance = Math.max(size.x, size.y, size.z) * 0.9;
+    const distance = Math.max(size.x, size.y, size.z) * framing.distance;
     camera.position.set(0, size.y * 0.3, distance);
-    camera.lookAt(0.5, size.y * 0.3, 0);
+    camera.lookAt(framing.lookAtX, size.y * 0.3, 0);
 
-    stableOnLoad();
-  }, [gltf, camera, stableOnLoad]);
+    onLoad();
+  }, [gltf, camera, framing, onLoad]);
 
   useEffect(() => {
     const onMouse = (e: MouseEvent) => {
@@ -134,7 +130,7 @@ function Model({ modelPath, onLoad }: ModelProps) {
   }
 
   return (
-    <group position={[-0.2, lift, 0]}>
+    <group position={[framing.offsetX, lift, 0]}>
       <Center>
         <primitive ref={modelRef} object={gltf.scene} />
         <directionalLight position={[-10, 10, -10]} intensity={0.08} />

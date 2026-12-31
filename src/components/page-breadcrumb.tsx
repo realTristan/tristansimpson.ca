@@ -18,7 +18,7 @@ export interface BreadcrumbSegment {
 
 export function PageBreadcrumb({ segments }: { segments: BreadcrumbSegment[] }) {
   return (
-    <Breadcrumb className="z-50 w-full max-w-7xl px-4">
+    <Breadcrumb className="w-full">
       <BreadcrumbList>
         {segments.map((segment, i) => {
           const isLast = i === segments.length - 1;
@@ -27,10 +27,15 @@ export function PageBreadcrumb({ segments }: { segments: BreadcrumbSegment[] }) 
               {i > 0 && <BreadcrumbSeparator />}
               <BreadcrumbItem>
                 {isLast || !segment.href ? (
-                  <BreadcrumbPage className="text-white/60">{segment.label}</BreadcrumbPage>
+                  <BreadcrumbPage className="text-white/90">
+                    {segment.label}
+                  </BreadcrumbPage>
                 ) : (
                   <BreadcrumbLink asChild>
-                    <Link href={segment.href} className="text-white/40 hover:text-white/80">
+                    <Link
+                      href={segment.href}
+                      className="text-white/60 hover:text-white/80"
+                    >
                       {segment.label}
                     </Link>
                   </BreadcrumbLink>

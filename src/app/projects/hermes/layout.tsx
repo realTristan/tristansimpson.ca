@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tristan Simpson | Hermes",
-  description: "Project Hermes",
+  title: "Hermes",
+  description:
+    "Full-text search and caching for Go, with results in 10 to 300 microseconds.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

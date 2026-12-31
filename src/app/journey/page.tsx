@@ -1,263 +1,234 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
-import { Column } from "@/components/ui/column";
-import { Row } from "@/components/ui/row";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { trpc } from "@/lib/trpc/client";
-import { useForm } from "react-hook-form";
+import { useEffect, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import { Send } from "lucide-react";
+import { useForm } from "react-hook-form";
 import ReactMarkdown from "react-markdown";
-import parse from "html-react-parser";
+import { z } from "zod";
+import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
-
-interface Message {
-  id: string;
-  content: string;
-  role: "user" | "assistant";
-  timestamp: string;
-}
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { MAX_HISTORY, messageContent } from "@/lib/chat";
+import { trpc } from "@/lib/trpc/client";
+import { cn } from "@/lib/utils";
 
 const messageSchema = z.object({
-  content: z.string().min(1, "Message cannot be empty").max(500, "Message is too long"),
+  id: z.string(),
+  role: z.enum(["user", "assistant"]),
+  content: z.string(),
 });
+type Message = z.infer<typeof messageSchema>;
 
-type MessageFormData = z.infer<typeof messageSchema>;
+const formSchema = z.object({ content: messageContent });
+type FormData = z.infer<typeof formSchema>;
 
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-    },
-  },
+const STORAGE_KEY = "chat-messages";
+
+const welcome: Message = {
+  id: "welcome",
+  role: "assistant",
+  content:
+    "Hi! I'm an AI version of Tristan. Ask me about my work at TextNow and YNCU, projects like Hermes and Versa, or anything technical.",
 };
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
+const suggestions = [
+  "What did you build at TextNow?",
+  "How does Hermes search so fast?",
+  "What was the hardest thing at YNCU?",
+];
 
-const JourneyHeader = () => {
-  return (
-    <motion.div
-      className="flex flex-col items-center justify-center gap-8 px-4 pt-16 pb-8 text-center"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <Column className="items-center gap-4">
-        <motion.h2
-          className="text-2xl font-light tracking-widest text-gray-400"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          My Journey
-        </motion.h2>
-      </Column>
-
-      <motion.div
-        className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-400 sm:flex-row"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6, duration: 0.5 }}
-      >
-        <span>Experience</span>
-        <span className="hidden sm:flex">•</span>
-        <span>Ask me anything!</span>
-        <span className="hidden sm:flex">•</span>
-        <span>Projects</span>
-      </motion.div>
-    </motion.div>
-  );
-};
-
-const MessageContent = ({ content }: { content: string }) => {
-  const paragraphs = content.split("\n\n").map((paragraph, index) => {
-    const hasHtml = /<[^>]*>/g.test(paragraph);
-
-    return (
-      <div
-        key={index}
-        className={cn("prose prose-invert max-w-none", index > 0 && "mt-4")}
-      >
-        {hasHtml ? parse(paragraph) : <ReactMarkdown>{paragraph}</ReactMarkdown>}
-      </div>
-    );
-  });
-
-  return <>{paragraphs}</>;
-};
+function readStoredMessages(): Message[] {
+  try {
+    const stored = z
+      .array(messageSchema)
+      .safeParse(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]"));
+    return stored.success ? stored.data : [];
+  } catch {
+    return [];
+  }
+}
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [restored, setRestored] = useState(false);
+  const endRef = useRef<HTMLDivElement>(null);
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<MessageFormData>({
-    resolver: zodResolver(messageSchema),
-  });
-
-  const { data: welcomeMessages } = trpc.chat.getWelcomeMessages.useQuery();
-
-  useEffect(() => {
-    const stored = localStorage.getItem("chat-messages");
-    if (stored) {
-      try {
-        setMessages(JSON.parse(stored));
-        return;
-      } catch {
-        // fallback to welcome messages if parse fails
-      }
-    }
-    if (welcomeMessages) {
-      setMessages(welcomeMessages);
-    }
-  }, [welcomeMessages]);
-
-  useEffect(() => {
-    if (messages.length > 0) {
-      localStorage.setItem("chat-messages", JSON.stringify(messages));
-    }
-  }, [messages]);
+  } = useForm<FormData>({ resolver: zodResolver(formSchema) });
 
   const sendMessage = trpc.chat.send.useMutation({
-    onSuccess: (data) => {
-      setMessages((prev) => [...prev, data]);
-      setIsLoading(false);
-      reset();
-      setError(null);
-    },
-    onError: (error) => {
-      console.error("[chat] Error sending message:", error);
-      setIsLoading(false);
-      setError(error.message);
+    onSuccess: ({ content }) => {
+      addMessage("assistant", content);
     },
   });
 
-  useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-  }, [messages]);
+  const isLoading = sendMessage.isPending;
 
-  const onSubmit = (data: MessageFormData) => {
+  useEffect(() => {
+    setMessages(readStoredMessages());
+    setRestored(true);
+  }, []);
+
+  useEffect(() => {
+    if (!restored) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
+    } catch {
+      // Storage can be full or blocked. The chat still works for this visit.
+    }
+  }, [messages, restored]);
+
+  useEffect(() => {
+    if (messages.length === 0) return;
+    const viewport = endRef.current?.closest("[data-radix-scroll-area-viewport]");
+    viewport?.scrollTo({ top: viewport.scrollHeight });
+  }, [messages, isLoading, sendMessage.error]);
+
+  const addMessage = (role: Message["role"], content: string) => {
+    setMessages((prev) => [...prev, { id: crypto.randomUUID(), role, content }]);
+  };
+
+  const send = (content: string) => {
     if (isLoading) return;
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      content: data.content,
-      role: "user",
-      timestamp: new Date().toISOString(),
-    };
+    addMessage("user", content);
+    reset();
+    sendMessage.mutate({
+      content,
+      history: messages
+        .slice(-MAX_HISTORY)
+        .map((m) => ({ role: m.role, content: m.content.slice(0, 4000) })),
+    });
+  };
 
-    setMessages((prev) => [...prev, userMessage]);
-    setIsLoading(true);
-    sendMessage.mutate({ content: data.content });
+  const clear = () => {
+    setMessages([]);
+    sendMessage.reset();
   };
 
   return (
     <PageShell>
-      <JourneyHeader />
+      <PageHeader
+        title="My Journey"
+        facts={["Ask me anything about my work and projects"]}
+      />
 
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="flex w-full flex-col items-center justify-center gap-8 pb-16"
+      <section
+        aria-label="Chat"
+        className="bg-background/60 w-full overflow-hidden rounded-xl border border-white/10 shadow-xl"
       >
-        <motion.div
-          variants={item}
-          className="h-full w-full max-w-3xl overflow-hidden rounded-xl border border-white/10 bg-transparent shadow-xl backdrop-blur-md"
-        >
-          <ScrollArea ref={scrollRef} className="h-[500px] w-full max-w-3xl p-4">
-            <Column className="gap-4">
-              {messages.map((message) => (
-                <motion.div
-                  key={message.id}
-                  variants={item}
-                  className={cn(
-                    "max-w-[80%] rounded-lg p-4",
-                    message.role === "user"
-                      ? "ml-auto bg-blue-500/20 text-white"
-                      : "bg-white/5 text-gray-200",
-                  )}
-                >
-                  <MessageContent content={message.content} />
-                  <p className="mt-1 text-xs text-gray-400">
-                    {new Date(message.timestamp).toLocaleTimeString()}
-                  </p>
-                </motion.div>
-              ))}
-
-              {isLoading && (
-                <motion.div
-                  variants={item}
-                  className="max-w-[80%] rounded-lg bg-white/5 p-4 text-gray-200"
-                >
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 w-2 animate-bounce rounded-full bg-blue-500" />
-                    <div className="h-2 w-2 animate-bounce rounded-full bg-blue-500 [animation-delay:0.2s]" />
-                    <div className="h-2 w-2 animate-bounce rounded-full bg-blue-500 [animation-delay:0.4s]" />
-                  </div>
-                </motion.div>
-              )}
-
-              {error && (
-                <motion.div
-                  variants={item}
-                  className="max-w-[80%] rounded-lg bg-red-500/20 p-4 text-red-200"
-                >
-                  <p>{error}</p>
-                </motion.div>
-              )}
-            </Column>
-          </ScrollArea>
-
-          <form
-            onSubmit={handleSubmit(onSubmit)}
-            className="bg-background border-t border-white/10 p-4 backdrop-blur-md"
-          >
-            <Row className="gap-2">
-              <div className="flex-1">
-                <Input
-                  {...register("content")}
-                  placeholder="Type your message..."
-                  className={cn(
-                    "bg-white/5 text-white placeholder:text-gray-400",
-                    errors.content && "border-red-500 focus-visible:ring-red-500",
-                  )}
-                  disabled={isLoading}
-                />
-                {errors.content && (
-                  <p className="mt-1 text-xs text-red-500">{errors.content.message}</p>
+        <ScrollArea className="h-[min(500px,55svh)] w-full">
+          <div role="log" aria-live="polite" className="flex flex-col gap-4 p-4">
+            {[welcome, ...messages].map((message) => (
+              <div
+                key={message.id}
+                className={cn(
+                  "max-w-[90%] rounded-lg p-4 leading-relaxed break-words sm:max-w-[80%] [&_a]:text-blue-400 [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_ul]:list-disc",
+                  message.role === "user"
+                    ? "ml-auto bg-blue-500/20 text-white"
+                    : "bg-white/5 text-gray-200",
                 )}
-              </div>
-              <Button
-                type="submit"
-                disabled={isLoading}
-                className="bg-blue-500 text-white hover:bg-blue-600"
               >
-                <Send className="h-4 w-4" />
-              </Button>
-            </Row>
-          </form>
-        </motion.div>
-      </motion.div>
+                <ReactMarkdown>{message.content}</ReactMarkdown>
+              </div>
+            ))}
+
+            {messages.length === 0 && (
+              <div className="flex flex-wrap gap-2">
+                {suggestions.map((text) => (
+                  <button
+                    key={text}
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => send(text)}
+                    className="min-h-11 rounded-lg border border-white/10 px-4 py-2 text-left text-sm text-gray-200 transition-colors hover:border-blue-500 hover:text-blue-400"
+                  >
+                    {text}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {isLoading && (
+              <div
+                role="status"
+                aria-label="Writing a reply"
+                className="flex w-fit items-center gap-2 rounded-lg bg-white/5 p-4"
+              >
+                {[0, 0.2, 0.4].map((delay) => (
+                  <span
+                    key={delay}
+                    className="size-2 animate-bounce rounded-full bg-blue-500"
+                    style={{ animationDelay: `${delay}s` }}
+                  />
+                ))}
+              </div>
+            )}
+
+            {sendMessage.error && (
+              <p
+                role="alert"
+                className="w-fit max-w-[90%] rounded-lg bg-red-500/20 p-4 text-red-200"
+              >
+                {sendMessage.error.message}
+              </p>
+            )}
+            <div ref={endRef} />
+          </div>
+        </ScrollArea>
+
+        <form
+          onSubmit={handleSubmit(({ content }) => send(content))}
+          className="bg-background border-t border-white/10 p-3 sm:p-4"
+        >
+          <div className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <Input
+                {...register("content")}
+                aria-label="Your message"
+                aria-invalid={!!errors.content}
+                autoComplete="off"
+                placeholder="Ask about my work..."
+                className={cn(
+                  "h-11 bg-white/5 text-base text-white placeholder:text-gray-400",
+                  errors.content && "border-red-500",
+                )}
+              />
+              {errors.content && (
+                <p role="alert" className="mt-1 text-xs text-red-400">
+                  {errors.content.message}
+                </p>
+              )}
+            </div>
+            <Button
+              type="submit"
+              disabled={isLoading}
+              aria-label="Send message"
+              className="size-11 bg-blue-600 p-0 text-white hover:bg-blue-500"
+            >
+              <Send aria-hidden="true" className="size-4" />
+            </Button>
+          </div>
+        </form>
+      </section>
+
+      {messages.length > 0 && (
+        <button
+          type="button"
+          onClick={clear}
+          disabled={isLoading}
+          className="mt-2 min-h-11 px-4 text-sm text-gray-400 transition-colors hover:text-white"
+        >
+          Clear chat
+        </button>
+      )}
     </PageShell>
   );
 }

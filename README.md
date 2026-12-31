@@ -52,7 +52,7 @@ A modern, interactive portfolio website showcasing my experience as a Full Stack
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/tristansimpson.ca.git
+git clone https://github.com/realTristan/tristansimpson.ca.git
 ```
 
 2. Install dependencies:

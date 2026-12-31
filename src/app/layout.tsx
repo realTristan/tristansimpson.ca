@@ -1,23 +1,25 @@
-import { TRPCProvider } from "@/lib/trpc/client";
+import { Providers } from "@/components/providers";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
 import { Montserrat } from "next/font/google";
-import { Toaster } from "sonner";
 import "./globals.css";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
+  display: "swap",
 });
 
+const description =
+  "Tristan Simpson is a full stack developer and University of Guelph co-op student building internal tools, banking systems and fast search.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tristansimpson.ca"),
   title: {
     default: "Tristan Simpson",
-    template: "%s",
+    template: "%s | Tristan Simpson",
   },
-  description:
-    "Tristan Simpson, a full-stack developer with over 5 years of experience in web development and software engineering.",
+  description,
   keywords: [
     "portfolio",
     "projects",
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
     "full stack developer",
     "web developer",
     "software engineer",
+    "textnow",
     "yncu",
     "university of guelph",
     "dominion lending",
@@ -52,14 +55,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://tristansimpson.ca",
+    locale: "en_CA",
     title: "Tristan Simpson",
-    description:
-      "Tristan Simpson, a full-stack developer with over 5 years of experience in web development and software engineering.",
+    description,
     siteName: "Tristan Simpson",
-    images: [],
   },
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -79,18 +80,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
         className={`${montserrat.variable} font-sans antialiased`}
         suppressHydrationWarning
       >
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          <TRPCProvider>
-            {children}
-            <Toaster />
-            <Analytics />
-          </TRPCProvider>
-        </ThemeProvider>
+        <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );

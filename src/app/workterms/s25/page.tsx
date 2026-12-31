@@ -9,21 +9,33 @@ import {
 } from "@/components/ui/card";
 import { Row } from "@/components/ui/row";
 import { Separator } from "@/components/ui/separator";
-import { Calendar, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, Calendar, Github, Linkedin, Mail, MapPin } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Summer 2025 at YNCU",
+  description: "Co-op work term report: Summer 2025 at YNCU.",
+};
 
 export default function WorkTermReport() {
   return (
     <div className="bg-background min-h-screen">
       <header className="border-border bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
         <div className="mx-auto max-w-4xl px-6 py-4">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-foreground text-xl font-semibold">Work Term Report</h1>
-              <p className="text-muted-foreground text-sm">
-                University of Guelph • Bachelor of Computing Co-op
-              </p>
+              <p className="text-foreground text-xl font-semibold">Work Term Report</p>
+              <p className="text-muted-foreground text-sm">University of Guelph Co-op</p>
             </div>
-            <nav className="hidden items-center space-x-6 md:flex">
+            <Link
+              href="/experience/yncu"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2 text-sm whitespace-nowrap transition-colors md:order-last"
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              YNCU
+            </Link>
+            <nav aria-label="Report" className="hidden items-center space-x-5 md:flex">
               <a
                 href="#introduction"
                 className="text-muted-foreground hover:text-foreground text-sm transition-colors"
@@ -86,7 +98,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Introduction */}
-        <section id="introduction" className="space-y-6">
+        <section id="introduction" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Introduction</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -104,7 +116,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Employer Information */}
-        <section id="employer" className="space-y-6">
+        <section id="employer" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">About the Employer</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -159,7 +171,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Goals */}
-        <section id="goals" className="space-y-6">
+        <section id="goals" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Learning Goals & Outcomes</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -187,7 +199,7 @@ export default function WorkTermReport() {
                       support after stand-ups
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "Taking the lead on features felt uncomfortable at first, but after
                     pairing with the team to review and refactor code, I realized I enjoy
                     explaining my decisions and design choices. Next time, I'll try to
@@ -220,7 +232,7 @@ export default function WorkTermReport() {
                       developers
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "Recording my demo was ego-crushing at first; however, hearing my own
                     voice helped a lot. I noticed I say 'um' a lot when I'm not sure of
                     the next step. After practicing a few times, I could explain our code
@@ -252,7 +264,7 @@ export default function WorkTermReport() {
                       problems
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "I tried brainstorming three solutions before coding a recent
                     pagination bug. It felt slower at first, but I avoided a dead-end fix
                     I would've wasted time on. Solving LeetCode problems helped me
@@ -283,7 +295,7 @@ export default function WorkTermReport() {
                       README
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "Pushing to Azure took a couple of tries, but once I got it right, I
                     was able to pull the image and test without installing any Node
                     dependencies. Writing the README cemented my understanding. Next, I
@@ -315,7 +327,7 @@ export default function WorkTermReport() {
                       and offer help to teammates
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "Leaving thoughtful comments in code reviews forced me to slow down
                     and really read the code, not just skim. Next, I want to focus on
                     recognizing when I should step back and let someone else lead, not
@@ -328,7 +340,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Job Description */}
-        <section id="experience" className="space-y-6">
+        <section id="experience" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Work Experience</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -421,7 +433,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Reflections */}
-        <section id="reflections" className="space-y-6">
+        <section id="reflections" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Reflections & Conclusions</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -516,7 +528,7 @@ export default function WorkTermReport() {
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div className="text-center md:text-left">
               <p className="text-muted-foreground text-sm">
-                Work Term Report • University of Guelph • Bachelor of Computing Co-op
+                Work Term Report • University of Guelph Co-op
               </p>
               <p className="text-muted-foreground mt-1 text-xs">Submitted August 2025</p>
             </div>

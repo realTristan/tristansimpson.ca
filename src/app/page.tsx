@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import { Cursor } from "@/components/cursor";
-import ParticleSphereScene from "@/components/threejs/particle-sphere";
+import { SceneBoundary } from "@/components/scene-boundary";
 import Navbar from "@/components/navbar";
 import { cn } from "@/lib/utils";
 import { motion, Variants } from "framer-motion";
@@ -12,22 +13,31 @@ import { Column } from "@/components/ui/column";
 import { Row } from "@/components/ui/row";
 import { useIsMobile } from "@/hooks/use-mobile";
 
+const ParticleSphereScene = dynamic(
+  () => import("@/components/threejs/particle-sphere"),
+  { ssr: false },
+);
+
 const HomePage = () => {
   const isMobile = useIsMobile();
 
   return (
-    <main className="relative flex h-screen w-full flex-col items-center justify-center overflow-x-hidden">
+    <main className="relative flex min-h-svh w-full flex-col items-center overflow-x-clip">
       <Navbar />
 
-      <ParticleSphereScene />
+      {isMobile !== undefined && (
+        <SceneBoundary>
+          <ParticleSphereScene count={isMobile ? 1200 : 3000} />
+        </SceneBoundary>
+      )}
 
-      {!isMobile && <Cursor />}
+      <Cursor />
 
       <AnimatedHeader
         firstName="realtristan"
         lastName="simpson"
         subheader="full stack developer"
-        className="relative z-50 pt-40 sm:pt-0"
+        className="relative z-10 pb-20"
       />
     </main>
   );
@@ -70,7 +80,7 @@ const AnimatedHeader = ({
   return (
     <motion.div
       className={cn(
-        "flex h-full flex-col items-center gap-12 text-center sm:justify-center",
+        "flex flex-1 flex-col items-center justify-center gap-10 px-4 text-center sm:gap-12",
         className,
       )}
       variants={container}
@@ -79,25 +89,30 @@ const AnimatedHeader = ({
     >
       <Column className="items-center gap-4">
         {subheader && (
-          <motion.h2
-            className="w-full text-lg font-normal tracking-widest text-gray-600 dark:text-gray-400"
+          <motion.p
+            className="w-full text-base tracking-widest text-gray-400 sm:text-lg"
             variants={container}
+            aria-label={subheader}
           >
             {subheader.split("").map((char, i) => (
               <motion.span key={i} variants={letter}>
                 {char === " " ? "\u00A0" : char}
               </motion.span>
             ))}
-          </motion.h2>
+          </motion.p>
         )}
 
         <motion.h1
-          className="flex flex-col items-center gap-4 overflow-hidden font-black tracking-widest"
+          className="flex flex-col items-center gap-2 font-black tracking-wide sm:gap-4 sm:tracking-widest"
           variants={container}
+          aria-label="Tristan Simpson, @realtristan"
         >
           {/* First Name */}
-          <Row className="items-center justify-center gap-4 text-5xl sm:text-7xl md:text-8xl lg:text-9xl">
-            <motion.span className="text-5xl text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl">
+          <Row className="items-center justify-center gap-2 text-[clamp(2.25rem,11.5vw,3rem)] sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl">
+            <motion.span
+              className="text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl"
+              variants={letter}
+            >
               @
             </motion.span>
 
@@ -114,7 +129,7 @@ const AnimatedHeader = ({
             </span>
           </Row>
 
-          <span className="inline-block text-5xl md:text-7xl lg:text-8xl">
+          <span className="inline-block text-[clamp(2.25rem,11.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl">
             {lastName.split("").map((char, i) => (
               <motion.span
                 key={i}
@@ -126,10 +141,17 @@ const AnimatedHeader = ({
             ))}
           </span>
         </motion.h1>
+
+        <motion.p
+          variants={letter}
+          className="max-w-md pt-2 text-base leading-relaxed text-balance text-gray-300 sm:max-w-xl sm:text-lg"
+        >
+          I build internal tools, banking systems and very fast search.
+        </motion.p>
       </Column>
 
       <motion.div
-        className="flex flex-row items-center justify-center gap-8 text-sm sm:gap-12"
+        className="flex flex-row items-center justify-center gap-8 text-base sm:gap-12"
         variants={container}
       >
         <motion.div variants={letter}>
@@ -138,9 +160,9 @@ const AnimatedHeader = ({
               href="https://github.com/realtristan"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-row items-center justify-center gap-2 font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500"
+              className="flex min-h-11 flex-row items-center justify-center gap-2 font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500"
             >
-              My GitHub
+              GitHub
               <ExternalLink className="size-4" />
             </a>
           </MagneticButton>
@@ -152,9 +174,9 @@ const AnimatedHeader = ({
               href="https://www.linkedin.com/in/tristansimpsonn"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex flex-row items-center justify-center gap-2 font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500"
+              className="flex min-h-11 flex-row items-center justify-center gap-2 font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500"
             >
-              My LinkedIn
+              LinkedIn
               <ExternalLink className="size-4" />
             </a>
           </MagneticButton>

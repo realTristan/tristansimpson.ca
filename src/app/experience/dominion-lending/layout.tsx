@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tristan Simpson | Dominion Lending",
-  description: "Experience at Dominion Lending",
+  title: "Dominion Lending",
+  description: "The corporate website and the Pulse communication platform.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

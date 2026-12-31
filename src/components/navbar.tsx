@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -19,94 +19,128 @@ import {
 import { cn } from "@/lib/utils";
 import { MagneticButton } from "@/components/magnetic-button";
 
-function ProjectsDropdown({ className }: { className?: string }) {
+const RESUME = "/Tristan_Simpson___Resume_2025.pdf";
+
+const projectLinks = [
+  { href: "/projects/hermes", label: "Hermes" },
+  { href: "/projects/versa", label: "Versa" },
+  { href: "/projects/graphics", label: "Graphics & Physics" },
+];
+
+const externalLinks = [
+  { href: "https://simpsonresearch.ca", label: "Simpson Research (All)" },
+  { href: "https://github.com/realtristan", label: "GitHub (@realtristan)" },
+];
+
+const contactLinks = [
+  { href: "mailto:tsimps01@uoguelph.ca", label: "Email", icon: Mail },
+  {
+    href: "https://www.linkedin.com/in/tristansimpsonn/",
+    label: "LinkedIn",
+    icon: Linkedin,
+  },
+  { href: "https://x.com/tristans121", label: "X (Twitter)", icon: Twitter },
+];
+
+const mobileLinks = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/experience", label: "Experience", icon: Briefcase },
+  { href: "/journey", label: "Journey", icon: MessageCircle },
+];
+
+const menuItem =
+  "flex min-h-11 flex-row items-center gap-2 rounded-lg px-4 py-2 text-white/90 transition-colors hover:bg-white/5 hover:text-blue-400";
+
+function ProjectsDropdown() {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   return (
     <div
       className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          buttonRef.current?.focus();
+        }
+      }}
     >
-      <MagneticButton
-        className={cn(
-          "transition-colors duration-200 ease-linear hover:text-blue-500",
-          className,
-        )}
-      >
-        <span
-          className={cn(
-            "cursor-pointer font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500",
-            className,
-          )}
+      <MagneticButton>
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls="projects-menu"
+          // A mouse already opened it on hover. Keyboard and touch toggle it.
+          onClick={(e) => {
+            const byMouse =
+              (e.nativeEvent as PointerEvent).pointerType === "mouse" && e.detail > 0;
+            setOpen(byMouse ? true : !open);
+          }}
+          className="cursor-pointer font-medium text-white/90 transition-colors duration-200 ease-linear hover:text-blue-500"
         >
           Projects
-        </span>
+        </button>
       </MagneticButton>
-      <div
-        className="absolute top-full left-1/2 z-[100] w-80 -translate-x-1/2"
-        style={{ pointerEvents: open ? "auto" : "none" }}
-      >
-        <div className="h-6 w-full" />
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.18 }}
-              className="bg-background w-full rounded-xl border border-white/10 px-2 py-3 shadow-xl backdrop-blur-md"
-            >
-              <Link
-                href="/projects/hermes"
-                className="flex flex-row items-center gap-2 rounded-lg px-4 py-2 text-white/90 transition-colors hover:text-blue-400"
-              >
-                <Code className="size-4" />
-                <span>Hermes</span>
-              </Link>
-              <Link
-                href="/projects/versa"
-                className="flex flex-row items-center gap-2 rounded-lg px-4 py-2 text-white/90 transition-colors hover:text-blue-400"
-              >
-                <Code className="size-4" />
-                <span>Versa</span>
-              </Link>
-              <Link
-                href="/projects/graphics"
-                className="flex flex-row items-center gap-2 rounded-lg px-4 py-2 text-white/90 transition-colors hover:text-blue-400"
-              >
-                <Code className="size-4" />
-                <span>Graphics & Physics</span>
-              </Link>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="projects-menu"
+            initial={{ opacity: 0, y: 10, x: "-50%" }}
+            animate={{ opacity: 1, y: 0, x: "-50%" }}
+            exit={{ opacity: 0, y: 10, x: "-50%" }}
+            transition={{ duration: 0.18 }}
+            className="absolute top-full left-1/2 z-[100] w-72 pt-6"
+          >
+            <div className="bg-background rounded-xl border border-white/10 px-2 py-3 shadow-xl">
+              {projectLinks.map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setOpen(false)}
+                  className={menuItem}
+                >
+                  <Code aria-hidden="true" className="size-4" />
+                  {label}
+                </Link>
+              ))}
               <div className="mx-2 my-1 border-t border-white/5" />
-              <a
-                href="https://simpsonresearch.ca"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-row items-center gap-2 rounded-lg px-4 py-2 text-white/90 transition-colors hover:text-blue-400"
-              >
-                <ExternalLink className="size-4" />
-                <span>Simpson Research (All)</span>
-              </a>
-              <a
-                href="https://github.com/realtristan"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-row items-center gap-2 rounded-lg px-4 py-2 text-white/90 transition-colors hover:text-blue-400"
-              >
-                <ExternalLink className="size-4" />
-                <span>GitHub (@realtristan)</span>
-              </a>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+              {externalLinks.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={menuItem}
+                >
+                  <ExternalLink aria-hidden="true" className="size-4" />
+                  {label}
+                </a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
 
-function NavLink({ href, children, external }: { href: string; children: React.ReactNode; external?: boolean }) {
-  const cls = "font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500";
+function NavLink({
+  href,
+  children,
+  external,
+}: {
+  href: string;
+  children: React.ReactNode;
+  external?: boolean;
+}) {
+  const cls =
+    "font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500";
 
   if (external) {
     return (
@@ -127,38 +161,48 @@ function NavLink({ href, children, external }: { href: string; children: React.R
   );
 }
 
-function ConnectIcons() {
-  const iconCls = "text-white/70 transition-colors duration-200 hover:text-blue-500";
-
+function ContactIcons({ className }: { className?: string }) {
   return (
-    <div className="flex items-center gap-3">
-      <a href="mailto:tsimps01@uoguelph.ca" className={iconCls} aria-label="Email">
-        <Mail className="size-4" />
-      </a>
-      <a
-        href="https://www.linkedin.com/in/tristansimpsonn/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={iconCls}
-        aria-label="LinkedIn"
-      >
-        <Linkedin className="size-4" />
-      </a>
-      <a
-        href="https://x.com/tristans121"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={iconCls}
-        aria-label="Twitter"
-      >
-        <Twitter className="size-4" />
-      </a>
+    <div className={cn("flex items-center", className)}>
+      {contactLinks.map(({ href, label, icon: Icon }) => (
+        <a
+          key={href}
+          href={href}
+          {...(href.startsWith("http") && {
+            target: "_blank",
+            rel: "noopener noreferrer",
+          })}
+          aria-label={label}
+          className="flex size-11 items-center justify-center text-white/70 transition-colors duration-200 hover:text-blue-500 md:size-7"
+        >
+          <Icon aria-hidden="true" className="size-5 md:size-4" />
+        </a>
+      ))}
     </div>
   );
 }
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
+    const onPointer = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setIsOpen(false);
+    };
+
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [isOpen]);
+
+  const close = () => setIsOpen(false);
 
   const fadeIn = {
     hidden: { opacity: 0 },
@@ -172,9 +216,13 @@ export default function Navbar() {
     <>
       <div className="h-20" />
 
-      <nav className="fixed top-6 left-1/2 z-[100] w-full max-w-4xl -translate-x-1/2 px-6 sm:px-12">
+      <nav
+        ref={navRef}
+        aria-label="Main"
+        className="fixed top-4 left-1/2 z-[100] w-full max-w-4xl -translate-x-1/2 px-4 sm:px-12 md:top-6"
+      >
         <motion.div
-          className="flex items-center justify-between rounded-2xl border border-white/10 bg-transparent py-3 pr-6 pl-6 shadow-xl backdrop-blur-md sm:pr-8"
+          className="bg-background/70 flex items-center justify-between rounded-2xl border border-white/10 py-2 pr-3 pl-5 shadow-xl backdrop-blur-md md:py-3 md:pr-6 md:pl-6"
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
@@ -206,11 +254,13 @@ export default function Navbar() {
               <NavLink href="/journey">Journey</NavLink>
             </motion.div>
             <motion.div variants={fadeIn} initial="hidden" animate="visible" custom={3}>
-              <NavLink href="/Tristan_Simpson___Resume_2025.pdf" external>Resume</NavLink>
+              <NavLink href={RESUME} external>
+                Resume
+              </NavLink>
             </motion.div>
             <motion.div variants={fadeIn} initial="hidden" animate="visible" custom={4}>
               <div className="ml-2 border-l border-white/10 pl-4">
-                <ConnectIcons />
+                <ContactIcons />
               </div>
             </motion.div>
           </div>
@@ -219,7 +269,10 @@ export default function Navbar() {
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 text-white md:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            className="flex size-11 items-center justify-center text-white md:hidden"
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </motion.button>
@@ -232,96 +285,52 @@ export default function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ duration: 0.18 }}
-                className="bg-background absolute top-full left-0 mt-2 max-h-[calc(100vh-8rem)] w-full overflow-y-auto rounded-xl border border-white/10 px-2 py-3 text-sm shadow-xl backdrop-blur-md md:hidden"
+                id="mobile-menu"
+                className="bg-background absolute top-full left-0 mt-2 max-h-[calc(100svh-7rem)] w-full overflow-y-auto rounded-xl border border-white/10 px-2 py-3 text-sm shadow-xl backdrop-blur-md md:hidden"
               >
-                <div className="flex flex-col space-y-1">
-                  <Link
-                    href="/"
-                    onClick={() => setIsOpen(false)}
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 text-white/90 transition-colors hover:text-blue-400"
-                  >
-                    <Home className="size-4" />
-                    <span>Home</span>
-                  </Link>
-                  <Link
-                    href="/experience"
-                    onClick={() => setIsOpen(false)}
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 text-white/90 transition-colors hover:text-blue-400"
-                  >
-                    <Briefcase className="size-4" />
-                    <span>Experience</span>
-                  </Link>
-                  <Link
-                    href="/journey"
-                    onClick={() => setIsOpen(false)}
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 text-white/90 transition-colors hover:text-blue-400"
-                  >
-                    <MessageCircle className="size-4" />
-                    <span>Journey</span>
-                  </Link>
+                <div className="flex flex-col">
+                  {mobileLinks.map(({ href, label, icon: Icon }) => (
+                    <Link key={href} href={href} onClick={close} className={menuItem}>
+                      <Icon aria-hidden="true" className="size-4" />
+                      {label}
+                    </Link>
+                  ))}
                   <a
-                    href="/Tristan_Simpson___Resume_2025.pdf"
+                    href={RESUME}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 text-white/90 transition-colors hover:text-blue-400"
+                    onClick={close}
+                    className={menuItem}
                   >
-                    <File className="size-4" />
-                    <span>Resume</span>
+                    <File aria-hidden="true" className="size-4" />
+                    Resume
                   </a>
 
-                  <div className="mx-2 my-1 border-t border-white/10" />
+                  <div className="mx-2 my-2 border-t border-white/10" />
 
-                  <div className="px-4 py-1 text-xs font-medium tracking-wider text-white/40">
-                    PROJECTS
-                  </div>
-                  <Link
-                    href="/projects/hermes"
-                    onClick={() => setIsOpen(false)}
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 pl-6 text-white/90 transition-colors hover:text-blue-400"
-                  >
-                    <Code className="size-4" />
-                    <span>Hermes</span>
-                  </Link>
-                  <Link
-                    href="/projects/versa"
-                    onClick={() => setIsOpen(false)}
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 pl-6 text-white/90 transition-colors hover:text-blue-400"
-                  >
-                    <Code className="size-4" />
-                    <span>Versa</span>
-                  </Link>
-                  <Link
-                    href="/projects/graphics"
-                    onClick={() => setIsOpen(false)}
-                    className="flex flex-row items-center gap-2 rounded-lg px-4 py-2.5 pl-6 text-white/90 transition-colors hover:text-blue-400"
-                  >
-                    <Code className="size-4" />
-                    <span>Graphics & Physics</span>
-                  </Link>
-
-                  <div className="mx-2 my-1 border-t border-white/10" />
-
-                  <div className="flex items-center justify-center gap-6 py-3">
-                    <a href="mailto:tsimps01@uoguelph.ca" className="text-white/70 transition-colors hover:text-blue-400">
-                      <Mail className="size-5" />
-                    </a>
+                  {projectLinks.map(({ href, label }) => (
+                    <Link key={href} href={href} onClick={close} className={menuItem}>
+                      <Code aria-hidden="true" className="size-4" />
+                      {label}
+                    </Link>
+                  ))}
+                  {externalLinks.map(({ href, label }) => (
                     <a
-                      href="https://www.linkedin.com/in/tristansimpsonn/"
+                      key={href}
+                      href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white/70 transition-colors hover:text-blue-400"
+                      onClick={close}
+                      className={menuItem}
                     >
-                      <Linkedin className="size-5" />
+                      <ExternalLink aria-hidden="true" className="size-4" />
+                      {label}
                     </a>
-                    <a
-                      href="https://x.com/tristans121"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-white/70 transition-colors hover:text-blue-400"
-                    >
-                      <Twitter className="size-5" />
-                    </a>
-                  </div>
+                  ))}
+
+                  <div className="mx-2 my-2 border-t border-white/10" />
+
+                  <ContactIcons className="justify-center gap-4" />
                 </div>
               </motion.div>
             )}

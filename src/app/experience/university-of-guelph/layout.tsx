@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tristan Simpson | University of Guelph",
-  description: "Experience at The University of Guelph",
+  title: "University of Guelph",
+  description: "Clubs, teams and projects from my Computer Science degree.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }

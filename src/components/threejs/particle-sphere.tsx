@@ -3,6 +3,7 @@
 import React, { useRef, useMemo, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { usePrefersReducedMotion } from "@/hooks/use-mobile";
 import { SimplexNoise } from "three/examples/jsm/math/SimplexNoise.js";
 
 interface ParticleSphereProps {
@@ -205,9 +206,15 @@ function MouseTiltGroup({ children }: { children: React.ReactNode }) {
 }
 
 export default function ParticleSphereScene(props: ParticleSphereProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
   return (
-    <div className="fixed z-0 h-screen w-screen">
-      <Canvas camera={{ position: [0, 0, 1] }}>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+      <Canvas
+        camera={{ position: [0, 0, 1] }}
+        dpr={[1, 1.5]}
+        frameloop={reducedMotion ? "demand" : "always"}
+      >
         <ambientLight intensity={0.2} />
         <MouseTiltGroup>
           <ParticleSphere {...props} />

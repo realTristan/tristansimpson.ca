@@ -8,8 +8,6 @@ import { StaticShapes } from "./static-shapes";
 import { cn } from "@/lib/utils";
 import { primaryColor } from "./utils/config";
 import React, { Suspense, useEffect } from "react";
-import { SceneLoading } from "@/components/scene-loading";
-import { Html } from "@react-three/drei";
 
 interface RapierBallsSceneProps {
   className?: string;
@@ -24,11 +22,6 @@ export default function RapierBallsScene({
   animateIn = true,
   pointerColor = "primary",
 }: RapierBallsSceneProps) {
-  // Call onLoad after Suspense resolves (after first render)
-  useEffect(() => {
-    onLoad?.();
-  }, [onLoad]);
-
   return (
     <div className={cn("fixed top-0 left-0 z-40 h-screen w-screen", className)}>
       <Canvas
@@ -36,19 +29,15 @@ export default function RapierBallsScene({
         gl={{ alpha: true, stencil: false, antialias: false }}
         camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
         onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
+        dpr={[1, 1.5]}
       >
-        <Suspense
-          fallback={
-            <Html center>
-              <SceneLoading />
-            </Html>
-          }
-        >
+        <Suspense fallback={null}>
           <Physics gravity={[0, 2, 0]}>
             <RapierRigidBodies />
             <PointerBall color={pointerColor} />
             <StaticShapes animateIn={animateIn} />
           </Physics>
+          <Loaded onLoad={onLoad} />
 
           <ambientLight intensity={1} />
           <spotLight
@@ -78,4 +67,13 @@ export default function RapierBallsScene({
       </Canvas>
     </div>
   );
+}
+
+/** Mounts only once everything else inside Suspense (the physics engine) is ready. */
+function Loaded({ onLoad }: { onLoad?: () => void }) {
+  useEffect(() => {
+    onLoad?.();
+  }, [onLoad]);
+
+  return null;
 }

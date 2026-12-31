@@ -9,21 +9,33 @@ import {
 } from "@/components/ui/card";
 import { Column } from "@/components/ui/column";
 import { Separator } from "@/components/ui/separator";
-import { Calendar, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, Calendar, Github, Linkedin, Mail, MapPin } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Summer 2026 at TextNow",
+  description: "Co-op work term report: Summer 2026 at TextNow.",
+};
 
 export default function WorkTermReport() {
   return (
     <div className="bg-background min-h-screen">
       <header className="border-border bg-card/50 sticky top-0 z-40 border-b backdrop-blur-sm">
-        <div className="mx-auto max-w-6xl px-6 py-4">
-          <div className="flex items-center justify-between">
+        <div className="mx-auto max-w-4xl px-6 py-4">
+          <div className="flex items-center justify-between gap-4">
             <div>
-              <h1 className="text-foreground text-xl font-semibold">Work Term Report</h1>
-              <p className="text-muted-foreground text-sm">
-                University of Guelph • Bachelor of Computing Co-op
-              </p>
+              <p className="text-foreground text-xl font-semibold">Work Term Report</p>
+              <p className="text-muted-foreground text-sm">University of Guelph Co-op</p>
             </div>
-            <nav className="hidden items-center space-x-6 md:flex">
+            <Link
+              href="/experience/textnow"
+              className="text-muted-foreground hover:text-foreground inline-flex min-h-11 items-center gap-2 text-sm whitespace-nowrap transition-colors md:order-last"
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              TextNow
+            </Link>
+            <nav aria-label="Report" className="hidden items-center space-x-5 md:flex">
               <a
                 href="#introduction"
                 className="text-muted-foreground hover:text-foreground text-sm transition-colors"
@@ -59,14 +71,14 @@ export default function WorkTermReport() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl space-y-16 px-6 py-12">
+      <main className="mx-auto max-w-4xl space-y-16 px-6 py-12">
         {/* Hero Section */}
         <section className="space-y-6 text-center">
           <div className="space-y-4">
             <h1 className="text-4xl leading-tight font-extrabold text-balance md:text-5xl">
               My Summer 2026 with TextNow
             </h1>
-            <p className="text-muted-foreground mx-auto max-w-4xl text-xl text-pretty">
+            <p className="text-muted-foreground mx-auto max-w-2xl text-xl text-pretty">
               I'm back at TextNow for my second co-op term. Last fall I was mostly
               building n8n workflows; this time I'm building full-stack dashboards.
             </p>
@@ -107,7 +119,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Introduction */}
-        <section id="introduction" className="space-y-6">
+        <section id="introduction" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Introduction</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -126,7 +138,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Employer Information */}
-        <section id="employer" className="space-y-6">
+        <section id="employer" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">About the Employer</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -181,7 +193,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Goals */}
-        <section id="goals" className="space-y-6">
+        <section id="goals" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Learning Goals & Outcomes</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -210,7 +222,7 @@ export default function WorkTermReport() {
                       Engineering
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "Coming back for a second term, I felt a lot more comfortable owning
                     things right away. The AI Analytics Dashboard was a lot to juggle at
                     once: Snowflake pipelines, Rails APIs, React charts. Breaking it into
@@ -242,7 +254,7 @@ export default function WorkTermReport() {
                       insights into actionable business language
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "Demoing the HR Analytics Dashboard to our People team made me realize
                     I was explaining SQL when I should've been talking about turnover and
                     hiring trends. The demos that went well weren't the flashiest ones.
@@ -274,7 +286,7 @@ export default function WorkTermReport() {
                       design schemas that support evolving dashboard requirements
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "The AI Analytics Dashboard pulls from dozens of APIs (Claude, OpenAI,
                     Cursor, etc.) and they all work differently. Different auth, rate
                     limits, response formats. I learned pretty quickly that normalizing
@@ -307,7 +319,7 @@ export default function WorkTermReport() {
                       Snowflake and external APIs, and deploy on internal infrastructure
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "The Metrics Dashboard Builder is basically a Wix-style site builder
                     running on our own infra. It forced me to figure out component
                     architecture, drag-and-drop state, and rendering in ways I never dealt
@@ -339,7 +351,7 @@ export default function WorkTermReport() {
                       gather requirements and iterate on dashboard features
                     </p>
                   </div>
-                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-xs italic">
+                  <blockquote className="border-accent text-muted-foreground border-l-2 pl-3 text-sm italic">
                     "The DPIA Dashboard meant sitting with Legal and mapping their whole
                     privacy impact assessment process into software. I learned that you
                     can't really guess what people need from a ticket. You have to talk to
@@ -352,7 +364,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Job Description */}
-        <section id="experience" className="space-y-6">
+        <section id="experience" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Work Experience</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -450,7 +462,7 @@ export default function WorkTermReport() {
         </section>
 
         {/* Reflections */}
-        <section id="reflections" className="space-y-6">
+        <section id="reflections" className="scroll-mt-24 space-y-6">
           <div className="space-y-2">
             <h2 className="text-2xl font-semibold">Reflections & Conclusions</h2>
             <Separator className="bg-accent h-0.5 w-16" />
@@ -543,7 +555,7 @@ export default function WorkTermReport() {
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <div className="text-center md:text-left">
               <p className="text-muted-foreground text-sm">
-                Work Term Report • University of Guelph • Bachelor of Computing Co-op
+                Work Term Report • University of Guelph Co-op
               </p>
               <p className="text-muted-foreground mt-1 text-xs">Summer 2026</p>
             </div>

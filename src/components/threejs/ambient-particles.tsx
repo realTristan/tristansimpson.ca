@@ -3,6 +3,7 @@
 import React, { useRef, useMemo, useEffect } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { usePrefersReducedMotion } from "@/hooks/use-mobile";
 
 interface AmbientParticlesInnerProps {
   count?: number;
@@ -14,8 +15,6 @@ interface AmbientParticlesInnerProps {
   speed?: number;
   parallaxStrength?: number;
 }
-
-const _tempVec = new THREE.Vector3();
 
 function AmbientParticlesInner({
   count = 600,
@@ -89,7 +88,8 @@ function AmbientParticlesInner({
     smoothPointer.current.x += (pointer.current.x - smoothPointer.current.x) * 2 * dt;
     smoothPointer.current.y += (pointer.current.y - smoothPointer.current.y) * 2 * dt;
 
-    const posAttr = pointsRef.current.geometry.attributes.position as THREE.BufferAttribute;
+    const posAttr = pointsRef.current.geometry.attributes
+      .position as THREE.BufferAttribute;
     const arr = posAttr.array as Float32Array;
     const halfSpread = spread / 2;
 
@@ -141,9 +141,18 @@ export default function AmbientParticlesScene({
   className,
   ...props
 }: AmbientParticlesProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
   return (
-    <div className={className ?? "fixed z-0 h-screen w-screen"}>
-      <Canvas camera={{ position: [0, 0, 6], fov: 50 }}>
+    <div
+      aria-hidden="true"
+      className={className ?? "pointer-events-none fixed inset-0 z-0"}
+    >
+      <Canvas
+        camera={{ position: [0, 0, 6], fov: 50 }}
+        dpr={[1, 1.5]}
+        frameloop={reducedMotion ? "demand" : "always"}
+      >
         <AmbientParticlesInner {...props} />
       </Canvas>
     </div>

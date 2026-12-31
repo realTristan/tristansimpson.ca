@@ -1,86 +1,59 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useHasMouse } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
+
+const INTERACTIVE = "a, button, [role='button'], [role='link']";
 
 export function Cursor() {
+  const hasMouse = useHasMouse();
   const cursorRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
 
   useEffect(() => {
+    if (!hasMouse) return;
+
     const onMove = (e: MouseEvent) => {
-      const offset = active ? 20 : 12;
-
-      if (cursorRef.current) {
-        cursorRef.current.style.left = `${e.clientX - offset}px`;
-        cursorRef.current.style.top = `${e.clientY - offset}px`;
-      }
+      const el = cursorRef.current;
+      if (!el) return;
+      el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      el.style.opacity = "1";
     };
 
-    document.addEventListener("mousemove", onMove);
-
-    return () => document.removeEventListener("mousemove", onMove);
-  }, [active]);
-
-  useEffect(() => {
-    const isInteractive = (el: HTMLElement | null): boolean => {
-      if (!el) {
-        return false;
-      }
-
-      if (el.tagName === "BUTTON" || el.tagName === "A") {
-        return true;
-      }
-
-      if (el.getAttribute("role") === "button" || el.getAttribute("role") === "link") {
-        return true;
-      }
-
-      if (el.onclick !== null) {
-        return true;
-      }
-
-      if (el.hasAttribute("onclick")) {
-        return true;
-      }
-
-      // Check parent elements
-      return isInteractive(el.parentElement);
+    const onOver = (e: MouseEvent) => {
+      setActive(e.target instanceof Element && e.target.closest(INTERACTIVE) !== null);
     };
 
-    const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (isInteractive(target)) {
-        setActive(true);
-      }
+    const onLeave = () => {
+      if (cursorRef.current) cursorRef.current.style.opacity = "0";
     };
 
-    const handleMouseOut = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (isInteractive(target)) {
-        setActive(false);
-      }
-    };
-
-    document.addEventListener("mouseover", handleMouseOver);
-    document.addEventListener("mouseout", handleMouseOut);
+    document.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseover", onOver, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
 
     return () => {
-      document.removeEventListener("mouseover", handleMouseOver);
-      document.removeEventListener("mouseout", handleMouseOut);
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseover", onOver);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
     };
-  }, []);
+  }, [hasMouse]);
+
+  if (!hasMouse) return null;
 
   return (
     <div
       ref={cursorRef}
-      className={`pointer-events-none fixed z-[999] rounded-full border-2 border-white mix-blend-difference transition-all duration-200 ease-linear ${
-        active ? "bg-background h-12 w-12 border-2" : "h-6 w-6 border-2 bg-transparent"
-      }`}
-      style={{
-        transitionProperty: "background, width, height",
-        transitionDuration: "200ms",
-        transitionTimingFunction: "linear",
-      }}
-    />
+      aria-hidden="true"
+      className="pointer-events-none fixed top-0 left-0 z-[999] opacity-0 mix-blend-difference"
+    >
+      <div
+        className={cn(
+          "-translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white transition-[width,height,background-color] duration-200 ease-linear",
+          active ? "bg-background size-12" : "size-6 bg-transparent",
+        )}
+      />
+    </div>
   );
 }

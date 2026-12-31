@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Tristan Simpson | YNCU",
-  description: "Experience at YNCU",
+  title: "YNCU",
+  description:
+    "Commercial lending, ID verification and internal platforms built at Your Neighbourhood Credit Union.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
 }
