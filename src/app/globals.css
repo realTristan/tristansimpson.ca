@@ -47,3 +47,14 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+@layer base {
+  /* Browsers only show the pointer on links */
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+}

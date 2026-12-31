@@ -6,16 +6,13 @@ export function ApplicantManagementDashboard() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Led the development of our Applicant Management Dashboard; Designed and
-            implemented the interface, user journey; and caching, security, backend, and
-            data models.
+            I led this one, from the interface and data models to the backend, caching and
+            security.
           </li>
+          <li>I also ran code reviews, team meetings, user testing and demos.</li>
           <li>
-            Led code reviews, team meetings, user acceptance testing & demos, and more.
-          </li>
-          <li>
-            Built an intuitive dashboard for tracking, reviewing, and managing
-            applications across all stages.
+            It tracks every application through each stage of hiring, so nothing gets
+            lost.
           </li>
         </ul>
       </DetailCard>
@@ -23,18 +20,17 @@ export function ApplicantManagementDashboard() {
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Cost savings:</Label> ~$6,000 saved annually
+            <Label>Cost savings:</Label> About $6,000 a year
           </li>
           <li>
-            <Label>Scale:</Label> Over 50,000 lines of code
+            <Label>Time saved:</Label> Thousands of hours of reviewing applicants by hand
           </li>
           <li>
-            <Label>Efficiency:</Label> Thousands of hours saved from manual applicant
-            review.
+            <Label>Growth:</Label> We could take in a lot more applications and get
+            through them faster
           </li>
           <li>
-            <Label>Growth:</Label> Significant increase in application volume and
-            processing speed
+            <Label>Size:</Label> Over 50,000 lines of code
           </li>
         </ul>
       </DetailCard>
@@ -67,51 +63,34 @@ export function ApplicantManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What I Built">
         <ul>
+          <li>Filtering, sorting and search, so it&apos;s easy to find an applicant</li>
           <li>
-            Designed and built an intuitive dashboard for tracking applications across all
-            stages of the hiring process
+            Automated workflows for reviewing applications, booking interviews and
+            emailing candidates
           </li>
-          <li>
-            Implemented advanced filtering, sorting, and search capabilities for efficient
-            applicant management
-          </li>
-          <li>
-            Created automated workflows for application review, interview scheduling, and
-            candidate communication
-          </li>
-          <li>
-            Built real-time analytics and reporting features for tracking application
-            metrics and team performance
-          </li>
-          <li>
-            Integrated with existing HR systems and email platforms for seamless
-            communication
-          </li>
-          <li>
-            Developed role-based access controls and audit trails for secure applicant
-            data management
-          </li>
+          <li>Real-time analytics for applications and team performance</li>
+          <li>Connections to our HR systems and email platforms</li>
+          <li>Role-based access and audit trails to keep applicant data safe</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Affordability:</Label> Other solutions weren&apos;t budget friendly
+            <Label>Cost:</Label> The other options weren&apos;t in our budget
           </li>
           <li>
-            <Label>Flexibility:</Label> Required custom features to match our unique
-            hiring process
+            <Label>Flexibility:</Label> Our hiring process is a bit different, so we
+            needed custom features
           </li>
           <li>
-            <Label>Legacy System:</Label> Excel-based tracking was error-prone and
-            couldn&apos;t scale with our growing needs
+            <Label>Old process:</Label> We tracked everything in Excel, which led to
+            mistakes and couldn&apos;t keep up
           </li>
           <li>
-            <Label>Analytics:</Label> Needed custom metrics and insights for optimizing
-            our hiring process
+            <Label>Analytics:</Label> We wanted our own metrics to improve how we hire
           </li>
         </ul>
       </DetailCard>

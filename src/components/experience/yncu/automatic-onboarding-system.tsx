@@ -6,15 +6,12 @@ export function AutomaticOnboardingSystem() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Developed, alongside four other team members, our Automatic Onboarding System
+            I built this with four teammates. It opens accounts for new members without
+            the manual work.
           </li>
           <li>
-            Built an intuitive system for automating member onboarding workflows and
-            document collection
-          </li>
-          <li>
-            Integrated with our DNA API backend for real-time account creation and
-            verification
+            It&apos;s connected to our DNA API, so accounts are created and verified in
+            real time.
           </li>
         </ul>
       </DetailCard>
@@ -22,17 +19,16 @@ export function AutomaticOnboardingSystem() {
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Efficiency:</Label> Reduced onboarding time from days to minutes
+            <Label>Speed:</Label> Onboarding went from days to minutes
           </li>
           <li>
-            <Label>Branch Experience:</Label> Significantly reduced branch congestion and
-            wait times
+            <Label>Branches:</Label> A lot less crowding, and shorter waits
           </li>
           <li>
-            <Label>Accuracy:</Label> Eliminated manual data entry errors
+            <Label>Accuracy:</Label> No more mistakes from typing data in by hand
           </li>
           <li>
-            <Label>Scale:</Label> Successfully onboarded thousands of new members
+            <Label>Scale:</Label> Thousands of new members onboarded
           </li>
         </ul>
       </DetailCard>
@@ -54,42 +50,35 @@ export function AutomaticOnboardingSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What We Built">
         <ul>
+          <li>Automated onboarding, wherever a member signs up</li>
+          <li>One place to collect and manage member documents</li>
+          <li>Secure document storage and verification</li>
           <li>
-            Designed and implemented automated onboarding workflows for all member
-            touchpoints
+            Connections to the systems we already used to message members and manage
+            documents
           </li>
-          <li>Built a centralized system for collecting and managing member documents</li>
-          <li>
-            Integrated with existing systems for seamless member communication and
-            document management
-          </li>
-          <li>Implemented secure document storage and verification processes</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Member Experience:</Label> Long onboarding process was causing member
-            frustration
+            <Label>Members:</Label> Onboarding took so long that people got frustrated
           </li>
           <li>
-            <Label>Efficiency:</Label> Manual onboarding was time-consuming and
-            error-prone
+            <Label>Staff:</Label> Doing it by hand was slow and easy to get wrong
           </li>
           <li>
-            <Label>Branch Experience:</Label> Needed to reduce branch congestion during
-            peak times
+            <Label>Branches:</Label> They got really busy at peak times
           </li>
           <li>
-            <Label>Compliance:</Label> Required better tracking and verification of member
+            <Label>Compliance:</Label> We needed a better way to track and verify member
             information
           </li>
           <li>
-            <Label>Growth:</Label> Needed to scale onboarding process for increasing
-            member base
+            <Label>Growth:</Label> The old process couldn&apos;t keep up with new members
           </li>
         </ul>
       </DetailCard>

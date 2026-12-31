@@ -6,16 +6,12 @@ export function IDVerification() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Developed, alongside four other team members, our Automatic ID Verification
-            System
+            I built this with four teammates. It keeps track of every member&apos;s ID and
+            whether it&apos;s been verified.
           </li>
           <li>
-            Built an intuitive system for tracking and managing member identification
-            documents across all channels.
-          </li>
-          <li>
-            Integrated with our DNA API backend for real-time verification and compliance
-            reporting.
+            It&apos;s connected to our DNA API, so IDs are verified and reported on in
+            real time.
           </li>
         </ul>
       </DetailCard>
@@ -23,19 +19,16 @@ export function IDVerification() {
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Efficiency:</Label> Thousands of hours saved in phone calls and manual
-            verification
+            <Label>Scale:</Label> Over 20,000 member IDs verified
           </li>
           <li>
-            <Label>Branch Experience:</Label> Significantly reduced branch congestion and
-            wait times
+            <Label>Time saved:</Label> Thousands of hours of phone calls and manual checks
           </li>
           <li>
-            <Label>Compliance:</Label> 100% tracking of member identification status
+            <Label>Branches:</Label> A lot less crowding, and shorter waits
           </li>
           <li>
-            <Label>Scale:</Label> Successfully processed over 20,000 member ID
-            verifications
+            <Label>Compliance:</Label> We know the ID status of every single member
           </li>
         </ul>
       </DetailCard>
@@ -57,44 +50,35 @@ export function IDVerification() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What We Built">
         <ul>
+          <li>Automated ID verification, wherever a member deals with us</li>
+          <li>One place to track and manage ID documents</li>
+          <li>Secure document storage and verification</li>
           <li>
-            Designed and implemented automated ID verification workflows for all member
-            touchpoints
-          </li>
-          <li>
-            Built a centralized system for tracking and managing member identification
+            Connections to the systems we already used to message members and manage
             documents
           </li>
-          <li>
-            Integrated with existing systems for seamless member communication and
-            document management
-          </li>
-          <li>Implemented secure document storage and verification processes</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Compliance:</Label> Required to meet regulations for member
-            identification
+            <Label>Compliance:</Label> The rules require us to identify our members
           </li>
           <li>
-            <Label>Scale:</Label> Over 20,000 members needed ID verification or updates
+            <Label>Scale:</Label> Over 20,000 members had to verify or update their ID
           </li>
           <li>
-            <Label>Efficiency:</Label> Manual tracking of ID information was
-            time-consuming and error-prone
+            <Label>Staff:</Label> Tracking it by hand was slow and easy to get wrong
           </li>
           <li>
-            <Label>Member Experience:</Label> Needed to streamline the verification
-            process and reduce wait times
+            <Label>Members:</Label> Verifying an ID took too long
           </li>
           <li>
-            <Label>Reporting:</Label> Required automated system for tracking and reporting
-            ID status
+            <Label>Reporting:</Label> We needed reports on ID status without putting them
+            together by hand
           </li>
         </ul>
       </DetailCard>

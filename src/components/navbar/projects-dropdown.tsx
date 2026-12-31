@@ -29,7 +29,6 @@ function DropdownPanel({ onSelect }: { onSelect: () => void }) {
     >
       <div className="bg-background rounded-xl border border-white/10 px-2 py-3 shadow-xl">
         <ProjectMenuItems onClick={onSelect} />
-        <div className="mx-2 my-1 border-t border-white/5" />
         <ExternalMenuItems onClick={onSelect} />
       </div>
     </motion.div>
@@ -76,7 +75,7 @@ export function ProjectsDropdown() {
           aria-expanded={open}
           aria-controls={MENU_ID}
           onClick={handleClick}
-          className="cursor-pointer font-medium text-white/90 transition-colors duration-200 ease-linear hover:text-blue-500"
+          className="font-medium text-white/90 transition-colors duration-200 ease-linear hover:text-blue-500"
         >
           Projects
         </button>

@@ -15,7 +15,7 @@ const items: ProjectItem[] = [
     id: "ui",
     title: "Versa UI",
     description:
-      "The desktop interface, built with Python and Qt. It monitors in real time, captures screenshots and detects running programs.",
+      "The desktop app, built with Python and Qt. It logs clicks and key presses, takes screenshots and lists running programs.",
     icon: <Monitor />,
   },
   {
@@ -29,7 +29,7 @@ const items: ProjectItem[] = [
     id: "reborn",
     title: "Versa Reborn",
     description:
-      "A full rewrite in Rust. It adds macro detection and catches HWID and IP spoofing, with a new Discord bot for tokens and automated reports.",
+      "A full rewrite in Rust. It looks for macros, changed hardware IDs and hidden IP addresses, and has a new Discord bot for tokens and reports.",
     icon: <Shield />,
   },
 ];
@@ -38,7 +38,7 @@ export default function VersaPage() {
   return (
     <ProjectPage
       title="versa"
-      description="Anti-cheat for online tournaments, built as an alternative to MOSS. The original tracks input and captures screenshots in Python. Its successor, Reborn, is rewritten in Rust."
+      description="Anti-cheat for online tournaments, built as an alternative to MOSS. I wrote the original in Python, then rewrote it in Rust as Reborn."
       links={[
         { label: "Versa on GitHub", href: "https://github.com/realTristan/Versa" },
         { label: "Reborn on GitHub", href: "https://github.com/realTristan/reborn" },

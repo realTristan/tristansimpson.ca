@@ -14,7 +14,7 @@ export default function ErrorPage({ reset }: ErrorPageProps) {
       <button
         type="button"
         onClick={reset}
-        className="min-h-11 cursor-pointer text-blue-400 transition-colors hover:text-blue-300"
+        className="min-h-11 text-blue-400 transition-colors hover:text-blue-300"
       >
         Try again
       </button>

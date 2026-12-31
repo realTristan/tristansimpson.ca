@@ -73,38 +73,38 @@ const report: Report = {
   goals: [
     {
       area: "Professional & Ethical Behaviour - Leadership",
-      title: "Help Team Members Become More Involved",
-      plan: "Lead projects/features each sprint, pair for code reviews, and offer support after stand-ups",
+      title: "Take Projects from Idea to Deployment",
+      plan: "Lead automation projects for different teams, agree on what each one should fix before building it, and see it through to deployment",
       reflection:
-        "\"Taking the lead on features felt uncomfortable at first, but after pairing with the team to review and refactor code, I realized I enjoy explaining my decisions and design choices. Next time, I'll try to sketch an outline of the feature in advance so I'm even more prepared.\"",
+        '"Leading 20+ projects sounds like a lot because it was. I couldn\'t just build whatever sounded cool, I had to figure out what was actually costing a team time and start there. Next time, I want to hand more pieces off instead of trying to hold everything myself."',
     },
     {
-      area: "Communicating - Oral Communication",
-      title: "Be More Confident Explaining Technical Ideas",
-      plan: "Practice explaining projects out loud and give tech talks to team developers",
+      area: "Communicating - Written Communication",
+      title: "Keep Documentation Up to Date",
+      plan: "Document workflows as I build them, and automate the parts that go out of date",
       reflection:
-        "\"Recording my demo was ego-crushing at first; however, hearing my own voice helped a lot. I noticed I say 'um' a lot when I'm not sure of the next step. After practicing a few times, I could explain our code structure without pausing.\"",
+        "\"I like writing code a lot more than writing docs, so I built something that updates them when the code changes. It also made me notice how often docs explain what something does but not why it's there. That part's still on me.\"",
     },
     {
       area: "Critical & Creative Thinking - Problem Solving",
-      title: "Tackle Tricky Bugs with Multiple Solutions",
-      plan: "List three possible causes before coding and practice with LeetCode problems",
+      title: "Build Workflows That Recover on Their Own",
+      plan: "Plan for failed requests before building a workflow, and test what happens when an API goes down",
       reflection:
-        '"I tried brainstorming three solutions before coding a recent pagination bug. It felt slower at first, but I avoided a dead-end fix I would\'ve wasted time on. Solving LeetCode problems helped me structure my thoughts. Next, I want to challenge myself with dynamic programming."',
+        "\"With 20+ APIs, something's always broken somewhere. I used to build the version where everything works and fix the rest later. Now I start with what happens when a request fails, and it's saved me from a lot of messes.\"",
     },
     {
       area: "Literacy - Technological Literacy",
       title: "Master Workflow Automation & APIs",
       plan: "Build complex n8n workflows, integrate with 20+ external APIs, and document automation processes",
       reflection:
-        '"Building my first complex n8n workflow with multiple API integrations was challenging, but once I understood the flow patterns, I could automate entire processes. Integrating with 20+ external APIs taught me how to handle different authentication methods and error handling. Next, I want to explore more advanced workflow orchestration patterns."',
+        '"My first big n8n workflow was rough, but once the patterns clicked I could automate entire processes. Every API does auth and errors its own way, so I got a lot of practice with both. Next, I want to get into more advanced workflow orchestration."',
     },
     {
       area: "Professional & Ethical Behaviour - Teamwork",
-      title: "Build Stronger Collaboration Habits",
-      plan: "Leave constructive code review comments, practice active listening, and offer help to teammates",
+      title: "Learn How Other Teams Work",
+      plan: "Work directly with the teams I'm building for, starting with Customer Care, and use their feedback to improve each project",
       reflection:
-        "\"Leaving thoughtful comments in code reviews forced me to slow down and really read the code, not just skim. Next, I want to focus on recognizing when I should step back and let someone else lead, not just jump in to 'help' right away.\"",
+        '"Building the Customer Support Copilot with Customer Care taught me to ask more questions before I start. They know their work way better than I do, and the best ideas came from them. Next, I want to get feedback even earlier."',
     },
   ],
   next: [

@@ -6,17 +6,17 @@ export function CommercialLoanOriginationSystem() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Led the development of our Commercial Loan Origination Software (CLOS);
-            Designed and implemented the interface, user journey; and caching, security,
-            backend, and data models.
+            I led this one, from the interface and data models to the backend, caching and
+            security.
           </li>
           <li>
-            Led code reviews, team meetings, user acceptance testing & demos, API
-            documentation (for future external use), and more.
+            I also ran code reviews, team meetings, user testing and demos, and wrote the
+            API docs.
           </li>
           <li>
-            Integrated Fiserv DNA for real-time data and established the core tools,
-            security checks, and testing routines that power many of YNCU&apos;s projects.
+            It&apos;s connected to Fiserv DNA for real-time banking data. The tools,
+            security checks and tests I set up for it are now used in a lot of YNCU&apos;s
+            projects.
           </li>
         </ul>
       </DetailCard>
@@ -24,15 +24,15 @@ export function CommercialLoanOriginationSystem() {
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Cost savings:</Label> ~$500,000 saved at launch and ~$80,000 saved each
-            year
+            <Label>Cost savings:</Label> About $500,000 at launch, and $80,000 a year
+            after that
           </li>
           <li>
-            <Label>Scale:</Label> Over 100,000 lines of code
+            <Label>Other projects:</Label> They start faster, with better security checks
+            and testing already in place
           </li>
           <li>
-            <Label>Legacy:</Label> Established faster project starts, tighter security
-            checks, and reliable testing across teams
+            <Label>Size:</Label> Over 100,000 lines of code
           </li>
         </ul>
       </DetailCard>
@@ -65,20 +65,19 @@ export function CommercialLoanOriginationSystem() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What I Built">
         <ul>
           <li>
-            Built every piece of CLOS from UI components to backend services, data models,
-            caching layer, and security framework
-          </li>
-          <li>Connected the system to Fiserv DNA for real-time data exchange</li>
-          <li>
-            Rolled out core development tools, coding standards, and security tests to
-            support future initiatives
+            All of it: the UI components, backend services, data models, caching and
+            security
           </li>
           <li>
-            Coordinated with commercial team members to gather requirements and ensure
-            smooth user adoption
+            The dev tools, coding standards and security tests that later projects start
+            from
+          </li>
+          <li>
+            I also worked with the commercial team to figure out what they needed and help
+            them switch over
           </li>
         </ul>
       </DetailCard>
@@ -86,15 +85,16 @@ export function CommercialLoanOriginationSystem() {
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>New rules:</Label> FSRA introduced stricter data-capture standards
+            <Label>New rules:</Label> FSRA got stricter about how loan data has to be
+            captured
           </li>
           <li>
-            <Label>Old process:</Label> Tracking applications in Excel led to duplicates
-            and manual work
+            <Label>Old process:</Label> Tracking applications in Excel meant duplicates
+            and a lot of manual work
           </li>
           <li>
-            <Label>Goal:</Label> Move to a relational database for one-time entry, data
-            accuracy, and easier management
+            <Label>Goal:</Label> Enter everything once, in a proper database that&apos;s
+            accurate and easy to manage
           </li>
         </ul>
       </DetailCard>

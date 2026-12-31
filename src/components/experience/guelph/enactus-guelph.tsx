@@ -5,16 +5,14 @@ export function EnactusGuelph() {
     <DetailList>
       <DetailCard title="Summary">
         <ul>
+          <li>I led the design and development of Enactus&apos; full-stack web apps.</li>
           <li>
-            Spearheaded the design and development of Enactus full-stack web applications
+            I worked with a team of students on social, economic and environmental
+            projects.
           </li>
           <li>
-            Worked with a team of students to ideate and deploy social, economic, and
-            environmental solutions
-          </li>
-          <li>
-            Designed and developed Konsioux, connecting consumers with local and ethical
-            brands
+            I designed and built Konsioux, which helps people find local and ethical
+            brands.
           </li>
         </ul>
       </DetailCard>

@@ -1,23 +1,14 @@
-import { DetailCard, DetailList, Label } from "@/components/detail-card";
+import { DetailCard, DetailList } from "@/components/detail-card";
 
 export function SolcoaTechnologies() {
   return (
     <DetailList>
       <DetailCard title="Summary">
         <ul>
-          <li>Designed and developed web applications and software solutions</li>
-          <li>Contributed to science and technology initiatives</li>
-        </ul>
-      </DetailCard>
-
-      <DetailCard title="Tech Stack">
-        <ul>
           <li>
-            <Label>Web Development:</Label> Full-stack development
+            I volunteered as a full-stack developer, designing and building web apps.
           </li>
-          <li>
-            <Label>Software:</Label> Custom software solutions
-          </li>
+          <li>I also helped out with science and technology projects.</li>
         </ul>
       </DetailCard>
     </DetailList>

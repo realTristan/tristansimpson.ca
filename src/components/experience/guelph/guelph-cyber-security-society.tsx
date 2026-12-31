@@ -5,9 +5,9 @@ export function GuelphCyberSecuritySociety() {
     <DetailList>
       <DetailCard title="Summary">
         <ul>
-          <li>Led the Machine Learning Turret Project</li>
-          <li>Developed the Guelph Cyber Security Website</li>
-          <li>Designed and developed an event management system</li>
+          <li>I led the machine learning turret project.</li>
+          <li>I built the club&apos;s website.</li>
+          <li>I designed and built its event management system.</li>
         </ul>
       </DetailCard>
 

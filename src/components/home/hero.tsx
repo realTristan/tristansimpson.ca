@@ -87,8 +87,8 @@ function Intro() {
       className="max-w-md pt-2 text-base leading-relaxed text-balance text-gray-300 sm:max-w-xl sm:text-lg"
     >
       I&apos;ve built <WorkLink href="/experience">internal tools</WorkLink>,{" "}
-      <WorkLink href="/experience/yncu">banking systems</WorkLink> and{" "}
-      <WorkLink href="/projects/hermes">very fast search</WorkLink>.
+      <WorkLink href="/experience/yncu">banking systems</WorkLink> and a{" "}
+      <WorkLink href="/projects/hermes">really fast search engine</WorkLink>.
     </motion.p>
   );
 }

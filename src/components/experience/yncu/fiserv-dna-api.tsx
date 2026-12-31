@@ -6,28 +6,25 @@ export function FiservDNAAPI() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Co-led the development and enhancement of our Fiserv DNA API integration
+            I co-led the work on our API for Fiserv DNA, YNCU&apos;s core banking system.
           </li>
-          <li>Implemented 10 new API endpoints for various business processes</li>
-          <li>Established route & file organization standards and security protocols</li>
+          <li>
+            I added 10 endpoints, and set the standards for how routes and files are
+            organized.
+          </li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Integration:</Label> Successfully connected three major systems to DNA
-            API
+            <Label>Connections:</Label> Three major systems now get their data through it
           </li>
           <li>
-            <Label>Security:</Label> Integrated appropriate security standards
+            <Label>Growth:</Label> The 10 new endpoints are there for future projects too
           </li>
           <li>
-            <Label>Scalability:</Label> Added 10 new API endpoints for future growth
-          </li>
-          <li>
-            <Label>Maintainability:</Label>
-            Established clear organization standards
+            <Label>Security:</Label> Access controls and security checks on the API
           </li>
         </ul>
       </DetailCard>
@@ -46,39 +43,30 @@ export function FiservDNAAPI() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What I Built">
         <ul>
-          <li>
-            Developed and implemented 10 new API endpoints for various business processes
-          </li>
-          <li>Established appropriate route and file organization standards</li>
-          <li>Implemented robust security protocols and access controls</li>
-          <li>Created detailed API documentation and integration guides</li>
-          <li>Set up monitoring and logging for API performance and security</li>
+          <li>10 new endpoints for different parts of the business</li>
+          <li>Security protocols and access controls</li>
+          <li>API docs and integration guides</li>
+          <li>Monitoring and logging for performance and security</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Integration Needs:</Label>
-            Required updated and secure API routes for our Automatic Onboarding System
+            <Label>Onboarding:</Label> The Automatic Onboarding System needed secure,
+            up-to-date routes
           </li>
           <li>
-            <Label>System Requirements:</Label>
-            Needed reliable endpoints for Commercial Loan Origination System
+            <Label>Loans:</Label> The Commercial Loan Origination System needed endpoints
+            it could rely on
           </li>
           <li>
-            <Label>Security:</Label> Required enhanced security for ID Verification
-            project
+            <Label>ID verification:</Label> This project needed tighter security
           </li>
           <li>
-            <Label>Standardization:</Label> Needed consistent API structure across all
-            systems
-          </li>
-          <li>
-            <Label>Future Growth:</Label> Required scalable API infrastructure for
-            upcoming projects
+            <Label>Consistency:</Label> Every system should use the API the same way
           </li>
         </ul>
       </DetailCard>

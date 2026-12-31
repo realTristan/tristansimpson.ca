@@ -6,25 +6,25 @@ export function WorkspaceManagementDashboard() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Led the development of our Workspace Management Dashboard; Designed and
-            implemented the interface, user journey; and caching, security, backend, and
-            data models.
+            I led this one, from the interface and data models to the backend, caching and
+            security.
           </li>
+          <li>I also ran code reviews, team meetings, user testing and demos.</li>
           <li>
-            Led code reviews, team meetings, user acceptance testing & demos, and more.
+            It handles bookings for facilities and workspaces, and signs in both employees
+            and visitors.
           </li>
-          <li>Tailored facility, workspace, and reservation dashboards.</li>
-          <li>Seamless authentication for YNCU employees and visitors.</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Impact & Stats">
         <ul>
           <li>
-            <Label>Cost savings:</Label> ~$10,000 at launch and ~$6,000 per year
+            <Label>Cost savings:</Label> About $10,000 at launch, and $6,000 a year after
+            that
           </li>
           <li>
-            <Label>Scale:</Label> Over 50,000 lines of code
+            <Label>Size:</Label> Over 50,000 lines of code
           </li>
         </ul>
       </DetailCard>
@@ -57,38 +57,27 @@ export function WorkspaceManagementDashboard() {
         </ul>
       </DetailCard>
 
-      <DetailCard title="Project Scope">
+      <DetailCard title="What I Built">
         <ul>
-          <li>
-            Designed and built the UI for facility, workspace, and reservation management.
-          </li>
-          <li>
-            Created backend APIs with Node.js, Express, and Prisma for CRUD operations and
-            real-time availability.
-          </li>
-          <li>Implemented role-based authentication and visitor access workflows.</li>
-          <li>
-            Optimized data fetching with caching and database indexes + efficient queries.
-          </li>
-          <li>
-            Added analytics endpoints and dashboard visualizations for usage metrics.
-          </li>
-          <li>
-            Documented components and on-boarded team members with guides and templates.
-          </li>
+          <li>Dashboards for facilities, workspaces and reservations</li>
+          <li>Backend APIs that show what&apos;s available in real time</li>
+          <li>Role-based sign-in, and a separate flow for visitors</li>
+          <li>Caching, database indexes and faster queries</li>
+          <li>Analytics that show how the spaces are used</li>
+          <li>Docs, guides and templates to get new teammates up to speed</li>
         </ul>
       </DetailCard>
 
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Affordability:</Label> Other solutions weren&apos;t budget friendly
+            <Label>Cost:</Label> The other options weren&apos;t in our budget
           </li>
           <li>
-            <Label>Flexibility:</Label> Needed custom feature integration
+            <Label>Flexibility:</Label> We needed custom features
           </li>
           <li>
-            <Label>Analytics:</Label> Required custom visitor management metrics
+            <Label>Analytics:</Label> We wanted our own visitor metrics
           </li>
         </ul>
       </DetailCard>
