@@ -36,7 +36,7 @@ function MessageBubble({ message }: { message: Message }) {
   return (
     <div
       className={cn(
-        "max-w-[90%] rounded-lg p-4 leading-relaxed break-words sm:max-w-[80%] [&_a]:text-blue-400 [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_pre]:overflow-x-auto [&_ul]:list-disc",
+        "max-w-[90%] rounded-lg p-4 leading-relaxed break-words sm:max-w-[80%] [&_a]:text-blue-400 [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_pre]:overflow-x-auto [&_pre]:text-sm [&_ul]:list-disc [&>*+*]:mt-3",
         isUser ? "ml-auto bg-blue-500/20 text-white" : "bg-white/5 text-gray-200",
       )}
     >
