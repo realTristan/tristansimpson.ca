@@ -1,9 +1,9 @@
 // Figures from the README benchmarks at github.com/realTristan/hermes.
 const results = [
-  { label: "Search only, strict", time: 12.1 },
-  { label: "Search only, fuzzy", time: 36.5 },
-  { label: "With cache, strict", time: 40.8 },
-  { label: "With cache, fuzzy", time: 263.7 },
+  { label: "Search only, strict", time: 1.1 },
+  { label: "Search only, fuzzy", time: 9.5 },
+  { label: "With cache, strict", time: 4.7 },
+  { label: "With cache, fuzzy", time: 15.7 },
 ];
 
 const longest = Math.max(...results.map((r) => r.time));

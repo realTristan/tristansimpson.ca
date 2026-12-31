@@ -43,7 +43,7 @@ export default function HermesPage() {
   return (
     <ProjectPage
       title="hermes"
-      description="Full-text search and caching for Go. Hermes answers searches in 10 to 300 microseconds, straight from memory."
+      description="Full-text search and caching for Go. Hermes answers searches in 1 to 300 microseconds, straight from memory."
       links={[{ label: "View on GitHub", href: "https://github.com/realTristan/hermes" }]}
       items={items}
       sceneReady={ready}
