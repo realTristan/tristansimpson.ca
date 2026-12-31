@@ -2,6 +2,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { InstancedRigidBodies, type RapierRigidBody } from "@react-three/rapier";
 import { Vector3 } from "three";
+import { MAX_FRAME_TIME } from "@/components/particles/motion";
 import { config } from "./utils/config";
 import { generateSphereInstances } from "./utils/generate-sphere-instances";
 
@@ -26,7 +27,10 @@ export function RapierRigidBodies() {
   );
 
   useFrame((_, delta) => {
-    bodiesRef.current?.forEach((sphere) => pullToCenter(sphere, delta));
+    // The first frame after switching tabs can be minutes long, and would fling them away
+    const step = Math.min(delta, MAX_FRAME_TIME);
+
+    bodiesRef.current?.forEach((sphere) => pullToCenter(sphere, step));
   });
 
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import type { Message } from "@/lib/chat-storage";
 import { cn } from "@/lib/utils";
@@ -19,17 +19,33 @@ const SUGGESTIONS = [
   "Why did you rewrite Versa in Rust?",
 ];
 
+// Loading an image would tell its host who is reading
+const BLOCKED_ELEMENTS = ["img"];
+
+const markdownComponents: Components = {
+  a: ({ href, children }) => (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  ),
+};
+
 function MessageBubble({ message }: { message: Message }) {
   const isUser = message.role === "user";
 
   return (
     <div
       className={cn(
-        "max-w-[90%] rounded-lg p-4 leading-relaxed break-words sm:max-w-[80%] [&_a]:text-blue-400 [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_ul]:list-disc",
+        "max-w-[90%] rounded-lg p-4 leading-relaxed break-words sm:max-w-[80%] [&_a]:text-blue-400 [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_p+p]:mt-4 [&_pre]:overflow-x-auto [&_ul]:list-disc",
         isUser ? "ml-auto bg-blue-500/20 text-white" : "bg-white/5 text-gray-200",
       )}
     >
-      <ReactMarkdown>{message.content}</ReactMarkdown>
+      <ReactMarkdown
+        components={markdownComponents}
+        disallowedElements={BLOCKED_ELEMENTS}
+      >
+        {message.content}
+      </ReactMarkdown>
     </div>
   );
 }

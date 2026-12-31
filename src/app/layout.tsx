@@ -13,6 +13,10 @@ const figtree = Figtree({
 
 const NAME = "Tristan Simpson";
 
+// Pages fade in with JavaScript, so without it everything would stay invisible
+const SHOW_WITHOUT_SCRIPTS =
+  "main [style*='opacity'], nav[style*='opacity'], nav [style*='opacity'] { opacity: 1 !important; transform: none !important; }";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: NAME, template: `%s | ${NAME}` },
@@ -30,8 +34,11 @@ export const viewport: Viewport = { themeColor: "#0a0a0a", colorScheme: "dark" }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${figtree.variable} font-sans antialiased`}>
+        <noscript>
+          <style>{SHOW_WITHOUT_SCRIPTS}</style>
+        </noscript>
         <MotionPreferences>{children}</MotionPreferences>
         <Analytics />
       </body>

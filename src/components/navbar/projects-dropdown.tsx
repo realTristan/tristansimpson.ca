@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { MagneticButton } from "@/components/magnetic-button";
+import { useDismiss } from "@/hooks/use-dismiss";
 import { ExternalMenuItems, ProjectMenuItems } from "./menu-item";
 
 const MENU_ID = "projects-menu";
@@ -37,9 +38,12 @@ function DropdownPanel({ onSelect }: { onSelect: () => void }) {
 
 export function ProjectsDropdown() {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
-  const close = () => setOpen(false);
+  const close = useCallback(() => setOpen(false), []);
+
+  useDismiss({ ref: menuRef, buttonRef, open, onDismiss: close });
 
   const handlePointerEnter = (event: React.PointerEvent) => {
     if (isMouse(event)) {
@@ -53,21 +57,6 @@ export function ProjectsDropdown() {
     }
   };
 
-  const handleBlur = (event: React.FocusEvent) => {
-    const movedOutside = !event.currentTarget.contains(event.relatedTarget);
-
-    if (movedOutside) {
-      close();
-    }
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape" && open) {
-      close();
-      buttonRef.current?.focus();
-    }
-  };
-
   // A mouse already opened it on hover. Keyboard and touch toggle it.
   const handleClick = (event: React.MouseEvent) => {
     setOpen(isMouseClick(event) || !open);
@@ -75,11 +64,10 @@ export function ProjectsDropdown() {
 
   return (
     <div
+      ref={menuRef}
       className="relative"
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
-      onBlur={handleBlur}
-      onKeyDown={handleKeyDown}
     >
       <MagneticButton>
         <button

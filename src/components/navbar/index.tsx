@@ -22,11 +22,12 @@ function HomeLink() {
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   const close = useCallback(() => setIsOpen(false), []);
   const toggle = () => setIsOpen(!isOpen);
 
-  useDismiss(navRef, isOpen, close);
+  useDismiss({ ref: navRef, buttonRef, open: isOpen, onDismiss: close });
 
   return (
     <>
@@ -48,7 +49,7 @@ export default function Navbar() {
           </FadeIn>
 
           <DesktopNav />
-          <MobileMenuButton open={isOpen} onToggle={toggle} />
+          <MobileMenuButton ref={buttonRef} open={isOpen} onToggle={toggle} />
           <MobileMenu open={isOpen} onClose={close} />
         </motion.div>
       </nav>

@@ -21,6 +21,20 @@ export function readMessages(): Message[] {
   }
 }
 
+/** Calls onChange when another tab changes the messages. */
+export function watchMessages(onChange: () => void) {
+  const handleStorage = ({ key }: StorageEvent) => {
+    // The key is null when everything was cleared
+    if (key === STORAGE_KEY || key === null) {
+      onChange();
+    }
+  };
+
+  window.addEventListener("storage", handleStorage);
+
+  return () => window.removeEventListener("storage", handleStorage);
+}
+
 export function saveMessages(messages: Message[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(messages));
