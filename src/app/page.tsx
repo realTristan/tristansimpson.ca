@@ -156,7 +156,7 @@ const AnimatedHeader = ({
           variants={letter}
           className="max-w-md pt-2 text-base leading-relaxed text-balance text-gray-300 sm:max-w-xl sm:text-lg"
         >
-          I build <WorkLink href="/experience/textnow">internal tools</WorkLink>,{" "}
+          I build <WorkLink href="/experience">internal tools</WorkLink>,{" "}
           <WorkLink href="/experience/yncu">banking systems</WorkLink> and{" "}
           <WorkLink href="/projects/hermes">very fast search</WorkLink>.
         </motion.p>

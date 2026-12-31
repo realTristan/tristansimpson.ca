@@ -9,7 +9,7 @@ interface Experience {
   title: string;
   role: string;
   period: string;
-  description: string;
+  description?: string;
   link: string;
 }
 
@@ -18,8 +18,6 @@ const experiences: Experience[] = [
     title: "TextNow",
     role: "Software Developer Co-op",
     period: "Sep 2025 - Present",
-    description:
-      "Built eight internal systems in the first month of my second term, from an AI analytics dashboard to a no-code dashboard builder.",
     link: "/experience/textnow",
   },
   {
@@ -98,9 +96,11 @@ export default function ExperiencePage() {
                   {period}
                 </span>
               </span>
-              <span className="leading-relaxed text-pretty text-gray-300">
-                {description}
-              </span>
+              {description && (
+                <span className="leading-relaxed text-pretty text-gray-300">
+                  {description}
+                </span>
+              )}
             </Link>
           </motion.li>
         ))}

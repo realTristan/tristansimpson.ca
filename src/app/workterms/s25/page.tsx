@@ -130,7 +130,7 @@ const report: Report = {
     "Working in banking tech got me really interested in fintech and how technology is changing how people manage their money. Building systems that handle thousands of loan applications and process sensitive financial data has prepared me for the kind of complex, high-stakes projects I want to work on after graduation.",
   ],
   thanks: [
-    "I would like to express my deepest gratitude to the entire YNCU technology team for their mentorship, collaboration, and trust in my abilities. The opportunity to progress from intern to full-time developer while taking on increasingly complex projects has been instrumental in my professional development.",
+    "I would like to express my deepest gratitude to the entire YNCU technology team for their mentorship, collaboration, and trust in my abilities. The opportunity to take on increasingly complex projects has been instrumental in my professional development.",
     "Special thanks to my supervisors and everyone we teamed up with for their patience and support with each project. I'm also grateful to the University of Guelph Co-op program for facilitating this exceptional opportunity that has shaped both my technical skills and professional trajectory.",
     "Thank you Matt, Jeremy, Alex, and Rabo for your support and guidance throughout this co-op term.",
   ],

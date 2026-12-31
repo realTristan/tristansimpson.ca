@@ -31,13 +31,13 @@ const welcome: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! Ask me about my work at TextNow and YNCU, projects like Hermes and Versa, or anything technical.",
+    "Hi! Ask me about my work at YNCU, projects like Hermes and Versa, or anything technical.",
 };
 
 const suggestions = [
-  "What did you build at TextNow?",
+  "What did you build at YNCU?",
   "How does Hermes search so fast?",
-  "What was the hardest thing at YNCU?",
+  "Why did you rewrite Versa in Rust?",
 ];
 
 function readStoredMessages(): Message[] {
