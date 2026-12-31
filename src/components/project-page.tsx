@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import { motion, type Variants } from "motion/react";
 import { ExternalLink } from "lucide-react";
 import Navbar from "@/components/navbar";
 import { Cursor } from "@/components/cursor";
+import { order } from "@/lib/order";
 import { SectionList, type Section } from "@/components/section-list";
 
 export interface ProjectItem {
@@ -30,16 +30,6 @@ interface ProjectPageProps {
   backdrop: React.ReactNode;
 }
 
-const container: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { staggerChildren: 0.08 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
 function toSection({ description, visual, ...item }: ProjectItem): Section {
   if (!visual) {
     return { ...item, content: description };
@@ -58,7 +48,7 @@ function toSection({ description, visual, ...item }: ProjectItem): Section {
 
 function ProjectLinks({ links }: { links: ProjectLink[] }) {
   return (
-    <motion.div variants={item} className="flex flex-wrap justify-center gap-3">
+    <div style={order(2)} className="rise flex flex-wrap justify-center gap-3">
       {links.map(({ label, href }) => (
         <a
           key={href}
@@ -71,7 +61,7 @@ function ProjectLinks({ links }: { links: ProjectLink[] }) {
           <ExternalLink aria-hidden="true" className="size-4" />
         </a>
       ))}
-    </motion.div>
+    </div>
   );
 }
 
@@ -90,32 +80,24 @@ export function ProjectPage({
       <Cursor />
 
       {/* The scene behind this follows the mouse, so only the text and links catch it */}
-      <motion.section
-        className="pointer-events-none z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-4 pt-10 pb-16 text-center sm:px-12 md:pt-32"
-        initial="hidden"
-        animate="show"
-        variants={container}
-      >
-        <motion.h1
-          variants={item}
-          className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl"
-        >
+      <section className="pointer-events-none z-10 mx-auto flex w-full max-w-4xl flex-col items-center gap-6 px-4 pt-10 pb-16 text-center sm:px-12 md:pt-32">
+        <h1 className="rise text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
           {title}
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          variants={item}
-          className="pointer-events-auto max-w-xl text-base leading-relaxed text-pretty text-gray-300 sm:text-lg"
+        <p
+          style={order(1)}
+          className="rise pointer-events-auto max-w-xl text-base leading-relaxed text-pretty text-gray-300 sm:text-lg"
         >
           {description}
-        </motion.p>
+        </p>
 
         <ProjectLinks links={links} />
 
-        <motion.div variants={item} className="pointer-events-auto mt-4 w-full">
+        <div style={order(3)} className="rise pointer-events-auto mt-4 w-full">
           <SectionList sections={items.map(toSection)} className="md:backdrop-blur-md" />
-        </motion.div>
-      </motion.section>
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { Badges } from "@/components/badges";
+import { order } from "@/lib/order";
 import { SectionList, type Section } from "@/components/section-list";
 
 export interface Project {
@@ -46,11 +46,7 @@ export function ProjectAccordion({
   const visible = showMore ? [...featured, ...more] : featured;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="w-full"
-    >
+    <div style={order(1)} className="rise w-full">
       <SectionList
         sections={visible.map(toSection)}
         footer={
@@ -70,6 +66,6 @@ export function ProjectAccordion({
           )
         }
       />
-    </motion.div>
+    </div>
   );
 }

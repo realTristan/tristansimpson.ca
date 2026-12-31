@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { Variants } from "motion/react";
-import * as motion from "motion/react-client";
+import { order } from "@/lib/order";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 
@@ -59,16 +58,6 @@ const reports = [
   { term: "Summer 2025", link: "/workterms/s25" },
 ];
 
-const container: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: { staggerChildren: 0.08 } },
-};
-
-const item: Variants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
-};
-
 function WorkTermReports() {
   return (
     <section className="flex w-full flex-col items-center gap-3 pt-10 text-center">
@@ -98,14 +87,9 @@ export default function ExperiencePage() {
         tags={["TypeScript", "React", "Next.js", "Python", "Ruby on Rails", "Azure"]}
       />
 
-      <motion.ol
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="flex w-full flex-col gap-4"
-      >
-        {experiences.map(({ title, role, period, description, link }) => (
-          <motion.li key={title} variants={item}>
+      <ol className="flex w-full flex-col gap-4">
+        {experiences.map(({ title, role, period, description, link }, index) => (
+          <li key={title} style={order(index + 1)} className="rise">
             <Link
               href={link}
               className="group bg-background/60 relative flex w-full flex-col gap-4 rounded-xl border border-white/10 p-5 shadow-xl transition-colors hover:border-blue-500/50 sm:p-6"
@@ -123,9 +107,9 @@ export default function ExperiencePage() {
               </div>
               <p className="leading-relaxed text-pretty text-gray-300">{description}</p>
             </Link>
-          </motion.li>
+          </li>
         ))}
-      </motion.ol>
+      </ol>
 
       <WorkTermReports />
     </PageShell>

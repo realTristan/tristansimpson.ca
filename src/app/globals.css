@@ -8,6 +8,30 @@
   --color-border: oklch(0.269 0 0);
 }
 
+/* These run without waiting for any code, so there's never an empty page */
+@utility rise {
+  animation: rise 0.5s ease-out both;
+  animation-delay: calc(var(--order, 0) * var(--stagger, 80ms));
+}
+
+@utility fade {
+  animation: fade 0.6s ease-out both;
+  animation-delay: calc(var(--order, 0) * 120ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -43,6 +67,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

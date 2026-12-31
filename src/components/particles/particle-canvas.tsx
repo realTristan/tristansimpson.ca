@@ -21,7 +21,7 @@ export function ParticleCanvas({
 
   return (
     <SceneBoundary>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
+      <div aria-hidden="true" className="fade pointer-events-none fixed inset-0 z-0">
         <Canvas
           // Shows the colors exactly as they're written
           flat
