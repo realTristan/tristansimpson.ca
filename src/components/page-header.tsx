@@ -19,7 +19,7 @@ function Facts({ facts }: { facts: string[] }) {
   const sharesLine = firstTwo.length <= PHONE_LINE_LENGTH;
 
   return (
-    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-gray-400 sm:gap-x-3 sm:text-base">
+    <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-balance text-gray-400 sm:gap-x-3 sm:text-base">
       {facts.map((fact, index) => {
         const startsLine = index > 1 || (index === 1 && !sharesLine);
 
