@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "textnow",
     "yncu",
     "university of guelph",
-    "dominion lending",
     "engineering ambition",
     "hermes",
     "versa",

@@ -34,12 +34,6 @@ A modern, interactive portfolio website showcasing my experience as a Full Stack
   - Automatic Onboarding System
   - AND MORE!
 
-- **Dominion Lending Experience**
-
-  - Corporate Website
-  - Pulse Internal Communication Platform
-  - AND MORE!
-
 - **University of Guelph Experience**
   - Engineering Ambition
   - Google Developer Student Club

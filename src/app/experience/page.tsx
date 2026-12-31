@@ -38,14 +38,6 @@ const experiences: Experience[] = [
     link: "/experience/engineering-ambition",
   },
   {
-    title: "Dominion Lending",
-    role: "Software Developer",
-    period: "Jul 2023 - Sep 2023",
-    description:
-      "Built the corporate website and Pulse, an internal communication platform that saves about $8,000 a year.",
-    link: "/experience/dominion-lending",
-  },
-  {
     title: "University of Guelph",
     role: "Computer Science Student",
     period: "2023 - 2028",

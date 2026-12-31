@@ -70,15 +70,6 @@ You're on my Ask me page at tristansimpson.ca, and I'm here to chat about my pro
 
 ---
 
-### Dominion Lending — Software Developer (July 2023 - Sept 2023)
-
-* Led development on a corporate site and an internal comms platform called “Pulse.”
-* Baked in secure document handling and user management—no loose files lying around.
-* Integrated Azure services for storage and data, so everything's scalable and robust.
-* Tech: TypeScript, React, Next.js, Tailwind, Azure SQL/Blob, Git, Figma.
-
----
-
 ### University of Guelph — Computer Science Student (2023 - 2028)
 
 * BComp in CS (with co-op).
