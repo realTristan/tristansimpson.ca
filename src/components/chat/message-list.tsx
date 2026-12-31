@@ -75,14 +75,21 @@ function TypingIndicator() {
   );
 }
 
-function ErrorMessage({ children }: { children: React.ReactNode }) {
+function ErrorMessage({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <p
+    <div
       role="alert"
-      className="w-fit max-w-[90%] rounded-lg bg-red-500/20 p-4 text-red-200"
+      className="flex w-fit max-w-[90%] flex-col items-start gap-2 rounded-lg bg-red-500/20 p-4 text-red-200"
     >
-      {children}
-    </p>
+      <p>{message}</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="min-h-11 text-sm underline underline-offset-4 transition-colors hover:text-white"
+      >
+        Try again
+      </button>
+    </div>
   );
 }
 
@@ -91,6 +98,7 @@ interface MessageListProps {
   isLoading: boolean;
   error?: string;
   onSuggestion: (text: string) => void;
+  onRetry: () => void;
 }
 
 export function MessageList({
@@ -98,6 +106,7 @@ export function MessageList({
   isLoading,
   error,
   onSuggestion,
+  onRetry,
 }: MessageListProps) {
   const endRef = useRef<HTMLDivElement>(null);
   const isEmpty = messages.length === 0;
@@ -120,7 +129,7 @@ export function MessageList({
 
         {isEmpty && <Suggestions disabled={isLoading} onSelect={onSuggestion} />}
         {isLoading && <TypingIndicator />}
-        {error && <ErrorMessage>{error}</ErrorMessage>}
+        {error && <ErrorMessage message={error} onRetry={onRetry} />}
 
         <div ref={endRef} />
       </div>

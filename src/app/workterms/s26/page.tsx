@@ -20,17 +20,17 @@ const report: Report = {
     "My Fall 2025 term was all about workflow automation and n8n. When I came back for Summer 2026, the focus shifted to internal dashboards and analytics tools that teams use every day. I've been working across Ruby on Rails, React, Snowflake, Python, and n8n, and it's been a lot faster than last term. Shipping eight systems in the first month taught me that writing the code is usually the easy part. The hard part is figuring out what people actually need and getting something useful in front of them quickly.",
   employer: {
     about:
-      "A telecommunications company providing free phone service and messaging to millions of users worldwide through innovative technology solutions",
+      "A telecommunications company that gives millions of people free calling and messaging.",
     overview: [
-      "Telecommunications company serving millions of users globally",
-      "Building internal dashboards, analytics tools, and AI integrations",
-      "Self-hosted infrastructure for tools the business depends on",
+      "Serves millions of users around the world",
+      "Builds its own dashboards, analytics tools and AI integrations",
+      "Hosts the internal tools it depends on",
     ],
     relevance:
-      "TextNow's internal tooling covers a lot of what you learn in comp sci: SQL and relational databases, Rails APIs, React frontends, Snowflake for data, and integrations with a bunch of third-party services. It's a good place to take classroom concepts and apply them to stuff that actually affects how teams work day to day.",
+      "TextNow's internal tooling covers a lot of what you learn in comp sci: SQL and relational databases, Rails APIs, React frontends, Snowflake for data, and integrations with a bunch of third-party services. It's a good place to take classroom concepts and apply them to work that affects how teams work day to day.",
   },
   roleSummary:
-    "This is my second co-op at TextNow. I'm leading full-stack dashboard work across the company, mostly with Ruby on Rails, React, SQL, Snowflake, Python, n8n, and JavaScript. About a month in, I've shipped eight production systems for HR, Legal, Customer Care, and Engineering.",
+    "I'm leading full-stack dashboard work across the company. About a month in, I've shipped eight production systems for HR, Legal, Customer Care, and Engineering.",
   built: [
     {
       title: "AI Analytics Dashboard",

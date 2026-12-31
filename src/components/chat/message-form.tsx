@@ -2,8 +2,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { messageContent } from "@/lib/chat";
 import { cn } from "@/lib/utils";
 
@@ -39,14 +37,14 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
     >
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
-          <Input
+          <input
             {...register("content")}
             aria-label="Your message"
             aria-invalid={!!error}
             autoComplete="off"
             placeholder="Ask about my work..."
             className={cn(
-              "h-11 bg-white/5 text-base text-white placeholder:text-gray-400",
+              "flex h-11 w-full rounded-md border bg-white/5 px-3 py-2 text-base text-white placeholder:text-gray-400 md:text-sm",
               error && "border-red-500",
             )}
           />
@@ -57,14 +55,14 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
           )}
         </div>
 
-        <Button
+        <button
           type="submit"
           disabled={disabled}
           aria-label="Send message"
-          className="size-11 bg-blue-600 p-0 text-white hover:bg-blue-500"
+          className="inline-flex size-11 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-500 disabled:pointer-events-none disabled:opacity-50"
         >
           <Send aria-hidden="true" className="size-4" />
-        </Button>
+        </button>
       </div>
     </form>
   );

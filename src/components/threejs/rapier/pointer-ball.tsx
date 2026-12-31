@@ -44,10 +44,10 @@ function PulsingLight({ color }: { color: PointLight["color"] }) {
   return <pointLight ref={lightRef} color={color} distance={10} decay={2} />;
 }
 
-export function PointerBall({ color = "primary" }: { color?: "primary" | "secondary" }) {
+export function PointerBall() {
   const position = useMemo(() => new Vector3(...PARKED), []);
   const bodyRef = useRef<RapierRigidBody>(null);
-  const material = config.materials[color];
+  const material = config.materials.pointer;
 
   useFrame((state, delta) => {
     if (!bodyRef.current) {

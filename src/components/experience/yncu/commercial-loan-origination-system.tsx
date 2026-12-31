@@ -25,11 +25,11 @@ export function CommercialLoanOriginationSystem() {
       <DetailCard title="Impact & Stats" icon={TrendingUp}>
         <ul>
           <li>
-            <Label>Cost savings:</Label> ~$500 000 saved at launch and ~$80 000 saved each
+            <Label>Cost savings:</Label> ~$500,000 saved at launch and ~$80,000 saved each
             year
           </li>
           <li>
-            <Label>Scale:</Label> Over 100 000 lines of code
+            <Label>Scale:</Label> Over 100,000 lines of code
           </li>
           <li>
             <Label>Legacy:</Label> Established faster project starts, tighter security

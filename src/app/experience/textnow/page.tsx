@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "TextNow",
+  description: "Experience at TextNow",
+};
 
 export default function TextNowPage() {
   return (

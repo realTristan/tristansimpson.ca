@@ -1,8 +1,5 @@
-"use client";
-
 import { Fragment } from "react";
-import { motion } from "framer-motion";
-import { Badge } from "@/components/ui/badge";
+import * as motion from "framer-motion/client";
 
 interface PageHeaderProps {
   title: string;
@@ -43,9 +40,12 @@ export function PageHeader({ title, facts, summary, tags }: PageHeaderProps) {
       {tags && (
         <div className="flex flex-wrap justify-center gap-2 pt-2">
           {tags.map((tag) => (
-            <Badge key={tag} variant="outline" className="text-xs">
+            <span
+              key={tag}
+              className="rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+            >
               {tag}
-            </Badge>
+            </span>
           ))}
         </div>
       )}

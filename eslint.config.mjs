@@ -4,6 +4,7 @@ import stylistic from "@stylistic/eslint-plugin";
 import nextTypescript from "eslint-config-next/typescript";
 
 export default defineConfig([
+  { ignores: [".next/**", "next-env.d.ts"] },
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
@@ -22,10 +23,6 @@ export default defineConfig([
         { blankLine: "any", prev: "case", next: "case" },
       ],
 
-      "@typescript-eslint/no-unused-vars": "off",
-      "@typescript-eslint/no-explicit-any": "off",
-      "react-hooks/exhaustive-deps": "warn",
-      "react/no-unescaped-entities": "off",
       // These prepare code for the React Compiler, which this site doesn't use.
       // The 3D scenes place particles at random and move them on every frame.
       "react-hooks/immutability": "off",

@@ -1,9 +1,15 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
+import type { Variants } from "framer-motion";
+import * as motion from "framer-motion/client";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "Experience",
+  description:
+    "Roles at TextNow, YNCU and Engineering Ambition, and what I built at each.",
+};
 
 interface Experience {
   title: string;
@@ -78,20 +84,18 @@ export default function ExperiencePage() {
               href={link}
               className="group bg-background/60 relative flex w-full flex-col gap-4 rounded-xl border border-white/10 p-5 shadow-xl transition-colors hover:border-blue-500/50 sm:p-6"
             >
-              <span className="flex w-full flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-                <span className="flex flex-col">
+              <div className="flex w-full flex-col sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <div className="flex flex-col">
                   <h2 className="text-lg font-semibold text-white transition-colors group-hover:text-blue-400 sm:text-xl">
                     {title}
                   </h2>
-                  <span className="text-base text-gray-400">{role}</span>
-                </span>
-                <span className="text-sm whitespace-nowrap text-gray-400 sm:pt-1">
+                  <p className="text-base text-gray-400">{role}</p>
+                </div>
+                <p className="text-sm whitespace-nowrap text-gray-400 sm:pt-1">
                   {period}
-                </span>
-              </span>
-              <span className="leading-relaxed text-pretty text-gray-300">
-                {description}
-              </span>
+                </p>
+              </div>
+              <p className="leading-relaxed text-pretty text-gray-300">{description}</p>
             </Link>
           </motion.li>
         ))}

@@ -2,8 +2,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { MagneticButton } from "@/components/magnetic-button";
-import { Column } from "@/components/ui/column";
-import { Row } from "@/components/ui/row";
 import { AnimatedText, rise, stagger } from "./animated-text";
 
 const LETTER_STYLE =
@@ -46,7 +44,7 @@ function Name() {
       variants={stagger}
       aria-label="Tristan Simpson, @realtristan"
     >
-      <Row className="items-center justify-center gap-2 text-[clamp(2.25rem,11.5vw,3rem)] sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl">
+      <div className="flex w-full flex-row items-center justify-center gap-2 text-[clamp(2.25rem,11.5vw,3rem)] sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl">
         <motion.span
           className="text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl"
           variants={rise}
@@ -57,7 +55,7 @@ function Name() {
         <span className="inline-block">
           <AnimatedText text="realtristan" className={LETTER_STYLE} />
         </span>
-      </Row>
+      </div>
 
       <span className="inline-block text-[clamp(2.25rem,11.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl">
         <AnimatedText text="simpson" className={LETTER_STYLE} />
@@ -95,7 +93,7 @@ function SocialLinks() {
               className="flex min-h-11 flex-row items-center justify-center gap-2 font-medium text-white/90 drop-shadow transition-colors duration-200 ease-linear hover:text-blue-500"
             >
               {label}
-              <ExternalLink className="size-4" />
+              <ExternalLink aria-hidden="true" className="size-4" />
             </a>
           </MagneticButton>
         </motion.div>
@@ -112,11 +110,11 @@ export function Hero() {
       initial="hidden"
       animate="visible"
     >
-      <Column className="items-center gap-4">
+      <div className="flex w-full flex-col items-center gap-4">
         <Role />
         <Name />
         <Intro />
-      </Column>
+      </div>
 
       <SocialLinks />
     </motion.div>

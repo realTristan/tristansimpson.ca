@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { ClipboardList, FileText } from "lucide-react";
 import { DetailCard, DetailList } from "@/components/detail-card";
 import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "Engineering Ambition",
+  description: "The student team I founded to build software for local organizations.",
+};
 
 export default function EngineeringAmbitionPage() {
   return (

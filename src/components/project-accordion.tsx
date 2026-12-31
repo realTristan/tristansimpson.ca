@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { SectionList, type Section } from "@/components/section-list";
 
 export interface Project {
   id: string;
   title: string;
-  icon: LucideIcon;
-  Component: React.FC;
+  icon: React.ReactNode;
+  content: React.ReactNode;
   tags: string[];
   /** Projects with a result are listed first. The rest wait behind the last row. */
   result?: string;
 }
 
-function toSection({ id, title, icon, result, tags, Component }: Project): Section {
+function toSection({ id, title, icon, result, tags, content }: Project): Section {
   return {
     id,
     title,
@@ -26,7 +26,7 @@ function toSection({ id, title, icon, result, tags, Component }: Project): Secti
         {tags.length > 0 && (
           <p className="pb-4 text-sm text-gray-400">{tags.join(", ")}</p>
         )}
-        <Component />
+        {content}
       </>
     ),
   };
@@ -42,8 +42,9 @@ export function ProjectAccordion({
   moreLabel = "more projects",
 }: ProjectAccordionProps) {
   const [showMore, setShowMore] = useState(false);
-  const featured = projects.filter((p) => p.result);
-  const more = projects.filter((p) => !p.result);
+  const featured = projects.filter(({ result }) => result);
+  const more = projects.filter(({ result }) => !result);
+  const visible = showMore ? [...featured, ...more] : featured;
 
   return (
     <motion.div
@@ -52,7 +53,7 @@ export function ProjectAccordion({
       className="w-full"
     >
       <SectionList
-        sections={(showMore ? [...featured, ...more] : featured).map(toSection)}
+        sections={visible.map(toSection)}
         footer={
           more.length > 0 && (
             <button

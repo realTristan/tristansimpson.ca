@@ -97,7 +97,7 @@ function AnimatedShape({ shape, delay, animateIn }: AnimatedShapeProps) {
   );
 }
 
-export function StaticShapes({ animateIn = true }: { animateIn?: boolean }) {
+export function StaticShapes({ animateIn }: { animateIn: boolean }) {
   return shapes.map((shape, index) => (
     <AnimatedShape
       key={index}

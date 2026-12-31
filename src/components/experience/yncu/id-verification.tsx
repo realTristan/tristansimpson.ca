@@ -79,7 +79,7 @@ export function IDVerification() {
       <DetailCard title="Why We Did It" icon={Zap}>
         <ul>
           <li>
-            <Label>Compliance:</Label> Required to meet SEC regulations for member
+            <Label>Compliance:</Label> Required to meet regulations for member
             identification
           </li>
           <li>

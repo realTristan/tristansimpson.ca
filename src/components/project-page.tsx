@@ -2,19 +2,16 @@
 
 import React from "react";
 import { motion, type Variants } from "framer-motion";
-import { ExternalLink, type LucideIcon } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import Navbar from "@/components/navbar";
 import { Cursor } from "@/components/cursor";
-import { SceneBoundary } from "@/components/scene-boundary";
 import { SectionList } from "@/components/section-list";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { cn } from "@/lib/utils";
 
 export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  icon: LucideIcon;
+  icon: React.ReactNode;
   /** Shown under the description once the row is open. */
   visual?: React.ReactNode;
 }
@@ -29,9 +26,8 @@ interface ProjectPageProps {
   description: string;
   items: ProjectItem[];
   links: ProjectLink[];
-  /** Desktop only. Rendered behind the text, which never waits for it. */
-  scene: React.ReactNode;
-  sceneReady: boolean;
+  /** Rendered behind the text. */
+  backdrop: React.ReactNode;
 }
 
 const container: Variants = {
@@ -49,27 +45,13 @@ export function ProjectPage({
   description,
   items,
   links,
-  scene,
-  sceneReady,
+  backdrop,
 }: ProjectPageProps) {
-  const isMobile = useIsMobile();
-
   return (
     <main className="relative flex min-h-screen w-full flex-col items-center overflow-x-clip">
       <Navbar />
 
-      {isMobile === false && (
-        <div
-          aria-hidden="true"
-          className={cn(
-            "fixed inset-0 z-0 transition-opacity duration-700",
-            sceneReady ? "opacity-100" : "opacity-0",
-          )}
-        >
-          <SceneBoundary>{scene}</SceneBoundary>
-          <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#050505] from-15% to-transparent to-80%" />
-        </div>
-      )}
+      {backdrop}
       <Cursor />
 
       <motion.section

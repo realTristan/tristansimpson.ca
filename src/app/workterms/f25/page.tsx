@@ -15,72 +15,59 @@ const report: Report = {
   facts: ["Fall 2025", "Remote / Waterloo, Ontario"],
 
   summary:
-    "Working at TextNow has been nothing short of incredible. This report covers my 4-month co-op term as a Software Developer, where I led 20+ projects, built 200+ n8n workflows, and delivered automation solutions that transformed how teams work.",
+    "Four months of automation as a Software Developer: 20+ projects led and 200+ n8n workflows built for teams across the company.",
   introduction:
-    "Before TextNow, I understood programming but had limited experience with automation and workflow orchestration. This co-op term completely changed how I think about connecting systems and automating processes. Building 200+ n8n workflows and seeing how our automation solutions eliminated hundreds of hours of manual work—that's when it clicked for me. We weren't just writing code; we were building the infrastructure that makes entire teams more efficient and productive.",
+    "Before TextNow, I knew how to program but had little experience with automation. This term changed how I think about connecting systems. It clicked when I saw our workflows remove hundreds of hours of manual work, and whole teams get that time back.",
   employer: {
     about:
-      "A telecommunications company providing free phone service and messaging to millions of users worldwide through innovative technology solutions",
+      "A telecommunications company that gives millions of people free calling and messaging.",
     overview: [
-      "Telecommunications company serving millions of users globally",
-      "Focus on automation, workflow orchestration, and data pipeline development",
-      "Commitment to technology-driven operational efficiency",
+      "Serves millions of users around the world",
+      "Invests in automation, workflows and data pipelines",
+      "Uses technology to run more efficiently",
     ],
     relevance:
-      "TextNow's tech environment is exactly what you'd expect from a modern tech company - workflow automation, data pipeline development, API integrations, and building scalable automation solutions. It's the perfect place to use what you learn in computer science classes on real problems that affect thousands of users and streamline operations.",
+      "The work covers workflow automation, data pipelines and API integrations. It put what I learned in class to use on problems that affect thousands of people.",
   },
   roleSummary:
-    "During my co-op term at TextNow, I led 20+ projects and built 200+ n8n workflows that automated critical business processes, integrated with 20+ external APIs, and delivered significant cost savings while improving operational efficiency across multiple teams.",
+    "I led 20+ projects from idea to deployment, working mainly with n8n, Python and PostgreSQL. Each one solved a real problem for a team.",
   built: [
     {
       title: "Customer Support Copilot",
       text: (
         <>
-          Partnered with our Customer Care team to develop and deploy our Customer Support
-          Copilot leveraging n8n + pgvector —{" "}
-          <strong>Delivering more than $15,000 in annual cost savings</strong> by
-          automating support workflows and improving response times.
+          Built with our Customer Care team, using n8n and pgvector. It automates support
+          work, improves response times and{" "}
+          <strong>saves more than $15,000 a year.</strong>
         </>
       ),
     },
     {
-      title: "Automation Infrastructure & Workflows",
+      title: "Workflow Automation",
       text: (
         <>
-          Built <strong>200+ n8n workflows</strong> automating processes across multiple
-          departments, integrating with 20+ external APIs including Salesforce, Slack,
-          Jira, and various data services. These workflows eliminated hundreds of hours of
-          manual work and improved data consistency across systems.
+          Built <strong>200+ n8n workflows</strong> for several departments, connected to
+          20+ external APIs including Salesforce, Slack and Jira. They removed hundreds of
+          hours of manual work and keep data consistent between systems.
         </>
       ),
     },
     {
-      title: "Auto Documentation Systems",
-      text: "Developed automated documentation systems that generate and maintain technical documentation, reducing manual documentation overhead and ensuring documentation stays up-to-date with code changes.",
+      title: "Automatic Documentation",
+      text: "Built systems that write technical documentation and keep it current as the code changes.",
     },
     {
-      title: "Snowflake Data Pipelines & Flows",
-      text: "Designed and implemented Snowflake data pipelines and flows, enabling real-time data synchronization and analytics. These pipelines processed thousands of records and provided critical business intelligence to stakeholders.",
+      title: "Snowflake Data Pipelines",
+      text: "Designed and built pipelines that sync data in real time, process thousands of records and feed the company's analytics.",
     },
     {
       title: "MCP Servers & TestRail Automation",
-      text: "Built MCP (Model Context Protocol) servers for enhanced AI integration and automated TestRail workflows, streamlining the testing process and improving test coverage tracking.",
-    },
-    {
-      title: "Project Leadership & Technical Stack",
-      text: (
-        <>
-          Led <strong>20+ projects</strong> from conception to deployment, working with
-          technologies including n8n, Python, PostgreSQL, and integrating with 20+
-          external APIs. Each project focused on solving real business problems and
-          improving team productivity.
-        </>
-      ),
+      text: "Built MCP (Model Context Protocol) servers that connect AI tools to our systems, and automated TestRail workflows so test coverage is easier to track.",
     },
   ],
   learned: [
-    "Working at TextNow taught me that automation and workflow orchestration are fundamental to modern software development. When you're building systems that connect 20+ different APIs and process thousands of records, there's no room for brittle integrations. I learned how to build robust, scalable workflows that can handle failures gracefully and recover automatically.",
-    "The biggest thing I learned was how to think in terms of workflows and data flows. Building 200+ n8n workflows taught me to see the bigger picture - how different systems connect, where data bottlenecks occur, and how to design automation that makes entire teams more productive. Now I'm comfortable designing complex integrations and automation solutions from scratch.",
+    "When a system connects 20+ APIs, there's no room for brittle integrations. I learned to build workflows that handle failures and recover on their own.",
+    "I also learned to see the bigger picture: how systems connect, where data gets stuck, and what would help a whole team. Now I'm comfortable designing a complex integration from scratch.",
   ],
   goals: [
     {
@@ -120,13 +107,12 @@ const report: Report = {
     },
   ],
   next: [
-    "This job completely changed how I think about system integration and automation. When we learned about APIs and databases in school, it felt pretty abstract. Now when I'm designing a workflow that connects multiple systems or optimizing a data pipeline, I actually understand why those concepts matter and how they work together in practice.",
-    "Working in automation and integration got me really interested in how modern companies connect their systems and automate their operations. Building workflows that process thousands of records and integrate with 20+ external APIs has prepared me for the kind of complex, integration-heavy projects I want to work on after graduation. I'm particularly excited about the intersection of AI and automation, especially after building the Customer Support Copilot with pgvector.",
+    "APIs and databases felt abstract in school. Now, when I'm connecting several systems or optimizing a data pipeline, I understand why they matter and how they fit together.",
+    "I'd like to keep working on projects that connect many systems after graduation. I'm most excited about where AI and automation meet, especially after building the Customer Support Copilot.",
   ],
   thanks: [
-    "I would like to express my deepest gratitude to the entire TextNow automation and integration team for their mentorship, collaboration, and trust in my abilities. The opportunity to lead 20+ projects and build 200+ workflows while taking on increasingly complex automation challenges has been instrumental in my professional development.",
-    "Special thanks to my supervisors and everyone we teamed up with for their patience and support with each project. I'm also grateful to the University of Guelph Co-op program for facilitating this exceptional opportunity that has shaped both my technical skills and professional trajectory.",
-    "Thank you to the entire TextNow team for your support and guidance throughout this co-op term.",
+    "Thank you to the TextNow automation and integration team for your mentorship, and for trusting me to lead so many projects.",
+    "Thank you to my supervisors and every team we worked with for your patience, and to the University of Guelph co-op program for making this possible.",
   ],
 };
 

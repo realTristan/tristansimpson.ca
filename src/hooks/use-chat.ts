@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
+import type { TRPCClientErrorLike } from "@trpc/client";
 import { MAX_HISTORY, MAX_HISTORY_MESSAGE_LENGTH } from "@/lib/chat";
 import { readMessages, saveMessages, type Message } from "@/lib/chat-storage";
 import { useTRPC } from "@/lib/trpc/client";
+import type { AppRouter } from "@/server/routers/_app";
+
+const CONNECTION_ERROR = "I couldn't connect. Check your internet and try again.";
 
 function createMessage(role: Message["role"], content: string): Message {
   return { id: crypto.randomUUID(), role, content };
@@ -35,6 +39,17 @@ function useStoredMessages() {
   return [messages, setMessages] as const;
 }
 
+type ChatError = TRPCClientErrorLike<AppRouter>;
+
+/** Errors from the server are written for visitors. Anything else is a lost connection. */
+function describeError(error: ChatError | null) {
+  if (!error) {
+    return undefined;
+  }
+
+  return error.data ? error.message : CONNECTION_ERROR;
+}
+
 export function useChat() {
   const trpc = useTRPC();
   const [messages, setMessages] = useStoredMessages();
@@ -58,6 +73,12 @@ export function useChat() {
     reply.mutate({ content, history: buildHistory(messages) });
   };
 
+  const retry = () => {
+    if (reply.variables) {
+      reply.mutate(reply.variables);
+    }
+  };
+
   const clear = () => {
     setMessages([]);
     reply.reset();
@@ -66,8 +87,9 @@ export function useChat() {
   return {
     messages,
     send,
+    retry,
     clear,
     isLoading: reply.isPending,
-    error: reply.error?.message,
+    error: describeError(reply.error),
   };
 }

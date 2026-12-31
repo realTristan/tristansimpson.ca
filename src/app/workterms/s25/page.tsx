@@ -15,30 +15,29 @@ const report: Report = {
   facts: ["Summer 2025", "Kitchener, Ontario"],
 
   summary:
-    "Working at YNCU has been nothing short of incredible. This report covers my 4-month co-op term as a Full Stack Developer, where I got to make real contributions while learning under great leadership and alongside incredible teammates.",
+    "Four months as a Full Stack Developer at a credit union, building systems that employees and members use every day.",
   introduction:
-    "Before YNCU, I loved programming but had no real understanding of how software impacts people's daily lives. This co-op term completely changed how I think about technology and my career. Working alongside loan officers and seeing how our systems eliminated thousands of hours of manual work—that's when it clicked for me. We weren't just writing code; we were making people's jobs easier and their experiences better.",
+    "Before YNCU, I loved programming but had no real understanding of how software affects people's daily lives. It clicked when I worked alongside loan officers and saw our systems remove thousands of hours of manual work. The code was making people's jobs easier.",
   employer: {
-    about:
-      "A community-focused credit union serving members across Ontario with innovative financial services and technology solutions",
+    about: "A credit union that serves members across Ontario.",
     overview: [
-      "Member-owned financial cooperative serving Ontario communities",
-      "Focus on innovative digital banking solutions and member experience",
-      "Commitment to technology-driven operational efficiency",
+      "Owned by its members",
+      "Focused on digital banking and member experience",
+      "Uses technology to run more efficiently",
     ],
     relevance:
-      "YNCU's tech environment is exactly what you'd expect from a modern financial institution - full-stack development, connecting different systems together, working with databases, and building secure applications. It's the perfect place to use what you learn in computer science classes on real problems that affect thousands of people.",
+      "The work covers full-stack development, databases, security and connecting different systems. It put what I learned in class to use on problems that affect thousands of people.",
   },
   roleSummary:
-    "During my co-op term at YNCU, I worked on multiple critical projects that saved the credit union over half a million dollars while making banking services more accessible for thousands of members, and significantly improving the work flows of hundreds of employees.",
+    "My projects saved the credit union over half a million dollars, made banking easier to reach for thousands of members, and improved the daily work of hundreds of employees.",
   built: [
     {
       title: "Commercial Loan Origination System (CLOS)",
       text: (
         <>
-          Led our Commercial Loan Origination System (CLOS): Drove design, development,
-          data modelling, DevOps, security, and UAT; Integrated Fiserv DNA for real-time
-          banking data — <strong>Saved $500,000 at launch and $80,000 annually.</strong>
+          Led design, development, data modelling, DevOps, security and user acceptance
+          testing, and integrated Fiserv DNA for real-time banking data.{" "}
+          <strong>Saved $500,000 at launch and $80,000 a year.</strong>
         </>
       ),
     },
@@ -46,48 +45,45 @@ const report: Report = {
       title: "Account Opening System & ID Verification",
       text: (
         <>
-          Partnered with our CRM team to ideate & deploy our Account Opening System (AOS)
-          with Salesforce, enabling{" "}
-          <strong>1,000+ new online-originated memberships.</strong> Designed, developed,
-          and deployed our ID verification system in less than 2 months with Salesforce —
-          processing <strong>20,000+ IDs and eliminating 10,000+ hours</strong> of manual,
-          in-branch verifications.
+          Built the Account Opening System with our CRM team on Salesforce, which brought
+          in <strong>1,000+ new memberships online.</strong> Designed, built and deployed
+          our ID verification system in under two months. It processed{" "}
+          <strong>20,000+ IDs and removed 10,000+ hours</strong> of manual checks in
+          branches.
         </>
       ),
     },
     {
-      title: "YNCU Tools Platform Refactoring",
+      title: "YNCU Tools Refactor",
       text: (
         <>
-          Led the refactoring and redesign of the entire YNCU Tools platform (20,000+
-          LOC), leveraging React Hook Form, Zod, TanStack, etc. —{" "}
+          Led the redesign and refactor of a platform with 20,000+ lines of code, using
+          React Hook Form, Zod and TanStack.{" "}
           <strong>
-            10x performance, 5x codebase reduction, and dozens of accessibility
+            It runs 10x faster in a fifth of the code, with dozens of accessibility
             improvements.
           </strong>
         </>
       ),
     },
     {
-      title: "Multiple Project Leadership",
+      title: "Three More Projects I Led",
       text: (
         <>
-          Led three key projects: Mortgage Campaign generating{" "}
-          <strong>100+ leads and $30,000+ revenue;</strong> Applicant Dashboard processing{" "}
-          <strong>1,000+ applications;</strong>
-          and Workspace Dashboard delivering a combined{" "}
-          <strong>$22,000 annual cost savings.</strong>
+          The Mortgage Campaign brought in <strong>100+ leads and $30,000+.</strong> The
+          Applicant Dashboard processed <strong>1,000+ applications</strong>, and together
+          with the Workspace Dashboard it <strong>saves $22,000 a year.</strong>
         </>
       ),
     },
     {
-      title: "Go Application Development",
-      text: "Led development of smaller applications with Go, reducing resource usage and improving performance.",
+      title: "Go Applications",
+      text: "Led the development of smaller applications in Go, which run faster and use fewer resources.",
     },
   ],
   learned: [
-    "Working at a credit union taught me that banking software needs to be rock solid. When you're handling people's money and personal information, there's no room for mistakes. I learned how to build systems that are secure and can handle thousands of users without breaking.",
-    "The biggest thing I learned was how to take on big, messy problems and break them down. Like when I had to fix that 20,000-line codebase - it seemed impossible at first, but I just tackled it piece by piece. Now I'm comfortable jumping into any project, no matter how complicated it looks.",
+    "Banking software needs to be rock solid. When you handle people's money and personal information, there's no room for mistakes. I learned to build secure systems that hold up under thousands of users.",
+    "I also learned to break down big, messy problems. The 20,000-line YNCU Tools codebase seemed impossible at first, so I worked through it piece by piece. Now I'm comfortable jumping into a project no matter how complicated it looks.",
   ],
   goals: [
     {
@@ -127,13 +123,13 @@ const report: Report = {
     },
   ],
   next: [
-    "This job completely changed how I think about my computer science classes. When we learned about algorithms and databases in school, it felt pretty abstract. Now when I'm optimizing a slow query or designing a new system, I actually understand why those concepts matter.",
-    "Working in banking tech got me really interested in fintech and how technology is changing how people manage their money. Building systems that handle thousands of loan applications and process sensitive financial data has prepared me for the kind of complex, high-stakes projects I want to work on after graduation.",
+    "Algorithms and databases felt abstract in school. Now, when I'm optimizing a slow query or designing a new system, I understand why they matter.",
+    "This term got me interested in fintech and how people manage their money. Handling loan applications and sensitive financial data prepared me for the complex, high-stakes projects I want to work on after graduation.",
   ],
   thanks: [
-    "I would like to express my deepest gratitude to the entire YNCU technology team for their mentorship, collaboration, and trust in my abilities. The opportunity to take on increasingly complex projects has been instrumental in my professional development.",
-    "Special thanks to my supervisors and everyone we teamed up with for their patience and support with each project. I'm also grateful to the University of Guelph Co-op program for facilitating this exceptional opportunity that has shaped both my technical skills and professional trajectory.",
-    "Thank you Matt, Jeremy, Alex, and Rabo for your support and guidance throughout this co-op term.",
+    "Thank you to the whole YNCU technology team for your mentorship, and for trusting me with bigger projects as the term went on.",
+    "Thank you to my supervisors and every team we worked with for your patience, and to the University of Guelph co-op program for making this possible.",
+    "And thank you Matt, Jeremy, Alex and Rabo for your support and guidance all term.",
   ],
 };
 

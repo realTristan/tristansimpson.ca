@@ -2,15 +2,9 @@ import { MeshLambertMaterial } from "three";
 
 export const config = {
   materials: {
-    primary: new MeshLambertMaterial({
+    pointer: new MeshLambertMaterial({
       color: "#ffffff",
       emissive: "#ffffff",
-      emissiveIntensity: 0.5,
-    }),
-
-    secondary: new MeshLambertMaterial({
-      color: "#000000",
-      emissive: "#1a1a1a",
       emissiveIntensity: 0.5,
     }),
 
@@ -30,4 +24,4 @@ export const config = {
   numberOfSphereInstances: 7,
 };
 
-export const primaryColor = config.materials.primary.color;
+export const primaryColor = config.materials.pointer.color;

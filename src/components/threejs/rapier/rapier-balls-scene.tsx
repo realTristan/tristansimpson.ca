@@ -5,25 +5,17 @@ import { EffectComposer, SSAO } from "@react-three/postprocessing";
 import { PointerBall } from "./pointer-ball";
 import { RapierRigidBodies } from "./rapier-rigid-bodies";
 import { StaticShapes } from "./static-shapes";
-import { cn } from "@/lib/utils";
 import { primaryColor } from "./utils/config";
-import React, { Suspense, useEffect } from "react";
+import { Suspense, useEffect } from "react";
 
 interface RapierBallsSceneProps {
-  className?: string;
-  onLoad?: () => void;
-  animateIn?: boolean;
-  pointerColor?: "primary" | "secondary";
+  onLoad: () => void;
+  animateIn: boolean;
 }
 
-export default function RapierBallsScene({
-  className,
-  onLoad,
-  animateIn = true,
-  pointerColor = "primary",
-}: RapierBallsSceneProps) {
+export default function RapierBallsScene({ onLoad, animateIn }: RapierBallsSceneProps) {
   return (
-    <div className={cn("fixed top-0 left-0 z-40 h-screen w-screen", className)}>
+    <div className="absolute top-0 left-0 z-0 h-full w-full">
       <Canvas
         shadows
         gl={{ alpha: true, stencil: false, antialias: false }}
@@ -34,7 +26,7 @@ export default function RapierBallsScene({
         <Suspense fallback={null}>
           <Physics gravity={[0, 2, 0]}>
             <RapierRigidBodies />
-            <PointerBall color={pointerColor} />
+            <PointerBall />
             <StaticShapes animateIn={animateIn} />
           </Physics>
           <Loaded onLoad={onLoad} />
@@ -85,9 +77,9 @@ function Shading() {
 }
 
 /** Mounts only once everything else inside Suspense (the physics engine) is ready. */
-function Loaded({ onLoad }: { onLoad?: () => void }) {
+function Loaded({ onLoad }: { onLoad: () => void }) {
   useEffect(() => {
-    onLoad?.();
+    onLoad();
   }, [onLoad]);
 
   return null;

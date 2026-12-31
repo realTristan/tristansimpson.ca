@@ -8,8 +8,8 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { usePrefersReducedMotion } from "@/hooks/use-mobile";
 import { usePointer } from "@/hooks/use-pointer";
-import { AmbientParticlesInner } from "./ambient-particles";
-import { MAX_FRAME_TIME } from "./shared/particles";
+import { MAX_FRAME_TIME } from "@/components/particles/motion";
+import { StatueParticles } from "./statue-particles";
 
 /** Camera height, as a share of the model's height. */
 const EYE_LEVEL = 0.3;
@@ -31,14 +31,10 @@ export interface StatueFraming {
 interface StatueSceneProps {
   modelPath: string;
   framing: StatueFraming;
-  onObjectLoad: () => void;
+  onLoad: () => void;
 }
 
-export default function StatueScene({
-  modelPath,
-  framing,
-  onObjectLoad,
-}: StatueSceneProps) {
+export default function StatueScene({ modelPath, framing, onLoad }: StatueSceneProps) {
   const reducedMotion = usePrefersReducedMotion();
 
   return (
@@ -56,15 +52,9 @@ export default function StatueScene({
       }}
     >
       <ambientLight intensity={0.02} />
-      <AmbientParticlesInner
-        count={300}
-        spread={8}
-        size={0.015}
-        speed={0.08}
-        parallaxStrength={0.2}
-      />
+      <StatueParticles />
       <Suspense fallback={null}>
-        <Model modelPath={modelPath} framing={framing} onLoad={onObjectLoad} />
+        <Model modelPath={modelPath} framing={framing} onLoad={onLoad} />
       </Suspense>
     </Canvas>
   );
@@ -96,15 +86,17 @@ function PointerLight() {
   useFrame((_, delta) => {
     const light = lightRef.current;
 
-    if (!light || delta > MAX_FRAME_TIME) {
+    if (!light) {
       return;
     }
+
+    const step = Math.min(delta, MAX_FRAME_TIME);
 
     const targetX = pointer.current.x * LIGHT_RANGE_X;
     const targetY = pointer.current.y * LIGHT_RANGE_Y + LIGHT_OFFSET_Y;
 
-    light.position.x += (targetX - light.position.x) * 2 * delta;
-    light.position.y += (targetY - light.position.y) * delta;
+    light.position.x += (targetX - light.position.x) * 2 * step;
+    light.position.y += (targetY - light.position.y) * step;
   });
 
   return (

@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import {
   Banknote,
   IdCard,
@@ -22,71 +21,77 @@ import { PageHeader } from "@/components/page-header";
 import { PageShell } from "@/components/page-shell";
 import { ProjectAccordion, type Project } from "@/components/project-accordion";
 
+export const metadata: Metadata = {
+  title: "YNCU",
+  description:
+    "Commercial lending, ID verification and internal platforms built at Your Neighbourhood Credit Union.",
+};
+
 const projects: Project[] = [
   {
     id: "clos",
     title: "Commercial Loan Origination System",
-    icon: Banknote,
-    Component: CommercialLoanOriginationSystem,
+    icon: <Banknote />,
+    content: <CommercialLoanOriginationSystem />,
     result: "Saved $500,000 at launch and $80,000 a year",
     tags: ["Lead"],
   },
   {
     id: "id-verification",
     title: "ID Verification",
-    icon: IdCard,
-    Component: IDVerification,
+    icon: <IdCard />,
+    content: <IDVerification />,
     result: "Processed 20,000+ IDs and saved thousands of hours",
     tags: ["Salesforce"],
   },
   {
     id: "mortgage-campaign",
     title: "Mortgage Campaign",
-    icon: Banknote,
-    Component: MortgageCampaign,
+    icon: <Banknote />,
+    content: <MortgageCampaign />,
     result: "Five websites that brought in 100+ leads and $30,000+",
     tags: ["Lead"],
   },
   {
     id: "workspace",
     title: "Workspace Management Dashboard",
-    icon: LayoutDashboard,
-    Component: WorkspaceManagementDashboard,
+    icon: <LayoutDashboard />,
+    content: <WorkspaceManagementDashboard />,
     tags: ["Lead"],
   },
   {
     id: "applicant",
     title: "Applicant Management Dashboard",
-    icon: Users,
-    Component: ApplicantManagementDashboard,
+    icon: <Users />,
+    content: <ApplicantManagementDashboard />,
     tags: ["Lead"],
   },
   {
     id: "mortgage-renewal",
     title: "Mortgage Renewal System",
-    icon: Banknote,
-    Component: MortgageRenewalSystem,
+    icon: <Banknote />,
+    content: <MortgageRenewalSystem />,
     tags: ["Lead"],
   },
   {
     id: "fiserv",
     title: "Fiserv DNA API",
-    icon: Link2,
-    Component: FiservDNAAPI,
+    icon: <Link2 />,
+    content: <FiservDNAAPI />,
     tags: ["Co-Lead"],
   },
   {
     id: "onboarding",
     title: "Automatic Onboarding System",
-    icon: Rocket,
-    Component: AutomaticOnboardingSystem,
+    icon: <Rocket />,
+    content: <AutomaticOnboardingSystem />,
     tags: ["Salesforce"],
   },
   {
     id: "yncu-tools",
     title: "YNCU Tools",
-    icon: Wrench,
-    Component: YNCUTools,
+    icon: <Wrench />,
+    content: <YNCUTools />,
     tags: ["Refactor"],
   },
 ];

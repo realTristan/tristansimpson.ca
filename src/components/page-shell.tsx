@@ -1,40 +1,24 @@
 "use client";
 
-import React from "react";
-import dynamic from "next/dynamic";
 import Navbar from "@/components/navbar";
 import { Cursor } from "@/components/cursor";
-import { SceneBoundary } from "@/components/scene-boundary";
+import { AmbientParticles } from "@/components/particles/ambient-particles";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { PageBreadcrumb, type BreadcrumbSegment } from "@/components/page-breadcrumb";
-
-const AmbientParticlesScene = dynamic(
-  () => import("@/components/threejs/ambient-particles"),
-  { ssr: false },
-);
 
 interface PageShellProps {
   children: React.ReactNode;
   breadcrumbs?: BreadcrumbSegment[];
-  showParticles?: boolean;
 }
 
-export function PageShell({
-  children,
-  breadcrumbs,
-  showParticles = true,
-}: PageShellProps) {
+export function PageShell({ children, breadcrumbs }: PageShellProps) {
   const isMobile = useIsMobile();
 
   return (
     <main className="relative flex min-h-screen w-full flex-col items-center overflow-x-clip pb-16">
       <Navbar />
 
-      {isMobile === false && showParticles && (
-        <SceneBoundary>
-          <AmbientParticlesScene />
-        </SceneBoundary>
-      )}
+      {isMobile === false && <AmbientParticles />}
       <Cursor />
 
       {breadcrumbs && breadcrumbs.length > 0 && (
