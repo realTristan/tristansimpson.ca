@@ -15,7 +15,7 @@ export default function TextNowPage() {
       <PageHeader
         title="TextNow"
         facts={["Software Developer", "Sep 2025 - Present", "Waterloo, Ontario"]}
-        tags={["Python3", "Javascript", "Snowflake", "n8n", "+ More"]}
+        tags={["Python", "JavaScript", "Snowflake", "n8n", "+ More"]}
       />
     </PageShell>
   );

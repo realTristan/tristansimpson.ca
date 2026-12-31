@@ -40,8 +40,8 @@ export default function VersaPage() {
       title="versa"
       description="Anti-cheat for online tournaments, built as an alternative to MOSS. I wrote the original in Python, then rewrote it in Rust as Reborn."
       links={[
-        { label: "Versa on GitHub", href: "https://github.com/realTristan/Versa" },
-        { label: "Reborn on GitHub", href: "https://github.com/realTristan/reborn" },
+        { label: "Versa", href: "https://github.com/realTristan/Versa" },
+        { label: "Reborn", href: "https://github.com/realTristan/reborn" },
       ]}
       items={items}
       backdrop={<StatueBackdrop modelPath="/lion.glb" framing={framing} />}

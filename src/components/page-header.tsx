@@ -56,7 +56,7 @@ export function PageHeader({ title, facts, summary, tags }: PageHeaderProps) {
         <p className="max-w-2xl leading-relaxed text-pretty text-gray-300">{summary}</p>
       )}
 
-      {tags && <Badges labels={tags} className="justify-center pt-2" />}
+      {tags && <Badges labels={tags} className="pt-2 text-center" />}
     </motion.header>
   );
 }
