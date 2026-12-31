@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import { Badges } from "@/components/badges";
 import { SectionList, type Section } from "@/components/section-list";
 
 export interface Project {
@@ -23,9 +24,7 @@ function toSection({ id, title, icon, result, tags, content }: Project): Section
     result,
     content: (
       <>
-        {tags.length > 0 && (
-          <p className="pb-4 text-sm text-gray-400">{tags.join(", ")}</p>
-        )}
+        <Badges labels={tags} className="pb-4" />
         {content}
       </>
     ),

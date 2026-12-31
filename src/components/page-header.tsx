@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import * as motion from "framer-motion/client";
+import { Badges } from "@/components/badges";
 
 interface PageHeaderProps {
   title: string;
@@ -37,18 +38,7 @@ export function PageHeader({ title, facts, summary, tags }: PageHeaderProps) {
         <p className="max-w-2xl leading-relaxed text-pretty text-gray-300">{summary}</p>
       )}
 
-      {tags && (
-        <div className="flex flex-wrap justify-center gap-2 pt-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border px-2.5 py-0.5 text-xs font-semibold"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
+      {tags && <Badges labels={tags} className="justify-center pt-2" />}
     </motion.header>
   );
 }
