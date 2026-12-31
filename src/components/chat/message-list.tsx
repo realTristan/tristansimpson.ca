@@ -10,11 +10,11 @@ const WELCOME: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hi! Ask me about my work at YNCU, projects like Hermes and Versa, or anything technical.",
+    "Hi! Ask me about my work, projects like Hermes and Versa, or anything technical.",
 };
 
 const SUGGESTIONS = [
-  "What did you build at YNCU?",
+  "Where do you work right now?",
   "How does Hermes search so fast?",
   "Why did you rewrite Versa in Rust?",
 ];

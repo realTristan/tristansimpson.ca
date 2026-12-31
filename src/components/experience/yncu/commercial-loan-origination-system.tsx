@@ -16,7 +16,7 @@ export function CommercialLoanOriginationSystem() {
           </li>
           <li>
             Integrated Fiserv DNA for real-time data and established the core tools,
-            security checks, and testing routines that now power many of our projects.
+            security checks, and testing routines that power many of YNCU&apos;s projects.
           </li>
         </ul>
       </DetailCard>

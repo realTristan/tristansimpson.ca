@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: NAME, template: `%s | ${NAME}` },
   description:
-    "Tristan Simpson is a full stack developer and University of Guelph co-op student building internal tools, banking systems and fast search.",
+    "Tristan Simpson is a software developer at TextNow and a University of Guelph co-op student who has built internal tools, banking systems and fast search.",
   authors: [{ name: NAME, url: SITE_URL }],
   alternates: { canonical: "./" },
   formatDetection: { email: false, address: false, telephone: false },

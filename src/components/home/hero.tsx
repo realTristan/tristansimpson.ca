@@ -44,11 +44,11 @@ function Role() {
 function Name() {
   return (
     <motion.h1
-      className="flex flex-col items-center gap-2 font-black tracking-wide sm:gap-4 sm:tracking-widest"
+      className="flex flex-col items-center gap-1 font-black tracking-wide sm:gap-4 sm:tracking-widest"
       variants={stagger}
       aria-label="Tristan Simpson, @realtristan"
     >
-      <div className="flex w-full flex-row items-center justify-center gap-2 text-[clamp(2.25rem,11.5vw,3rem)] sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl">
+      <div className="flex w-full flex-row items-center justify-center gap-1 text-[clamp(2.25rem,11.5vw,3rem)] leading-none sm:gap-4 sm:text-7xl md:text-8xl lg:text-9xl">
         <motion.span
           className="text-blue-500 sm:text-6xl md:text-7xl lg:text-8xl"
           variants={rise}
@@ -63,7 +63,7 @@ function Name() {
 
       <span
         className={cn(
-          "inline-block text-[clamp(2.25rem,11.5vw,3rem)] sm:text-6xl md:text-7xl lg:text-8xl",
+          "inline-block text-[clamp(2.25rem,11.5vw,3rem)] leading-none sm:text-6xl md:text-7xl lg:text-8xl",
           TRIM_LETTER_SPACING,
         )}
       >
@@ -79,7 +79,7 @@ function Intro() {
       variants={rise}
       className="max-w-md pt-2 text-base leading-relaxed text-balance text-gray-300 sm:max-w-xl sm:text-lg"
     >
-      I build <WorkLink href="/experience">internal tools</WorkLink>,{" "}
+      I&apos;ve built <WorkLink href="/experience">internal tools</WorkLink>,{" "}
       <WorkLink href="/experience/yncu">banking systems</WorkLink> and{" "}
       <WorkLink href="/projects/hermes">very fast search</WorkLink>.
     </motion.p>
