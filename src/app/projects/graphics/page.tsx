@@ -15,7 +15,7 @@ const items: ProjectItem[] = [
     id: "verlet",
     title: "Verlet",
     description:
-      "A C++ physics sandbox built on Verlet integration. It simulates particles, constraints and soft bodies in real time.",
+      "A C++ physics sandbox built on Verlet integration. It simulates particles, ropes, cloth and soft bodies in real time.",
     icon: <Bolt />,
     visual: <VerletClip />,
   },
@@ -23,14 +23,14 @@ const items: ProjectItem[] = [
     id: "cgl",
     title: "CGL",
     description:
-      "A C++ wrapper for OpenGL and GLFW, inspired by PyGame. It handles windows, input and 2D or 3D shapes so you can prototype quickly.",
+      "A C++ wrapper for OpenGL and GLFW, inspired by PyGame. It handles the window, input and shapes, so you can start drawing right away.",
     icon: <GitMerge />,
   },
   {
     id: "wingl",
     title: "WinGL",
     description:
-      "A software renderer in C on the Win32 API. It draws every pixel, shape and character to the window without hardware acceleration.",
+      "A software renderer in C on the Win32 API. It draws every pixel, shape and letter itself, without using the graphics card.",
     icon: <Cpu />,
   },
 ];
@@ -39,7 +39,7 @@ export default function GraphicsPage() {
   return (
     <ProjectPage
       title="graphics & physics"
-      description="Rendering and simulation engines I wrote from scratch, to learn how graphics work all the way down to the pixel."
+      description="Rendering and physics engines I wrote from scratch to learn how graphics actually work, right down to the pixel."
       links={[
         { label: "Verlet", href: "https://github.com/realTristan/verlet" },
         { label: "CGL", href: "https://github.com/realTristan/cgl" },

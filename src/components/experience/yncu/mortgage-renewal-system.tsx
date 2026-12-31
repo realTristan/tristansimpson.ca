@@ -6,16 +6,13 @@ export function MortgageRenewalSystem() {
       <DetailCard title="Summary">
         <ul>
           <li>
-            Led the development of our Mortgage Renewal System; Designed and implemented
-            automated renewal workflows, member notifications, and employee dashboards.
+            I led this one. It automates mortgage renewals, notifies members and gives
+            employees a dashboard to manage it all.
           </li>
+          <li>It has analytics for renewal rates and member engagement.</li>
           <li>
-            Built analytics and reporting features for tracking renewal rates and member
-            engagement.
-          </li>
-          <li>
-            Integrated with existing systems for seamless member communication and
-            document management.
+            It&apos;s connected to the systems we already used to message members and
+            manage documents.
           </li>
         </ul>
       </DetailCard>
@@ -40,25 +37,23 @@ export function MortgageRenewalSystem() {
       <DetailCard title="Why We Did It">
         <ul>
           <li>
-            <Label>Member Experience:</Label> Large number of members needing mortgage
-            renewals required a streamlined process
+            <Label>Members:</Label> A lot of mortgages were up for renewal, so it had to
+            be easy
           </li>
           <li>
-            <Label>Branch Efficiency:</Label> Needed to reduce branch congestion and
-            improve staff productivity
+            <Label>Branches:</Label> Less crowding, and more time for staff to do other
+            work
           </li>
           <li>
-            <Label>Digital Transformation:</Label>
-            Moving from manual processes to automated workflows for better tracking and
-            management
+            <Label>Manual work:</Label> Automated renewals are easier to track and manage
           </li>
           <li>
-            <Label>Risk Management:</Label> Ensuring timely renewals and reducing the risk
-            of missed opportunities
+            <Label>Risk:</Label> Renewals have to happen on time, and we didn&apos;t want
+            to miss any
           </li>
           <li>
-            <Label>Member Retention:</Label>
-            Proactive engagement to maintain member relationships during renewal periods
+            <Label>Relationships:</Label> It gives us a reason to reach out before a
+            renewal is due
           </li>
         </ul>
       </DetailCard>

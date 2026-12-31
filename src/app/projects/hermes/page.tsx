@@ -17,14 +17,14 @@ const items: ProjectItem[] = [
     id: "cache",
     title: "Hermes Cache",
     description:
-      "A thread-safe, in-memory cache for Go. Store, update and query your data without running a separate service.",
+      "A thread-safe, in-memory cache for Go. It runs inside your program, so there's no separate service to set up.",
     icon: <Database />,
   },
   {
     id: "fts",
     title: "Hermes FTS",
     description:
-      "The full-text search engine behind it, with fuzzy matching, strict mode, configurable word length and storage limits.",
+      "The search engine behind it. It has fuzzy matching and a strict mode, and you can set the word length and storage limits.",
     icon: <Search />,
     visual: <HermesBenchmark />,
   },
@@ -32,7 +32,7 @@ const items: ProjectItem[] = [
     id: "websocket",
     title: "Hermes WebSocket",
     description:
-      "A real-time API with endpoints for cache operations, search queries and system monitoring.",
+      "Use Hermes from any language. The WebSocket API covers the cache, search and server stats.",
     icon: <Zap />,
   },
 ];

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { File, Menu, X } from "lucide-react";
+import { Tooltip } from "@/components/ui/tooltip";
 import { ContactIcons } from "./contact-icons";
 import { mobileLinks, RESUME } from "./links";
 import { ExternalMenuItems, MenuItem, ProjectMenuItems } from "./menu-item";
@@ -17,25 +18,24 @@ interface MobileMenuButtonProps {
 
 export function MobileMenuButton({ ref, open, onToggle }: MobileMenuButtonProps) {
   const Icon = open ? X : Menu;
+  const label = open ? "Close menu" : "Open menu";
 
   return (
-    <motion.button
-      ref={ref}
-      type="button"
-      whileTap={{ scale: 0.95 }}
-      onClick={onToggle}
-      aria-label={open ? "Close menu" : "Open menu"}
-      aria-expanded={open}
-      aria-controls={MENU_ID}
-      className="flex size-11 items-center justify-center text-white md:hidden"
-    >
-      <Icon size={ICON_SIZE} />
-    </motion.button>
+    <Tooltip label={label}>
+      <motion.button
+        ref={ref}
+        type="button"
+        whileTap={{ scale: 0.95 }}
+        onClick={onToggle}
+        aria-label={label}
+        aria-expanded={open}
+        aria-controls={MENU_ID}
+        className="flex size-11 items-center justify-center text-white md:hidden"
+      >
+        <Icon size={ICON_SIZE} />
+      </motion.button>
+    </Tooltip>
   );
-}
-
-function Divider() {
-  return <div className="mx-2 my-2 border-t border-white/10" />;
 }
 
 function MenuPanel({ onClose }: { onClose: () => void }) {
@@ -53,13 +53,9 @@ function MenuPanel({ onClose }: { onClose: () => void }) {
           <MenuItem key={link.href} {...link} onClick={onClose} />
         ))}
         <MenuItem href={RESUME} label="Resume" icon={File} onClick={onClose} external />
-
-        <Divider />
         <ProjectMenuItems onClick={onClose} />
         <ExternalMenuItems onClick={onClose} />
-
-        <Divider />
-        <ContactIcons className="justify-center gap-4" />
+        <ContactIcons className="justify-center gap-4 pt-3" />
       </div>
     </motion.div>
   );

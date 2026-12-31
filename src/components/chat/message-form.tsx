@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
+import { Tooltip } from "@/components/ui/tooltip";
 import { messageContent } from "@/lib/chat";
 import { cn } from "@/lib/utils";
 
@@ -33,10 +34,7 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(submit)}
-      className="bg-background border-t border-white/10 p-3 sm:p-4"
-    >
+    <form onSubmit={handleSubmit(submit)} className="bg-background p-3 sm:p-4">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <input
@@ -58,14 +56,16 @@ export function MessageForm({ disabled, onSend }: MessageFormProps) {
           )}
         </div>
 
-        <button
-          type="submit"
-          aria-disabled={disabled}
-          aria-label="Send message"
-          className="inline-flex size-11 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-500 aria-disabled:pointer-events-none aria-disabled:opacity-50"
-        >
-          <Send aria-hidden="true" className="size-4" />
-        </button>
+        <Tooltip label="Send message">
+          <button
+            type="submit"
+            aria-disabled={disabled}
+            aria-label="Send message"
+            className="inline-flex size-11 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-500 aria-disabled:pointer-events-none aria-disabled:opacity-50"
+          >
+            <Send aria-hidden="true" className="size-4" />
+          </button>
+        </Tooltip>
       </div>
     </form>
   );

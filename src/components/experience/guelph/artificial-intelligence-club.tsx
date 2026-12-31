@@ -1,20 +1,13 @@
-import { DetailCard, DetailList, Label } from "@/components/detail-card";
+import { DetailCard, DetailList } from "@/components/detail-card";
 
 export function ArtificialIntelligenceClub() {
   return (
     <DetailList>
       <DetailCard title="Summary">
         <ul>
-          <li>Contributed to AI initiatives and projects</li>
-          <li>Participated in executive team activities</li>
-          <li>Collaborated on GitHub projects</li>
-        </ul>
-      </DetailCard>
-
-      <DetailCard title="Tech Stack">
-        <ul>
           <li>
-            <Label>Tools:</Label> GitHub, AI/ML technologies
+            I was on the executive team, and worked on the club&apos;s AI projects on
+            GitHub.
           </li>
         </ul>
       </DetailCard>
