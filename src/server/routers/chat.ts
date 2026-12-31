@@ -1,84 +1,30 @@
-import { generateResponse } from "@/lib/gemini";
-import { publicProcedure, router } from "@/lib/trpc/trpc";
 import { TRPCError } from "@trpc/server";
-import { v4 as uuidv4 } from "uuid";
-import { z } from "zod";
+import { chatInput } from "@/lib/chat";
+import { generateResponse } from "@/lib/gemini";
+import { rateLimitedProcedure, router } from "@/lib/trpc/trpc";
 
-const welcomeMessages = [
-  {
-    id: uuidv4(),
-    content:
-      "Hi! I'm Tristan. I'm a full-stack developer with over five years of experience designing, developing, and implementing solutions using a vast range of technologies and programming languages. Because of my professional experience in developing high-quality applications, I can confidently understand the majority of languages and services.\n\nFeel free to ask me anything about my experience, projects, or technical topics!",
-    role: "assistant" as const,
-    timestamp: new Date().toISOString(),
-  },
-  {
-    id: uuidv4(),
-    content:
-      "Dans mes temps libres j'aime faire le vélo de montagne, enseigner la programmation, et de construire mes propres projets!",
-    role: "assistant" as const,
-    timestamp: new Date().toISOString(),
-  },
-];
+const MINUTE_MS = 60_000;
+const DAY_MS = 24 * 60 * MINUTE_MS;
+
+const LIMITS = {
+  perVisitor: { maxRequests: 10, windowMs: MINUTE_MS },
+  total: { maxRequests: 1000, windowMs: DAY_MS },
+};
 
 export const chatRouter = router({
-  send: publicProcedure
-    .input(
-      z.object({
-        content: z.string().min(1).max(500, "Message is too long"),
-      }),
-    )
+  send: rateLimitedProcedure(LIMITS)
+    .input(chatInput)
     .mutation(async ({ input }) => {
       try {
-        // Generate response using Gemini
-        const aiResponse = await generateResponse(input.content);
-
-        if (!aiResponse) {
-          throw new Error("No response generated");
-        }
-
-        const response = {
-          id: uuidv4(),
-          content: aiResponse,
-          role: "assistant" as const,
-          timestamp: new Date().toISOString(),
-        };
-
-        return response;
+        return { content: await generateResponse(input) };
       } catch (error) {
-        console.error("[chat] Error processing message:", error);
-
-        // Handle specific error types
-        if (error instanceof Error) {
-          if (error.message.includes("API key")) {
-            throw new TRPCError({
-              code: "UNAUTHORIZED",
-              message: "Invalid API key. Please check your configuration.",
-            });
-          }
-          if (error.message.includes("quota")) {
-            throw new TRPCError({
-              code: "TOO_MANY_REQUESTS",
-              message: "API quota exceeded. Please try again later.",
-            });
-          }
-          if (error.message.includes("safety")) {
-            throw new TRPCError({
-              code: "BAD_REQUEST",
-              message: "Message blocked by safety filters.",
-            });
-          }
-        }
+        // Details stay in the server log. Visitors get a message they can act on.
+        console.error("[chat] Error generating response:", error);
 
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: error instanceof Error ? error.message : "Failed to process message",
+          message: "I couldn't answer that right now. Try again, or email me instead.",
         });
       }
     }),
-
-  // Add a new procedure to get welcome messages
-  getWelcomeMessages: publicProcedure.query(() => {
-    return welcomeMessages;
-  }),
 });

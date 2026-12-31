@@ -1,96 +1,46 @@
-import { TRPCProvider } from "@/lib/trpc/client";
+import type { Metadata, Viewport } from "next";
+import { Figtree } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import type { Metadata } from "next";
-import { ThemeProvider } from "next-themes";
-import { Montserrat } from "next/font/google";
-import { Toaster } from "sonner";
+import { MotionPreferences } from "@/components/motion-preferences";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const montserrat = Montserrat({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-figtree",
+  display: "swap",
 });
 
+const NAME = "Tristan Simpson";
+
+// Pages fade in with JavaScript, so without it everything would stay invisible
+const SHOW_WITHOUT_SCRIPTS =
+  "main [style*='opacity'], nav[style*='opacity'], nav [style*='opacity'] { opacity: 1 !important; transform: none !important; }";
+
 export const metadata: Metadata = {
-  title: {
-    default: "Tristan Simpson",
-    template: "%s",
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: NAME, template: `%s | ${NAME}` },
   description:
-    "Tristan Simpson, a full-stack developer with over 5 years of experience in web development and software engineering.",
-  keywords: [
-    "portfolio",
-    "projects",
-    "journey",
-    "experience",
-    "tristan",
-    "simpson",
-    "software developer",
-    "full stack developer",
-    "web developer",
-    "software engineer",
-    "yncu",
-    "university of guelph",
-    "dominion lending",
-    "engineering ambition",
-    "hermes",
-    "versa",
-    "graphics",
-    "rapier",
-    "three.js",
-    "react",
-    "next.js",
-    "typescript",
-  ],
-  authors: [{ name: "Tristan Simpson" }],
-  creator: "Tristan Simpson",
-  publisher: "Tristan Simpson",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://tristansimpson.ca",
-    title: "Tristan Simpson",
-    description:
-      "Tristan Simpson, a full-stack developer with over 5 years of experience in web development and software engineering.",
-    siteName: "Tristan Simpson",
-    images: [],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+    "Tristan Simpson is a software developer at TextNow and a University of Guelph co-op student who has built internal tools, banking systems and fast search.",
+  authors: [{ name: NAME, url: SITE_URL }],
+  alternates: { canonical: "./" },
+  formatDetection: { email: false, address: false, telephone: false },
+  // Each page's own title and description fill in the rest
+  openGraph: { type: "website", locale: "en_CA", siteName: NAME, url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#0a0a0a", colorScheme: "dark" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${montserrat.variable} font-sans antialiased`}
-        suppressHydrationWarning
-      >
-        <ThemeProvider attribute="class" defaultTheme="dark">
-          <TRPCProvider>
-            {children}
-            <Toaster />
-            <Analytics />
-          </TRPCProvider>
-        </ThemeProvider>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={`${figtree.variable} font-sans antialiased`}>
+        <noscript>
+          <style>{SHOW_WITHOUT_SCRIPTS}</style>
+        </noscript>
+        <MotionPreferences>{children}</MotionPreferences>
+        <Analytics />
       </body>
     </html>
   );
